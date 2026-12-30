@@ -35,3 +35,8 @@ fp-info-cache
 # Exported BOM files
 *.xml
 *.csv
+
+# Python test tooling
+__pycache__/
+.pytest_cache/
+.hypothesis/

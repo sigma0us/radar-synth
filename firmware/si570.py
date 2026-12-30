@@ -1,157 +1,169 @@
-from machine import I2C
+"""MicroPython driver for the Skyworks Si570 programmable oscillator.
+
+Section numbers refer to the Si570/Si571 datasheet, Rev 1.6. This covers the 20 and 50 ppm
+CMOS parts, which use registers 7-12; the board carries a 570CAC000121DG.
+
+Frequencies are integers in Hz: RFREQ has 38 bits and the ESP32's floats only 24.
+"""
+
+import time
+from collections import namedtuple
+
+try:
+    from typing import TYPE_CHECKING
+except ImportError:  # MicroPython has no typing module.
+    TYPE_CHECKING = False
+
+if TYPE_CHECKING:
+    from machine import I2C
+
+FIRST_REGISTER = 7
+REGISTER_COUNT = 6
+CONTROL_REGISTER = 135
+FREEZE_REGISTER = 137
+RECALL = 0x01
+NEW_FREQ = 0x40
+FREEZE_DCO = 0x10
+
+MIN_OUTPUT_HZ = 10_000_000
+MAX_CMOS_OUTPUT_HZ = 160_000_000
+MIN_DCO_HZ = 4_850_000_000
+MAX_DCO_HZ = 5_670_000_000
+# Highest first: for equal DCO frequencies the datasheet prefers a high HS_DIV and a low N1.
+HS_DIVIDERS = (11, 9, 7, 6, 5, 4)
+MAX_N1 = 128
+HS_DIV_OFFSET = 4
+SETTLE_MS = 10
+
+Si570Config = namedtuple("Si570Config", ("hs_div", "n1", "rfreq"))
+
+
+def _decode(registers: bytes) -> Si570Config:
+    """Split registers 7-12 into divider ratios and the raw 38-bit RFREQ."""
+    hs_div = (registers[0] >> 5) + HS_DIV_OFFSET
+    n1 = ((registers[0] & 0x1F) << 2 | registers[1] >> 6) + 1
+    if n1 > 1 and n1 % 2:
+        n1 += 1  # The chip rounds illegal odd ratios up.
+    rfreq = registers[1] & 0x3F
+    for value in registers[2:]:
+        rfreq = rfreq << 8 | value
+    return Si570Config(hs_div, n1, rfreq)
+
+
+def _encode(config: Si570Config) -> bytes:
+    """Pack divider ratios and RFREQ into registers 7-12. N1 is stored as the ratio minus 1."""
+    n1_code = config.n1 - 1
+    rfreq = config.rfreq
+    return bytes(
+        (
+            (config.hs_div - HS_DIV_OFFSET) << 5 | n1_code >> 2,
+            (n1_code & 0x3) << 6 | rfreq >> 32,
+            rfreq >> 24 & 0xFF,
+            rfreq >> 16 & 0xFF,
+            rfreq >> 8 & 0xFF,
+            rfreq & 0xFF,
+        )
+    )
+
+
+def _choose_dividers(freq_hz: int) -> "tuple[int, int]":
+    """Return HS_DIV and N1 for the lowest DCO frequency in range, which saves power."""
+    best = None
+    for hs_div in HS_DIVIDERS:
+        n1 = -(-MIN_DCO_HZ // (freq_hz * hs_div))
+        if n1 > 1 and n1 % 2:
+            n1 += 1
+        dco_hz = freq_hz * hs_div * n1
+        if n1 <= MAX_N1 and dco_hz <= MAX_DCO_HZ and (best is None or dco_hz < best[0]):
+            best = (dco_hz, hs_div, n1)
+    if best is None:
+        raise ValueError(f"No Si570 divider setting gives {freq_hz} Hz")
+    return best[1], best[2]
+
 
 class Si570:
-    def __init__(self, i2c, address):
+    """One Si570 on an I2C bus."""
+
+    def __init__(self, i2c: "I2C", address: int, startup_freq: int = 100_000_000) -> None:
+        """Store the bus and the factory frequency.
+
+        Args:
+            i2c: I2C bus, up to 400 kHz.
+            address: 7-bit address, set by the part number.
+            startup_freq: Factory start-up frequency in Hz, also set by the part number. It
+                calibrates out the crystal, which varies by up to 2000 ppm between parts.
+        """
         self.i2c = i2c
         self.address = address
-        self.FXTAL = 114.285e6  # Fixed XTAL frequency in Hz (114.285 MHz)
+        self.startup_freq = startup_freq
+        self.startup = None
+        self.config = None
 
-        # Initialize variables
-        self.REG = [0] * 6
-        self.INITIAL_HSDIV = None
-        self.INITIAL_N1 = None
-        self.DCO = None
-        self.FOUT = None
+    def _write(self, register: int, value: int) -> None:
+        self.i2c.writeto_mem(self.address, register, bytes((value,)))
 
-    def read_startup_configuration(self):
-        # Write to register 135 to recall NVM bits into RAM
-        self.i2c.writeto_mem(self.address, 135, bytearray([0x01]))
+    def read_startup_configuration(self) -> None:
+        """Return the chip to its factory frequency and read that configuration.
 
-        # Read registers 7 to 12 and store them in REG
-        self.REG = [self.i2c.readfrom_mem(self.address, i + 7, 1)[0] for i in range(6)]
+        This moves the output, so do it before the PLL that uses this clock is set up.
+        """
+        self._write(CONTROL_REGISTER, RECALL)
+        time.sleep_ms(SETTLE_MS)
+        raw = self.i2c.readfrom_mem(self.address, FIRST_REGISTER, REGISTER_COUNT)
+        self.startup = _decode(raw)
+        self.config = self.startup
 
-        # Print register values to debug
-        print(f"Register Values (Hex): {[hex(reg) for reg in self.REG]}")
+    def _require_startup(self) -> None:
+        if self.startup is None:
+            self.read_startup_configuration()
 
-        # Extract INITIAL_HSDIV from REG[0]
-        self.INITIAL_HSDIV = ((self.REG[0] & 0xE0) >> 5) + 4
-        print(f"Extracted INITIAL_HSDIV: {self.INITIAL_HSDIV}")
+    def calculate_frequencies(self) -> int:
+        """Return the output frequency in Hz for the present configuration."""
+        self._require_startup()
+        start, now = self.startup, self.config
+        numerator = self.startup_freq * now.rfreq * start.hs_div * start.n1
+        denominator = start.rfreq * now.hs_div * now.n1
+        return (numerator + denominator // 2) // denominator
 
-        # Extract INITIAL_N1 from REG[0] and REG[1]
-        self.INITIAL_N1 = ((self.REG[0] & 0x1F) << 2) + ((self.REG[1] & 0xC0) >> 6)
-        print(f"Raw INITIAL_N1 Value: {self.INITIAL_N1}")
+    def set_freq(self, desired_freq: int) -> None:
+        """Set the output frequency and wait for it to settle.
 
-        # Handle special cases for N1
-        if self.INITIAL_N1 == 0:  # If N1 is 0, set it to 1
-            self.INITIAL_N1 = 1
-        elif (self.INITIAL_N1 % 2) != 0:  # Ensure N1 is always even
-            self.INITIAL_N1 += 1
-        
-        print(f"FINAL INITIAL_N1: {self.INITIAL_N1}")
+        The output stops briefly, so any PLL that uses this clock must be recalibrated.
 
-    def calculate_frequencies(self):
-        if self.REG is None:
-            print("REG is not initialized. Please call read_startup_configuration first.")
-            return
+        Args:
+            desired_freq: Output frequency in Hz, as an integer.
 
-        # Initialize FRAC_BITS with double precision
-        FRAC_BITS = 0.0
+        Raises:
+            TypeError: If ``desired_freq`` is not an integer.
+            ValueError: If it is outside the CMOS output range.
+        """
+        if not isinstance(desired_freq, int):
+            raise TypeError("desired_freq must be an integer in Hz, e.g. 100_000_000")
+        if not MIN_OUTPUT_HZ <= desired_freq <= MAX_CMOS_OUTPUT_HZ:
+            raise ValueError("Si570 CMOS output must be 10-160 MHz")
+        self._require_startup()
+        hs_div, n1 = _choose_dividers(desired_freq)
+        # RFREQ scales with the DCO frequency, so the crystal frequency cancels out.
+        start = self.startup
+        numerator = start.rfreq * desired_freq * hs_div * n1
+        rfreq = numerator // (self.startup_freq * start.hs_div * start.n1)
+        config = Si570Config(hs_div, n1, rfreq)
 
-        # Calculate the fractional portion as described
-        FRAC_BITS += ((self.REG[2] & 0xF) * (2 ** 24))  # Extract bits 0-3 (4 bits)
-        FRAC_BITS += (self.REG[3] * (2 ** 16))          # Extract bits 4-11 (8 bits)
-        FRAC_BITS += (self.REG[4] * 256)                 # Extract bits 12-19 (8 bits)
-        FRAC_BITS += self.REG[5]                         # Extract bits 20-27 (8 bits)
+        # Section 3.1.2.1. NewFreq must follow the unfreeze within 10 ms.
+        self._write(FREEZE_REGISTER, FREEZE_DCO)
+        for offset, value in enumerate(_encode(config)):
+            self._write(FIRST_REGISTER + offset, value)
+        self._write(FREEZE_REGISTER, 0x00)
+        self._write(CONTROL_REGISTER, NEW_FREQ)
+        time.sleep_ms(SETTLE_MS)
+        self.config = config
 
-        # Debug output for FRAC_BITS
-        print(f"FRAC_BITS: {FRAC_BITS}")
-
-        # RFREQ is initially the fractional part divided by 2^28 for scaling
-        RFREQ_FRAC = FRAC_BITS / (2 ** 28)
-
-        # Read the initial value for RFREQ. A 34-bit number is fit into a 32-bit space
-        # by ignoring lower 2 bits.
-        INITIAL_RFREQ_LONG = (self.REG[1] & 0x3F)         # Use only valid bits from Register 8
-        INITIAL_RFREQ_LONG = (INITIAL_RFREQ_LONG << 8) + self.REG[2]  # Register 9
-        INITIAL_RFREQ_LONG = (INITIAL_RFREQ_LONG << 8) + self.REG[3]  # Register 10
-        INITIAL_RFREQ_LONG = (INITIAL_RFREQ_LONG << 8) + self.REG[4]  # Register 11
-        INITIAL_RFREQ_LONG = (INITIAL_RFREQ_LONG << 6) + (self.REG[5] >> 2)  # Shifted Register 12
-
-        # Add the integer portion to RFREQ
-        RFREQ_INT = ((self.REG[1] & 0x3F) << 4) + ((self.REG[2] & 0xF0) >> 4)
-
-        print(f"RFREQ_INT: {RFREQ_INT}: RFREQ_FRAC: {RFREQ_FRAC}")  # Debug output for RFREQ_INT
-
-        RFREQ = RFREQ_INT + RFREQ_FRAC  # Combine integer and fractional parts
-        # Final RFREQ output in hexadecimal
-        print(f"RFREQ: {RFREQ}")  # Print RFREQ
-
-        # The DCO frequency calculation (DCO in proper units)
-        self.DCO = RFREQ * self.FXTAL
-
-        # Ensure DCO is within acceptable range
-        if not (4.85e9 <= self.DCO <= 5.67e9):
-            print(f"Warning: DCO frequency {self.DCO / 1e9:.6f} GHz is out of acceptable range!")
-
-        print(f"Calculated DCO: {self.DCO / 1e9:.6f} GHz")  # DCO in GHz
-        self.FOUT = self.DCO / (self.INITIAL_N1 * self.INITIAL_HSDIV)
-        print(f"Calculated FOUT: {self.FOUT / 1e6:.6f} MHz")  # FOUT in MHz
-
-    def dump_register(self):
-        # Ensure REG is not None
-        if self.REG is None:
-            print("REG is not initialized. Please call read_startup_configuration first.")
-            return
-        
-        # Ensure frequencies are calculated
-        if self.DCO is None or self.FOUT is None:
-            print("Please call calculate_frequencies() before dumping register values.")
-            return
-
-        # Print the register values in hexadecimal
-        print("Register Values (Hex):")
-        for i, reg_value in enumerate(self.REG):
-            print(f"Register {i + 7}: {reg_value:#0X}")
-
-        # Print calculated key parameters
-        print("\nKey Parameters:")
-        print(f"XTAL Frequency: {self.FXTAL / 1e6:.6f} MHz")  # XTAL frequency in MHz
-        print(f"INITIAL_HSDIV: {self.INITIAL_HSDIV}")
-        print(f"INITIAL_N1: {self.INITIAL_N1}")
-        print(f"DCO Frequency: {self.DCO / 1e9:.6f} GHz")      # DCO in GHz
-        print(f"FOUT Frequency: {self.FOUT / 1e6:.6f} MHz")    # FOUT in MHz
-
-    def set_freq(self, desired_freq):
-        """Set the output frequency (FOUT) to the desired value."""
-        # Calculate the new DCO frequency
-        # Ensure INITIAL_N1 and INITIAL_HSDIV are obtained beforehand.
-        if self.INITIAL_N1 is None or self.INITIAL_HSDIV is None:
-            print("INITIAL_N1 or INITIAL_HSDIV not set. Please call read_startup_configuration first.")
-            return
-
-        fdco = desired_freq * self.INITIAL_N1 * self.INITIAL_HSDIV
-        print(f"Calculated new DCO frequency: {fdco / 1e9:.6f} GHz")
-
-        # Calculate RFREQ based on the new DCO
-        rf_freq = fdco / self.FXTAL
-        rf_freq_scaled = rf_freq * (2 ** 28)
-        
-        # Prepare register settings
-        reg0 = (self.INITIAL_HSDIV - 4) << 5 | (self.INITIAL_N1 >> 2)
-        reg1 = (self.INITIAL_N1 & 0x03) << 6 | ((int(rf_freq_scaled) >> 28) & 0x3F)  # 0x3F = 63
-        reg2 = (int(rf_freq_scaled) >> 24) & 0x0F
-        reg3 = (int(rf_freq_scaled) >> 16) & 0xFF
-        reg4 = (int(rf_freq_scaled) >> 8) & 0xFF
-        reg5 = int(rf_freq_scaled) & 0xFF
-
-        # Freeze DCO and set the new frequency configuration
-        self.i2c.writeto_mem(self.address, 137, bytearray([0x10]))  # Freeze DCO (bit 4)
-        self.i2c.writeto_mem(self.address, 7, bytearray([reg0]))  # Write new REG[0]
-        self.i2c.writeto_mem(self.address, 8, bytearray([reg1]))  # Write new REG[1]
-        self.i2c.writeto_mem(self.address, 9, bytearray([reg2]))  # Write new REG[2]
-        self.i2c.writeto_mem(self.address, 10, bytearray([reg3]))  # Write new REG[3]
-        self.i2c.writeto_mem(self.address, 11, bytearray([reg4]))  # Write new REG[4]
-        self.i2c.writeto_mem(self.address, 12, bytearray([reg5]))  # Write new REG[5]
-
-        # Unfreeze DCO
-        self.i2c.writeto_mem(self.address, 137, bytearray([0x00]))  # Unfreeze DCO (bit 4 = 0)
-        print(f"Frequency set to: {desired_freq} MHz")
-
-# Example usage
-# from machine import Pin
-# i2c = I2C(0, scl=Pin(22), sda=Pin(21))  # Initialize your I2C pins
-# si570 = Si570(i2c, address=0x55)         # Initialize Si570 with the correct I2C address
-# si570.read_startup_configuration()        # Read the startup configuration
-# si570.calculate_frequencies()              # Calculate the frequencies
-# si570.dump_register()                      # Output register values
-# si570.set_freq(161.132812)                # Set a new output frequency
+    def dump_register(self) -> None:
+        """Print the configuration registers and the frequency they give."""
+        self._require_startup()
+        for offset, value in enumerate(_encode(self.config)):
+            print(f"R{FIRST_REGISTER + offset}=0x{value:02X}")  # noqa: T201
+        print(  # noqa: T201
+            f"HS_DIV={self.config.hs_div} N1={self.config.n1} "
+            f"output={self.calculate_frequencies()} Hz"
+        )
