@@ -3992,7 +3992,7 @@
 				)
 			)
 		)
-		(property "Value" "3V3"
+		(property "Value" "3V3_RF"
 			(at 33.02 17.78 0)
 			(show_name no)
 			(do_not_autoplace no)
