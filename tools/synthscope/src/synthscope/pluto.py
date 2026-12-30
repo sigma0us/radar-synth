@@ -38,6 +38,10 @@ ADC_STATUS_REGISTER = 0x80000088
 ADC_OVERFLOW = 0x4
 ADC_STATUS_CLEAR = 0x6
 TX_MIN_GAIN_DB = -89.75
+# Self-test only. Below the receiver's damage limit even through a direct cable.
+TX_TEST_GAIN_DB = -10
+TX_TONE_OFFSET_HZ = 1.2e6  # keeps the transmitter's LO leakage out of a 2 MS/s capture
+TX_TONE_SCALE = 0.5
 
 
 @dataclass(frozen=True)
@@ -127,6 +131,52 @@ class PlutoReceiver:
         )
 
 
+def silence_transmitter(phy) -> None:
+    """Until the Pluto is power-cycled or another program turns it back on."""
+    phy.find_channel("voltage0", True).attrs["hardwaregain"].value = str(TX_MIN_GAIN_DB)
+    phy.find_channel("altvoltage1", True).attrs["powerdown"].value = "1"
+
+
+class PlutoTransmitter:
+    """Low-power test tones. Use as a context manager, which always turns the output off.
+
+    The tone generator follows the sample rate, so set that before calling tone().
+    """
+
+    # In-phase and quadrature generators for the main tone, then for the one beside it.
+    MAIN = ("altvoltage0", "altvoltage2")
+    SIDE = ("altvoltage1", "altvoltage3")
+
+    def __init__(self, phy, dds):
+        self._phy, self._dds = phy, dds
+        self._lo = phy.find_channel("altvoltage1", True)
+
+    def __enter__(self) -> "PlutoTransmitter":
+        return self
+
+    def __exit__(self, *_exc) -> None:
+        silence_transmitter(self._phy)
+        for name in self.MAIN + self.SIDE:
+            self._dds.find_channel(name, True).attrs["scale"].value = "0"
+
+    def tune(self, freq: float) -> None:
+        self._lo.attrs["frequency"].value = str(round(freq - TX_TONE_OFFSET_HZ))
+
+    def tone(self, side_offset_hz: float = 0, side_ratio: float = 0) -> None:
+        self._generate(self.MAIN, TX_TONE_OFFSET_HZ, TX_TONE_SCALE)
+        self._generate(self.SIDE, TX_TONE_OFFSET_HZ + side_offset_hz, TX_TONE_SCALE * side_ratio)
+        self._phy.find_channel("voltage0", True).attrs["hardwaregain"].value = str(TX_TEST_GAIN_DB)
+        self._lo.attrs["powerdown"].value = "0"
+
+    def _generate(self, pair: tuple[str, str], freq: float, scale: float) -> None:
+        for name, phase in zip(pair, ("90000", "0"), strict=True):
+            attrs = self._dds.find_channel(name, True).attrs
+            attrs["frequency"].value = str(round(freq))
+            attrs["phase"].value = phase
+            attrs["scale"].value = f"{scale:.6f}"
+            attrs["raw"].value = "1"
+
+
 class LibiioDevice:
     def __init__(self, uri: str = "usb:"):
         try:
@@ -145,7 +195,7 @@ class LibiioDevice:
             raise RadioError(f"the device at {uri} is not a Pluto")
         self._rx = phy.find_channel("voltage0", False)
         self._lo = phy.find_channel("altvoltage0", True)
-        self._silence_transmitter()
+        silence_transmitter(phy)
         self._rx.attrs["gain_control_mode"].value = "manual"
         # It can suppress a real tone, and the image it corrects is filtered out anyway.
         self._rx.attrs["quadrature_tracking_en"].value = "0"
@@ -158,10 +208,8 @@ class LibiioDevice:
             self._adc.find_channel(name, False) for name in ("voltage0", "voltage1")
         ]
 
-    def _silence_transmitter(self) -> None:
-        """Until the Pluto is power-cycled or another program turns it back on."""
-        self._phy.find_channel("voltage0", True).attrs["hardwaregain"].value = str(TX_MIN_GAIN_DB)
-        self._phy.find_channel("altvoltage1", True).attrs["powerdown"].value = "1"
+    def transmitter(self) -> PlutoTransmitter:
+        return PlutoTransmitter(self._phy, self._context.find_device("cf-ad9361-dds-core-lpc"))
 
     def info(self) -> dict[str, str]:
         details = {

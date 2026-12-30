@@ -18,10 +18,11 @@ numpy = ">=2"
 scipy = "*"
 matplotlib-base = "*"
 pytest = ">=8"
+pytest-xdist = "*"
 ruff = "*"
 
 [tasks]
 images = "uhd_images_downloader -i .uhd-images -t 'b2xx_(b200_fpga|common_fw)_default'"
 synthscope = "python -m synthscope"
-test = "pytest -q"
+test = "pytest -q -n 4"
 lint = "ruff check src tests"

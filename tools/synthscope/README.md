@@ -9,7 +9,7 @@ present, on frequency, stable and clean?
 radio's receive port** (RX on the Pluto, RX2 on the B200). The LMX2572 can deliver about +9 dBm.
 The Pluto is damaged above +2.5 dBm and the B200 above -15 dBm. The tool refuses to run with
 less than 25 dB stated, but it cannot check what is fitted. Leave the radio's transmit port
-unconnected.
+unconnected except during `selftest`.
 
 Output A is J4. Its unused half is already terminated on the board. If output B is enabled,
 put a 50 ohm load on whichever of J4 and J5 is not in use.
@@ -25,10 +25,24 @@ pixi run synthscope info --radio b200
 
 The Pluto is reached over USB, not its network address, so a LAN on 192.168.2.x does not matter.
 It must be set to tune to 6 GHz; `info` shows its range. Stock units stop at 3.8 GHz. The tool
-turns the Pluto's transmitter off, and it stays off until the Pluto restarts or another program
+turns the Pluto's transmitter off (except during `selftest`), and it stays off until the Pluto restarts or another program
 turns it on.
 
 UHD comes from conda-forge because the Homebrew build has no Python API.
+
+## Check the Pluto first
+
+```bash
+pixi run synthscope selftest
+```
+
+**Disconnect the synth**, then cable the Pluto's TX to its RX through 20 to 30 dB of attenuation.
+The Pluto sends low-power tones, clean and deliberately faulty, and the command confirms that
+each gets the right verdict. It takes about 25 seconds and always turns the transmitter off.
+TX and RX share a crystal, so it does not test absolute frequency accuracy, and phase noise
+looks better than it will with the synth.
+
+**Refit 40 dB before connecting the synth.** The self-test attenuation is not enough.
 
 ## Use
 
@@ -78,6 +92,7 @@ Exit codes: 0 pass, 1 fail, 2 could not run, 3 marginal or inconclusive.
 - Levels are in dBFS, not dBm.
 - Harmonics above 6 GHz, and spurs outside the 2 MHz capture such as the 100 MHz reference
   spurs, need `scan` or are out of reach.
+- Spurs are listed but do not change the verdict unless they add up to a phase jitter failure.
 
 ## Development
 

@@ -94,6 +94,15 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--seconds", type=positive, default=1)
     p.add_argument("-o", "--output", type=Path, required=True, metavar="BASE")
 
+    p = commands.add_parser(
+        "selftest",
+        help="test the Pluto and cabling with its own transmitter",
+        description="Transmits at low power from the Pluto's TX port. Disconnect the synth and "
+                    "cable TX to RX through 20 to 30 dB of attenuation first.",
+    )
+    p.add_argument("freq", type=frequency, nargs="?", default=5.8e9)
+    p.add_argument("--uri", default="usb:", help="Pluto address (default: the one on USB)")
+
     p = commands.add_parser("analyze", help="measure a recording")
     p.add_argument("recording", type=Path)
     p.add_argument("--plot", type=Path, metavar="PNG")
@@ -241,6 +250,22 @@ def cmd_capture(args) -> int:
     print(f"Saved {len(cap.iq)} samples to {path} (gain {cap.gain_db:g} dB, "
           f"peak {measure.peak_dbfs(cap):.1f} dBFS)")
     return 0
+
+
+def cmd_selftest(args) -> int:
+    from synthscope import selftest
+    from synthscope.pluto import LibiioDevice, PlutoReceiver
+
+    device = LibiioDevice(args.uri)
+    rx = PlutoReceiver(device)
+    rx.capture(args.freq, measure.RATE_HZ, 0.02, 0)  # Sets the rate the test tones depend on.
+    with device.transmitter() as tx:
+        results = selftest.run(rx, tx, args.freq)
+    for r in results:
+        print(f"  {'ok' if r.ok else 'WRONG':<7}{r.name:<17}{r.detail}")
+    ok = all(r.ok for r in results)
+    print("Self-test passed" if ok else "Self-test FAILED: do not trust synth results yet")
+    return 0 if ok else 1
 
 
 def cmd_analyze(args) -> int:
