@@ -2,6 +2,8 @@
 
 import argparse
 import math
+import textwrap
+from collections.abc import Sequence
 from decimal import Decimal, InvalidOperation
 
 from radar_synth.commands.devices import RECOMMENDED_ATTEN_DB
@@ -12,7 +14,44 @@ from radar_synth.synth.chirp import MAX_OUTPUT_HZ, MIN_OUTPUT_HZ
 SECONDS = {"ms": Decimal("1e-3"), "us": Decimal("1e-6"), "s": Decimal(1)}
 SCALES = {"k": 1_000, "M": 1_000_000, "G": 1_000_000_000}
 
+HELP_WIDTH = 80
+
+LOCK_EXIT_CODES = "Exit codes: 0 locked, 1 not locked, 2 could not run."
+VERDICT_EXIT_CODES = "Exit codes: 0 pass, 1 fail, 2 could not run, 3 marginal or inconclusive."
+
 type Commands = argparse._SubParsersAction[argparse.ArgumentParser]
+
+
+def add_command(
+    commands: Commands,
+    name: str,
+    about: str,
+    examples: str,
+    parents: Sequence[argparse.ArgumentParser] = (),
+) -> argparse.ArgumentParser:
+    """Add a command whose help says what it does and shows how to use it.
+
+    Args:
+        commands: The group to add it to.
+        name: The word that selects it.
+        about: A short line for the list of commands. More sentences may follow after a blank
+            line; only the command's own help shows them.
+        examples: Whole commands, one to a line. Other text, such as exit codes, may follow
+            after a blank line.
+        parents: Parsers whose options it shares.
+
+    Returns:
+        The command's parser.
+    """
+    short, _, more = about.partition("\n\n")
+    sentence = f"{short[0].upper()}{short[1:]}"
+    whole = f"{sentence.rstrip('.?')}{'?' if short.endswith('?') else '.'} {more}".strip()
+    commands_shown, _, after = examples.partition("\n\n")
+    epilog = f"examples:\n{textwrap.indent(commands_shown, '  ')}"
+    return commands.add_parser(
+        name, parents=parents, help=short, description=textwrap.fill(whole, HELP_WIDTH),
+        epilog=f"{epilog}\n\n{after}" if after else epilog,
+        formatter_class=argparse.RawDescriptionHelpFormatter)
 
 
 def _in_hz(text: str) -> Decimal:
@@ -53,7 +92,8 @@ def duration(text: str) -> float:
     """Read a time such as 1ms or 500us, in seconds."""
     for unit, seconds in SECONDS.items():
         if text.endswith(unit):
-            return positive(text.removesuffix(unit)) * float(seconds)
+            # Dividing is exact where multiplying by 1e-6 is not, and 100us is a limit.
+            return positive(text.removesuffix(unit)) / float(1 / seconds)
     raise argparse.ArgumentTypeError(f"{text!r} is not a time such as 1ms or 500us")
 
 
@@ -99,8 +139,10 @@ def board_options() -> argparse.ArgumentParser:
 def radio_options() -> argparse.ArgumentParser:
     """Options that choose the radio."""
     options = argparse.ArgumentParser(add_help=False)
-    options.add_argument("--radio", choices=SPECS, default="pluto")
-    options.add_argument("--sim", choices=SimReceiver.MODES, help="simulate, with no hardware")
+    options.add_argument("--radio", choices=SPECS, default="pluto",
+                         help="which radio to use (default: pluto)")
+    options.add_argument("--sim", choices=SimReceiver.MODES,
+                         help="simulate a synth in this condition, with no hardware")
     options.add_argument("--uri", help="Pluto address (default: the one on USB)")
     options.add_argument("--serial", help="B200 serial number, if several are attached")
     options.add_argument("--ref", choices=("internal", "external"),
@@ -115,5 +157,5 @@ def receive_options() -> argparse.ArgumentParser:
                          help="attenuation fitted between synth and radio, in dB; "
                               f"{RECOMMENDED_ATTEN_DB} recommended")
     options.add_argument("--gain", type=gain, default="auto",
-                         help="receive gain in dB (default: auto)")
+                         help="receive gain in dB, or auto (default: auto)")
     return options

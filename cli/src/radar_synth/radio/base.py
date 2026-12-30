@@ -25,6 +25,8 @@ class ReceiverSpec:
     max_input_dbm: float  # damage limit
     min_atten_db: float  # keeps the synth's +9.3 dBm maximum near or below -15 dBm
     reference_ppm: float
+    max_burst_rate_hz: float  # of a capture short enough to fit the receiver's memory
+    max_burst_samples: int
 
     @property
     def tolerance_ppm(self) -> float:
@@ -43,6 +45,8 @@ B200 = ReceiverSpec(
     max_input_dbm=-15,
     min_atten_db=25,
     reference_ppm=2,
+    max_burst_rate_hz=8e6,
+    max_burst_samples=1 << 19,
 )
 PLUTO = ReceiverSpec(
     name="pluto",
@@ -56,6 +60,8 @@ PLUTO = ReceiverSpec(
     max_input_dbm=2.5,
     min_atten_db=25,
     reference_ppm=25,
+    max_burst_rate_hz=20e6,
+    max_burst_samples=(1 << 19) - 64,  # half of one block, less the filter's run-in
 )
 SPECS = {spec.name: spec for spec in (PLUTO, B200)}
 
@@ -90,16 +96,29 @@ class Receiver(Protocol):
         """Record at freq. lo_shift moves the receiver's own LO, not the capture."""
         ...
 
+    def burst(self, freq: float, rate: float, seconds: float, gain: float) -> Capture:
+        """Record at least this long without a gap, over as much as max_burst_rate_hz."""
+        ...
+
     def info(self) -> dict[str, str]:
         """What the receiver reports about itself."""
         ...
 
 
 def check_tunable(spec: ReceiverSpec, freq: float, rate: float) -> None:
+    _check(spec, freq, rate, spec.max_rate_hz)
+
+
+def check_burst(spec: ReceiverSpec, freq: float, rate: float) -> None:
+    """Refuse a burst the receiver cannot make."""
+    _check(spec, freq, rate, spec.max_burst_rate_hz)
+
+
+def _check(spec: ReceiverSpec, freq: float, rate: float, max_rate: float) -> None:
     if not spec.rf_min_hz <= freq <= spec.rf_max_hz:
         raise TuneError(
             f"{freq / 1e6:.3f} MHz is outside this {spec.title}'s range, "
             f"{spec.rf_min_hz / 1e6:g} to {spec.rf_max_hz / 1e6:g} MHz"
         )
-    if not 0 < rate <= spec.max_rate_hz:
-        raise TuneError(f"the {spec.title} rate must be at most {spec.max_rate_hz / 1e6:g} MS/s")
+    if not 0 < rate <= max_rate:
+        raise TuneError(f"the {spec.title} rate must be at most {max_rate / 1e6:g} MS/s")

@@ -6,6 +6,7 @@ Dual PLL radar transmitter, design for prototyping
 | `hardware/` | KiCad design, enclosure and fabrication files |
 | `firmware/` | MicroPython for the board |
 | `cli/` | the `radar-synth` command: control the board, watch its spectrum, measure its output |
+| `docs/` | the guide to using it, and design notes |
 | `tests/` | firmware tests |
 
 ## Command line
@@ -16,7 +17,8 @@ brew install pixi
 ./radar-synth view start --atten 40
 ```
 
-See [cli/README.md](cli/README.md). Fit the attenuator it describes before connecting a radio.
+**Fit 40 dB of attenuation before connecting a radio.** See [Using radar-synth](docs/using-radar-synth.md)
+to get started, and [cli/README.md](cli/README.md) for the details.
 
 ## Firmware
 

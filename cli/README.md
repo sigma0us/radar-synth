@@ -3,6 +3,8 @@
 One tool to control the radar-synth board, watch its spectrum and measure its output. It uses an
 ADALM-PLUTO (default) or an Ettus USRP B200 to listen.
 
+**New here? Start with [Using radar-synth](../docs/using-radar-synth.md).** This page is the reference.
+
 | Group | Commands | Needs |
 |---|---|---|
 | `synth` | `status`, `freq`, `chirp`, `power`, `on`, `off`, `registers` | the board on USB |
@@ -11,7 +13,7 @@ ADALM-PLUTO (default) or an Ettus USRP B200 to listen.
 | `radio` | `info`, `selftest` | a radio |
 
 Run `./radar-synth` from the top of the repository, or by its path from any other folder. Add
-`--help` to any command.
+`--help` to any command for its options, examples and exit codes.
 
 ```bash
 brew install pixi                               # once
@@ -100,13 +102,15 @@ With the board on USB and running this repository's firmware:
 
 - The chip repeats the sweep by itself until `freq`, `off` or a restart.
 - Bandwidth: up to 10 MHz from 3.2 GHz up, 5 MHz from 1.6 GHz, 2.5 MHz from 800 MHz, and so on.
-- One sweep takes 100 us to 1.31 ms. Give either that or the rate.
+- One sweep takes 100 us to 1.31 ms. Give either that or the rate. The longest that fits depends on
+  the bandwidth: 1.29 ms at 10 MHz, 1.12 ms at 1 MHz.
 - Rates come in steps of about 0.3 MHz/ms from 3.2 GHz up. The bandwidth is kept and the time
   moves, so 10 MHz in 1 ms takes 986.90 us. The command prints what the chip really does.
-- A sawtooth needs about 25 us to settle after each jump back, and overshoots by up to about
-  1 MHz below its start for a few microseconds. A triangle does neither.
-- The live view moves to the middle of the sweep. It shows 6.4 MHz at most, and its error, lock
-  check and phase noise mean nothing during a chirp. Nor do the `measure` commands.
+- A sawtooth needs about 25 us to settle after each jump back, and dips below its start for a few
+  microseconds: by up to 3 MHz for a 10 MHz sweep. Keep that far from a band edge. A triangle does
+  neither.
+- The live view switches to Chirp mode, and back to CW after `synth freq`. The `measure` commands
+  need a steady tone.
 
 ## Live view in a browser
 
@@ -140,6 +144,37 @@ With the board on USB and running this repository's firmware:
 - In a wide sweep, the Pluto adds lines of its own: harmonics of its clock, and faint
   copies of the synth about 30 dB down. Both are labelled. The saw-tooth noise floor is also the Pluto's.
 - Live readings come from 30 ms captures. Use the lock check, which records 2 s, for a verdict.
+
+### Chirp mode
+
+`synth chirp` switches the page to **Chirp**, or press it and enter the chirp by hand. The view then
+shows one complete sweep at a time instead of a spectrum.
+
+| Part | Shows |
+|---|---|
+| One sweep | level against frequency, across, and time into the sweep, down |
+| Frequency error | how far the sweep strays from a straight line, and when it settles |
+| Level across the sweep | flatness, including the receiver's own response |
+| Past sweeps | one row for each sweep captured |
+
+- **Run** shows the newest sweep, several times a second. **Single** takes the next one and holds it.
+- **Average** lines up 4, 16 or 64 sweeps from one capture. What repeats stays, and noise falls with
+  the square root of the number. It hides differences between sweeps. Slow, wide sweeps may not all
+  fit in the receiver's memory; the page says how many were used.
+- **Time detail** resolves the frequency error and the sweep plot 2 or 4 times finer in time. That
+  makes the error noisier, which averaging makes up for, and blurs the sweep plot in frequency.
+- **Range** sets how far below the peak the colours reach: 20 dB shows only the sweep, 100 dB shows
+  the noise. **Colours** offers Blue, Viridis, Magma and Turbo, for every waterfall. Both change only
+  this browser, and work on a held sweep.
+- At 100 us there are 10,000 sweeps a second, so most are not shown. With **Average** off, each one
+  shown is a single real sweep.
+- A longer sweep of the same bandwidth draws a thinner line. The guide
+  [explains why](../docs/using-radar-synth.md#why-the-line-has-a-thickness).
+- No wire joins the synth to the receiver. The start is found in the signal, from the jump back or
+  the turn. That can put the start frequency out by about 50 kHz on the fastest sawtooth, and less
+  on slower ones.
+- The Pluto shows sweeps up to 10 MHz wide if its receive filter opens to 40 MHz or more. An
+  unmodified one, and the B200, stop at about 3.8 MHz.
 
 ## Measure
 

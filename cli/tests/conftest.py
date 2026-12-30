@@ -65,6 +65,13 @@ class FakeRepl:
         self.closed = True
 
 
+@pytest.fixture(autouse=True)
+def state_dir(tmp_path, monkeypatch):
+    """Keep every test away from a live view that is really running on this computer."""
+    monkeypatch.setenv("RADAR_SYNTH_STATE_DIR", str(tmp_path / "state"))
+    return tmp_path / "state"
+
+
 @pytest.fixture(params=[False, True], ids=["older_board", "switched_supply"])
 def board(monkeypatch, request):
     """Each kind of simulated board after the firmware's own main.py has started it."""

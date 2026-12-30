@@ -8,7 +8,7 @@ import structlog
 import uvicorn
 
 from radar_synth.commands.devices import open_receiver, require_attenuation
-from radar_synth.commands.options import Commands, frequency, receive_options
+from radar_synth.commands.options import Commands, add_command, frequency, receive_options
 from radar_synth.radio.base import SPECS
 from radar_synth.radio.sim import SimReceiver
 from radar_synth.view import daemon
@@ -29,19 +29,26 @@ def add_parser(commands: Commands) -> None:
     Args:
         commands: The program's subcommands.
     """
-    group = commands.add_parser("view", help="watch the live spectrum in a web browser")
+    group = commands.add_parser(
+        "view", help="watch the live spectrum or chirps in a web browser",
+        description="Watch the live spectrum or chirps in a web browser.")
     actions = group.add_subparsers(dest="action", required=True, metavar="{start,stop,status}")
-    p = actions.add_parser("start", parents=[receive_options()],
-                           help="start the viewer in the background")
+    p = add_command(
+        actions, "start", "start the viewer in the background\n\n"
+        "It prints the address to open, and holds the radio until 'view stop'.",
+        "radar-synth view start --atten 40\nradar-synth view start 5.7G --atten 40 --external\n"
+        "radar-synth view start --sim locked    # try it without hardware", [receive_options()])
     p.add_argument("freq", type=frequency, nargs="?", default=DEFAULT_FREQ_HZ,
                    help="frequency the synth should produce (default: 5.8G)")
     p.add_argument("--port", type=int, default=DEFAULT_PORT, help="web port (default: 8765)")
     p.add_argument("--external", action="store_true",
                    help="let other computers on the local network watch; there is no login")
     p.set_defaults(run=start)
-    p = actions.add_parser("stop", help="stop the viewer and release the radio")
+    p = add_command(actions, "stop", "stop the viewer and release the radio",
+                    "radar-synth view stop")
     p.set_defaults(run=stop)
-    p = actions.add_parser("status", help="show whether the viewer is running")
+    p = add_command(actions, "status", "show whether the viewer is running, and where",
+                    "radar-synth view status\n\nExit codes: 0 running, 1 not running.")
     p.set_defaults(run=status)
     p = actions.add_parser("run")  # used by start; left out of the help
     p.add_argument("options")

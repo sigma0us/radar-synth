@@ -10,7 +10,9 @@ from dataclasses import asdict
 
 from radar_synth.commands.devices import open_synth
 from radar_synth.commands.options import (
+    LOCK_EXIT_CODES,
     Commands,
+    add_command,
     bandwidth,
     board_options,
     duration,
@@ -21,7 +23,7 @@ from radar_synth.synth.chirp import Chirp, ChirpRequest
 from radar_synth.synth.control import LAST_REGISTER, MAX_POWER, State, Synth
 from radar_synth.synth.sim import SimBoard
 from radar_synth.view import daemon
-from radar_synth.view.schema import SynthTuned
+from radar_synth.view.schema import ChirpSettings, SynthChirped, SynthTuned
 
 NOT_LOCKED = 1  # the same exit code as a failed measurement
 
@@ -43,17 +45,44 @@ def register_range(text: str) -> range:
     raise argparse.ArgumentTypeError(f"give a register or range within 0-{LAST_REGISTER}")
 
 
-def _add_chirp(p: argparse.ArgumentParser) -> None:
-    p.add_argument("freq", type=synth_frequency, help="where the sweep starts")
+def _add_no_view(p: argparse.ArgumentParser) -> None:
+    p.add_argument("--no-view", action="store_true",
+                   help="leave a running live view where it is, instead of moving it")
+
+
+def _add_freq(actions: Commands, board: argparse.ArgumentParser) -> None:
+    p = add_command(
+        actions, "freq", "tune to a steady tone, with RF off until locked\n\n"
+        "This also ends a chirp. A live view running on this computer moves to the new frequency.",
+        "radar-synth synth freq 5.8G\nradar-synth synth freq 5790.5M --no-view\n\n"
+        f"{LOCK_EXIT_CODES}", [board])
+    p.add_argument("freq", type=synth_frequency, help="12.5M to 6.4G, in whole Hz")
+    _add_no_view(p)
+
+
+def _add_chirp(actions: Commands, board: argparse.ArgumentParser) -> None:
+    p = add_command(
+        actions, "chirp", "sweep repeatedly, until synth freq or synth off\n\n"
+        "One sweep takes 100 us to 1.31 ms. The chip climbs in whole steps, so the time may move "
+        "to fit the bandwidth; the command prints what the chip really does. A live view running "
+        "on this computer switches to Chirp mode.",
+        "radar-synth synth chirp 5.8G --bandwidth 10M --rate 10M/ms\n"
+        "radar-synth synth chirp 5.8G --bandwidth 10M --time 1.31ms --center\n"
+        "radar-synth synth chirp 5.8G --bandwidth 1M --time 100us --triangle\n"
+        f"radar-synth synth freq 5.8G    # back to a steady tone\n\n{LOCK_EXIT_CODES}", [board])
+    p.add_argument("freq", type=synth_frequency,
+                   help="where the sweep starts, or its middle with --center")
     p.add_argument("--bandwidth", type=bandwidth, required=True, metavar="HZ",
                    help="up to 10M from 3.2 GHz up, half that from 1.6 GHz, and so on")
     pace = p.add_mutually_exclusive_group(required=True)
     pace.add_argument("--rate", type=sweep_rate, help="how fast to sweep, such as 10M/ms")
-    pace.add_argument("--time", type=duration, help="or how long one sweep takes, such as 1ms")
+    pace.add_argument("--time", type=duration,
+                      help="or how long one sweep takes, such as 1ms or 100us")
     p.add_argument("--center", "--centre", dest="centred", action="store_true",
                    help="FREQ is the middle of the sweep, not the start")
     p.add_argument("--triangle", action="store_true",
                    help="sweep up then down, instead of jumping back to the start")
+    _add_no_view(p)
 
 
 def add_parser(commands: Commands) -> None:
@@ -65,28 +94,31 @@ def add_parser(commands: Commands) -> None:
     board = argparse.ArgumentParser(add_help=False, parents=[board_options()])
     board.add_argument("--sim", action="store_true",
                        help="use a simulated board, which forgets everything between commands")
-    board.add_argument("--json", action="store_true")
-
+    board.add_argument("--json", action="store_true", help="print the result as JSON, for scripts")
     board.set_defaults(run=run)
 
-    group = commands.add_parser("synth", help="control the board's LMX2572 over USB")
+    group = commands.add_parser(
+        "synth", help="control the board's LMX2572 over USB",
+        description="Control the board's LMX2572 over USB. Settings last until the board restarts.")
     actions = group.add_subparsers(dest="action", required=True)
-    actions.add_parser("status", parents=[board], help="show lock, frequency, power and outputs")
-    p = actions.add_parser("freq", parents=[board], help="tune, with RF off until locked")
-    p.add_argument("freq", type=synth_frequency, help="12.5M to 6.4G")
-    chirp = actions.add_parser("chirp", parents=[board],
-                               help="sweep repeatedly, until synth freq or synth off")
-    _add_chirp(chirp)
-    for moves in (p, chirp):
-        moves.add_argument("--no-view", action="store_true",
-                           help="leave a running live view where it is, instead of moving it")
-    p = actions.add_parser("power", parents=[board], help="set output A's power code")
+    add_command(actions, "status", "show lock, frequency, power and outputs",
+                f"radar-synth synth status\nradar-synth synth status --json\n\n{LOCK_EXIT_CODES}",
+                [board])
+    _add_freq(actions, board)
+    _add_chirp(actions, board)
+    p = add_command(actions, "power", "set output A's power code",
+                    f"radar-synth synth power 20\n\n{LOCK_EXIT_CODES}", [board])
     p.add_argument("power", type=power_code,
                    help=f"0 to {MAX_POWER}; not dBm, and it has little effect above 35")
-    actions.add_parser("on", parents=[board], help="turn output A on, if locked")
-    actions.add_parser("off", parents=[board], help="turn output A off")
-    p = actions.add_parser("registers", parents=[board],
-                           help="read registers from the chip; this interrupts lock briefly")
+    add_command(actions, "on", "turn output A on, if locked",
+                f"radar-synth synth on\n\n{LOCK_EXIT_CODES}", [board])
+    add_command(actions, "off", "turn output A off",
+                f"radar-synth synth off\n\n{LOCK_EXIT_CODES}", [board])
+    p = add_command(
+        actions, "registers", "read registers from the chip; this interrupts lock briefly\n\n"
+        "A running chirp is not interrupted.",
+        "radar-synth synth registers\nradar-synth synth registers 44\n"
+        f"radar-synth synth registers 36-46\n\n{LOCK_EXIT_CODES}", [board])
     p.add_argument("registers", type=register_range, nargs="?",
                    default=range(LAST_REGISTER + 1), help="such as 44 or 36-46 (default: all)")
 
@@ -131,17 +163,22 @@ def _describe(state: State) -> str:
 
 
 def _move_view(state: State) -> None:
-    """Centre a running live view on the synth. Trouble there does not fail the command."""
+    """Show the synth's output in a running live view. Trouble there does not fail the command."""
     chirp = state.chirp
-    # A chirp's middle is not a whole number of Hz, so give the page a tidy one.
-    freq_hz = round((chirp.start_hz + chirp.stop_hz) / 2, -3) if chirp else state.freq_hz
     try:
-        moved = daemon.send(SynthTuned(action="synth_tuned", freq_hz=freq_hz))
-    except RuntimeError as exc:
+        if chirp:
+            expected = ChirpSettings(
+                start_hz=chirp.start_hz, bandwidth_hz=chirp.stop_hz - chirp.start_hz,
+                time_s=chirp.time_s, triangle=chirp.triangle)
+            moved = daemon.send(SynthChirped(action="synth_chirped", chirp=expected))
+        else:
+            moved = daemon.send(SynthTuned(action="synth_tuned", freq_hz=state.freq_hz))
+    except (RuntimeError, ValueError) as exc:
         print(f"Live view not moved: {exc}", file=sys.stderr)
         return
     if moved:
-        print(f"Live view moved to {freq_hz / 1e6:.6f} MHz", file=sys.stderr)
+        shown = "the chirp" if chirp else f"{state.freq_hz / 1e6:.6f} MHz"
+        print(f"Live view moved to {shown}", file=sys.stderr)
 
 
 def run(args: argparse.Namespace) -> int:

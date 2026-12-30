@@ -11,7 +11,8 @@ from numpy.typing import NDArray
 
 from radar_synth.analysis import measure
 from radar_synth.radio.base import Capture, Receiver, ReceiverSpec, check_tunable
-from radar_synth.view import frames
+from radar_synth.synth.chirp import Chirp
+from radar_synth.view import chirps, frames
 from radar_synth.view.live import Follower, NoiseAverage, Reading, read_carrier
 from radar_synth.view.schema import (
     Cancel,
@@ -23,6 +24,7 @@ from radar_synth.view.schema import (
     RunCheck,
     RunSteps,
     RunSweep,
+    SynthChirped,
     SynthTuned,
     ViewSettings,
 )
@@ -32,8 +34,6 @@ FRAME_INTERVAL_S = 0.1
 IDLE_WAIT_S = 0.1
 RETRY_S = 2.0
 STOP_TIMEOUT_S = 10.0
-# Automatic gain is chosen again when the level falls this far below its target.
-REGAIN_DB = 15
 SEARCH_RATE_HZ = measure.RATE_HZ  # wide enough for any allowed frequency error
 
 logger = structlog.get_logger(__name__)
@@ -74,6 +74,10 @@ class _Interruptible:
         self._check_cancelled()
         return self._receiver.capture(freq, rate, seconds, gain, lo_shift)
 
+    def burst(self, freq: float, rate: float, seconds: float, gain: float) -> Capture:
+        self._check_cancelled()
+        return self._receiver.burst(freq, rate, seconds, gain)
+
 
 class Engine:
     """Runs captures in the background and publishes what they show."""
@@ -83,7 +87,7 @@ class Engine:
         open_receiver: Callable[[], Receiver],
         hub: Publisher,
         settings: ViewSettings,
-        tune: Callable[[float], None] | None = None,
+        tune: Callable[[float | Chirp], None] | None = None,
         retry_s: float = RETRY_S,
     ) -> None:
         """Open the receiver, so that a missing radio is reported before anything starts.
@@ -92,7 +96,8 @@ class Engine:
             open_receiver: Opens the radio. Called again if the radio disappears.
             hub: Where messages go.
             settings: The first view.
-            tune: Tunes the synth, when software can. Otherwise the user is asked to.
+            tune: Tunes the synth or makes it chirp, when software can. Otherwise the user is
+                asked to.
             retry_s: Wait after a radio fault.
         """
         self._open_receiver = open_receiver
@@ -118,8 +123,7 @@ class Engine:
 
     def start(self) -> None:
         """Begin capturing."""
-        if self._tune:
-            self._tune(self._settings.centre_hz)
+        self._aim(self._settings)
         self._publish_state()
         self._thread.start()
 
@@ -150,7 +154,12 @@ class Engine:
             case RestartNoise():
                 self._restart_noise.set()
             case SynthTuned(freq_hz=freq_hz):
-                settings = self._settings.model_copy(update={"centre_hz": freq_hz})
+                settings = self._settings.model_copy(update={"centre_hz": freq_hz, "mode": "cw"})
+                self._check_view(settings)
+                self._configure(settings)
+            case SynthChirped(chirp=chirp):
+                changes = {"centre_hz": chirp.middle_hz, "mode": "chirp", "chirp": chirp}
+                settings = self._settings.model_copy(update=changes)
                 self._check_view(settings)
                 self._configure(settings)
             case Configure(settings=settings):
@@ -160,7 +169,16 @@ class Engine:
                 self._begin(command)
         self._wake.set()
 
+    def _aim(self, settings: ViewSettings) -> None:
+        """Make a synth that software controls produce what the view expects."""
+        if self._tune:
+            chirp = settings.chirp if settings.mode == "chirp" else None
+            self._tune(chirp.expected() if chirp else settings.centre_hz)
+
     def _check_view(self, settings: ViewSettings) -> None:
+        if settings.mode == "chirp" and settings.chirp:
+            chirps.rate_for(self._spec, settings.chirp)
+            return
         check_tunable(self._spec, settings.centre_hz, frames.rate_for(settings.span_hz))
 
     def _refuse_if_busy(self) -> None:
@@ -170,16 +188,21 @@ class Engine:
     def _configure(self, settings: ViewSettings) -> None:
         with self._lock:
             self._refuse_if_busy()
-            moved = settings.centre_hz != self._settings.centre_hz
-            self._settings = settings
+            old, self._settings = self._settings, settings
             self._auto_gain = None
-            if moved and self._tune:
-                self._tune(settings.centre_hz)
+            if old.mode != settings.mode:
+                self._restart_noise.set()
+            if (old.centre_hz, old.mode, old.chirp) != (
+                settings.centre_hz, settings.mode, settings.chirp
+            ):
+                self._aim(settings)
         self._publish_state()
 
     def _begin(self, job: Job) -> None:
         with self._lock:
             self._refuse_if_busy()
+            if self._settings.mode == "chirp":
+                raise ValueError("This needs a steady tone. Switch to CW mode first.")
             self._cancelled.clear()
             self._next_step.clear()
             self._job = job
@@ -222,7 +245,10 @@ class Engine:
             self._run_job(receiver, self._job)
         elif self._hub.has_viewers:
             began = time.monotonic()
-            self._live(receiver)
+            if self._settings.mode == "chirp":
+                self._live_chirp(receiver)
+            else:
+                self._live(receiver)
             self._pause(FRAME_INTERVAL_S - (time.monotonic() - began))
         else:
             self._pause(IDLE_WAIT_S)
@@ -251,6 +277,12 @@ class Engine:
             self._auto_gain = measure.auto_gain(receiver, settings.centre_hz, rate)
         return self._auto_gain
 
+    def _live_chirp(self, receiver: Receiver) -> None:
+        settings = self._settings
+        frame, self._auto_gain = chirps.capture_frame(receiver, settings, self._auto_gain)
+        if settings is self._settings:
+            self._hub.publish("chirp", {"time": time.time(), **frame})
+
     def _live(self, receiver: Receiver) -> None:
         settings = self._settings
         gain = self._gain(receiver, settings)
@@ -258,12 +290,7 @@ class Engine:
         follower = self._following(receiver, settings, gain)
         tuned = follower.tuned_hz if follower else settings.centre_hz
         cap = receiver.capture(tuned, rate, LIVE_SECONDS, gain)
-        peak = measure.peak_dbfs(cap)
-        too_high = peak > measure.CLIP_DBFS and gain > 0
-        too_low = (
-            peak < measure.AUTO_GAIN_TARGET_DBFS - REGAIN_DB and gain < measure.AUTO_GAIN_MAX_DB
-        )
-        if settings.gain_db is None and (too_high or too_low):
+        if settings.gain_db is None and measure.gain_is_off(measure.peak_dbfs(cap), gain):
             self._auto_gain = None
         if settings is self._settings:
             frame = self._measure(cap, settings, follower)

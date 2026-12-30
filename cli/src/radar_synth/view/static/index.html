@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="/static/style.css">
 <script type="module" src="/static/app.js"></script>
 </head>
-<body>
+<body data-mode="cw">
 <header>
   <h1>Radar synth</h1>
   <p id="source" class="quiet"></p>
@@ -17,17 +17,44 @@
 </header>
 
 <form id="controls" class="bar" autocomplete="off">
-  <label>Synth frequency <span class="unit"><input id="centre" class="control" inputmode="decimal" size="11"> MHz</span></label>
-  <label>Span <select id="span" class="control"></select></label>
-  <label>Resolution <select id="rbw" class="control"></select></label>
+  <div class="modes" role="group" aria-label="Mode">
+    <button type="button" id="mode-cw" class="control" aria-pressed="true">CW</button>
+    <button type="button" id="mode-chirp" class="control" aria-pressed="false">Chirp</button>
+  </div>
+  <label class="cw-only">Synth frequency <span class="unit"><input id="centre" class="control" inputmode="decimal" size="11"> MHz</span></label>
+  <label class="cw-only">Span <select id="span" class="control"></select></label>
+  <label class="cw-only">Resolution <select id="rbw" class="control"></select></label>
+  <label class="chirp-only">Start <span class="unit"><input id="chirp-start" class="control" inputmode="decimal" size="11"> MHz</span></label>
+  <label class="chirp-only">Bandwidth <span class="unit"><input id="chirp-bandwidth" class="control" inputmode="decimal" size="8"> MHz</span></label>
+  <label class="chirp-only">Sweep time <span class="unit"><input id="chirp-time" class="control" inputmode="decimal" size="7"> µs</span></label>
+  <label class="chirp-only">Shape
+    <select id="chirp-shape" class="control"><option value="sawtooth">Sawtooth</option><option value="triangle">Triangle</option></select>
+  </label>
   <label>Gain <select id="gain" class="control"></select></label>
-  <label>Average
+  <label class="chirp-only">Average
+    <select id="chirp-average" class="control">
+      <option value="1">Off</option><option value="4">4 sweeps</option>
+      <option value="16">16 sweeps</option><option value="64">64 sweeps</option>
+    </select>
+  </label>
+  <label class="chirp-only">Time detail
+    <select id="chirp-detail" class="control">
+      <option value="1">Usual</option><option value="2">2× finer</option><option value="4">4× finer</option>
+    </select>
+  </label>
+  <label class="chirp-only">Range <select id="chirp-range"></select></label>
+  <label>Colours <select id="colours"></select></label>
+  <label class="cw-only">Average
     <select id="average">
       <option value="1">Off</option><option value="4" selected>4</option>
       <option value="16">16</option><option value="64">64</option>
     </select>
   </label>
-  <div class="buttons">
+  <div class="buttons chirp-only">
+    <button type="button" id="chirp-run" aria-pressed="true">Run</button>
+    <button type="button" id="chirp-single" aria-pressed="false">Single</button>
+  </div>
+  <div class="buttons cw-only">
     <button type="button" id="follow" class="control" aria-pressed="false">Follow signal</button>
     <button type="button" id="maxhold" aria-pressed="false">Max hold</button>
     <button type="button" id="freeze" aria-pressed="false">Freeze</button>
@@ -36,8 +63,8 @@
 </form>
 <p id="notice" role="alert" hidden></p>
 
-<main>
-  <section id="spectrum-panel" aria-label="Spectrum">
+<main class="cw-only">
+  <section id="spectrum-panel" class="plot-panel" aria-label="Spectrum">
     <div class="plot-head">
       <h2>Spectrum</h2>
       <p id="spectrum-legend" class="legend"></p>
@@ -51,8 +78,8 @@
   <aside>
     <section aria-label="Signal">
       <h2>Signal</h2>
-      <p id="frequency">No signal</p>
-      <dl id="readings"></dl>
+      <p id="frequency" class="headline">No signal</p>
+      <dl id="readings" class="readings"></dl>
     </section>
     <section aria-label="Lock check">
       <h2>Lock check</h2>
@@ -66,7 +93,7 @@
     </section>
   </aside>
 
-  <section id="detail-panel">
+  <section class="plot-panel detail">
     <div role="tablist" aria-label="Measurements">
       <button role="tab" id="tab-noise" aria-controls="view-noise" aria-selected="true">Phase noise</button>
       <button role="tab" id="tab-track" aria-controls="view-track" aria-selected="false" tabindex="-1">Frequency over time</button>
@@ -86,7 +113,7 @@
       <canvas id="track" role="img" aria-label="Carrier frequency over the last two minutes"></canvas>
     </div>
     <div role="tabpanel" id="view-waterfall" aria-labelledby="tab-waterfall" hidden>
-      <p class="summary">Newest at the top. Darker is stronger in light mode, brighter in dark mode.</p>
+      <p class="summary">Newest at the top. Colours run from −120 to −20 dBFS.</p>
       <canvas id="waterfall" role="img" aria-label="Spectrum history"></canvas>
     </div>
     <div role="tabpanel" id="view-sweep" aria-labelledby="tab-sweep" hidden>
@@ -107,6 +134,45 @@
       <p id="steps-text" class="prompt" role="status">Checks that the synth goes where it is told. A signal that is present but not locked fails this test.</p>
       <button type="button" id="steps-next" class="control primary" hidden>Measure this step</button>
       <table id="steps-results"></table>
+    </div>
+  </section>
+</main>
+
+<main class="chirp-only">
+  <section class="plot-panel" aria-label="One sweep">
+    <div class="plot-head">
+      <h2>One sweep</h2>
+      <p id="chirp-status" class="quiet" role="status"></p>
+      <p class="scale"><span id="scale-low"></span><canvas id="scale-strip" aria-hidden="true"></canvas><span>Peak</span></p>
+    </div>
+    <canvas id="chirp-map" role="img" aria-label="Level against frequency, across, and time into the sweep, down. Measurements are listed beside it."></canvas>
+  </section>
+
+  <aside>
+    <section aria-label="Measurements">
+      <h2>Measured</h2>
+      <p id="chirp-title" class="headline">No sweep yet</p>
+      <dl id="chirp-readings" class="readings"></dl>
+    </section>
+  </aside>
+
+  <section class="plot-panel detail">
+    <div role="tablist" aria-label="Sweep details">
+      <button role="tab" id="tab-error" aria-controls="view-error" aria-selected="true">Frequency error</button>
+      <button role="tab" id="tab-level" aria-controls="view-level" aria-selected="false" tabindex="-1">Level across the sweep</button>
+      <button role="tab" id="tab-past" aria-controls="view-past" aria-selected="false" tabindex="-1">Past sweeps</button>
+    </div>
+    <div role="tabpanel" id="view-error" aria-labelledby="tab-error">
+      <p id="error-text" class="summary"></p>
+      <canvas id="chirp-error" role="img" aria-label="Frequency error against time into the sweep"></canvas>
+    </div>
+    <div role="tabpanel" id="view-level" aria-labelledby="tab-level" hidden>
+      <p class="summary">Includes the receiver's own response, which can tilt by a few dB over a wide sweep.</p>
+      <canvas id="chirp-level" role="img" aria-label="Level against frequency"></canvas>
+    </div>
+    <div role="tabpanel" id="view-past" aria-labelledby="tab-past" hidden>
+      <p class="summary">One row for each capture, newest at the top, over 30 dB. Many sweeps pass between rows.</p>
+      <canvas id="chirp-past" role="img" aria-label="Level against frequency for past sweeps"></canvas>
     </div>
   </section>
 </main>
