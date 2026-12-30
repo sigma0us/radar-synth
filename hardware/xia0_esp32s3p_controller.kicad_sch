@@ -2989,7 +2989,7 @@
 				)
 			)
 		)
-		(property "Footprint" "sigma0_Module:XIAO-ESP32S3P-SMD-2.54-21X17.8MM"
+		(property "Footprint" "radar-synth:XIAO-ESP32S3-Plus-SMD"
 			(at 145.034 126.746 0)
 			(hide yes)
 			(show_name no)
