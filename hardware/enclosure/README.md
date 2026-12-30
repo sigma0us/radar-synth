@@ -38,10 +38,10 @@ Four M2.5 x 12 socket head screws and four M2.5 hex nuts.
   slide into closed holes. An open tray was rejected because it leaves the board exposed.
 - USB-C and J6 sit one above the other and share one window.
 - The wall is recessed around each SMA so a mating nut can tighten fully.
-- The BOOT and RST holes reach the XIAO's buttons with a paper clip. The plain hole below them shows
-  D2.
+- Two small holes reach the XIAO's buttons with a paper clip: **B = boot, R = reset**. The
+  plain hole below them shows D2.
 - The logo is the unchanged single-color mark from `radar-flow/apps/www/public/brand`.
-- The labels use `stroke-font.scad` because the insides of A, B, D and R in a normal font were too
+- The labels use `stroke-font.scad` because the insides of A, B and R in a normal font were too
   thin for the slicer to print.
 - **There is no RF shielding.** The plastic is transparent at these frequencies.
 

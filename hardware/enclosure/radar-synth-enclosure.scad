@@ -72,6 +72,8 @@ logo_h = 17.5;
 logo_pos = [0, -17.6];
 title = [4.4, 2.2];     // letter height, width between stroke centers
 label = [4, 1.9];
+mark_d = 5.6;           // [mm] rings around the button holes
+mark_line = 0.7;
 text_edge = 3;          // [mm] labels to the lid edge
 
 $fn = 64;
@@ -104,6 +106,7 @@ screw_tip = head_seat - screw_len;
 
 assert(wall >= 2*lap_t + lap_gap - eps, "wall too thin for the lap joint");
 assert(lap_t >= min_wall, "lap below minimum wall");
+assert((mark_d - button_d)/2 - mark_line >= 0.84, "solid ring at the button hole too thin to print");
 assert(ceiling > usb_top, "lid hits the USB shell");
 assert(lid_rim - split >= seam_gap - eps, "lid would close on the rim");
 assert(screw_tip < nut_seat - nut_t, "screw does not pass through the nut");
@@ -178,7 +181,7 @@ module lid() {
             translate([p[0], p[1], 0]) cylinder(d = button_d, h = 50);
         translate([led_pos[0], led_pos[1], 0]) cylinder(d = led_d, h = 50);
         vents();
-        translate([0, 0, z_top - skin]) linear_extrude(skin + 1) { logo(); labels(); }
+        translate([0, 0, z_top - skin]) linear_extrude(skin + 1) { logo(); labels(); button_marks(); }
     }
 }
 
@@ -212,14 +215,25 @@ module logo() {
 
 module labels() {
     edge = outer[0]/2 - text_edge;
-    hole_x = boot_pos[0] + button_d/2 + 1;
-    lid_text("RADAR SYNTH", [0, 18.6], title, "center");
+    lid_text("RF SYNTH", [0, hole_pos[1]], title, "center");
     lid_text("REF IN", [-edge, sma_y_left[0]], label, "left");
     lid_text("RFA", [edge, sma_y_right[0]], label, "right");
     lid_text("RFB", [edge, sma_y_right[1]], label, "right");
-    lid_text("BOOT", [hole_x, boot_pos[1]], label, "left");
-    lid_text("USB", [-edge, usb_j6_y], label, "left");
-    lid_text("RST", [hole_x, reset_pos[1]], label, "left");
+}
+
+// The XIAO's own letters, B for boot and R for reset, each beside a ringed hole.
+module button_marks() {
+    for (b = [["B", boot_pos], ["R", reset_pos]]) {
+        translate(b[1]) ring();
+        lid_text(b[0], b[1] + [mark_d/2 + 1, 0], label, "left");
+    }
+}
+
+module ring() {
+    difference() {
+        circle(d = mark_d);
+        circle(d = mark_d - 2*mark_line);
+    }
 }
 
 module lid_text(txt, pos, size, halign) {
