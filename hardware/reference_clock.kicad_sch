@@ -6948,7 +6948,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "2K2"
 			(at 93.98 62.484 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6991,7 +6991,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "Panasonic Electronic Components"
 			(at 93.98 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -7002,7 +7002,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402JR-0710KL"
+		(property "MPN" "ERA-2AED222X"
 			(at 93.98 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -7024,7 +7024,7 @@
 				)
 			)
 		)
-		(property "SPN" "311-10KJRCT-ND"
+		(property "SPN" "P2.2KDECT-ND"
 			(at 93.98 58.42 0)
 			(hide yes)
 			(show_name no)

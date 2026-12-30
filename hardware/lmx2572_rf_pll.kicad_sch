@@ -6554,7 +6554,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "42e81bf4-4047-47d6-841a-e9e466e4e8ec")
 		(property "Reference" "R13"
 			(at 179.832 124.46 90)
@@ -8546,7 +8546,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "afe72d40-467e-4b37-a7ae-ce242380df9f")
 		(property "Reference" "C17"
 			(at 104.902 146.304 90)
