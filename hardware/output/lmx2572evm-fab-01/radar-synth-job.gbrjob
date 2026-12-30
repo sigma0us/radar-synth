@@ -3,9 +3,9 @@
     "GenerationSoftware": {
       "Vendor": "KiCad",
       "Application": "Pcbnew",
-      "Version": "9.0.0"
+      "Version": "10.0.5"
     },
-    "CreationDate": "2025-03-30T18:56:19-05:00"
+    "CreationDate": "2026-12-30T13:56:00-06:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -48,27 +48,17 @@
     },
     {
       "Path": "radar-synth-In1_Cu.g1",
-      "FileFunction": "Copper,L5,Inr",
+      "FileFunction": "Copper,L2,Inr",
       "FilePolarity": "Positive"
     },
     {
       "Path": "radar-synth-In2_Cu.g2",
-      "FileFunction": "Copper,L7,Inr",
+      "FileFunction": "Copper,L3,Inr",
       "FilePolarity": "Positive"
     },
     {
       "Path": "radar-synth-B_Cu.gbl",
       "FileFunction": "Copper,L4,Bot",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "radar-synth-F_Adhesive.gta",
-      "FileFunction": "Glue,Top",
-      "FilePolarity": "Positive"
-    },
-    {
-      "Path": "radar-synth-B_Adhesive.gba",
-      "FileFunction": "Glue,Bot",
       "FilePolarity": "Positive"
     },
     {
