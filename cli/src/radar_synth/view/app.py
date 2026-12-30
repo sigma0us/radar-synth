@@ -5,6 +5,7 @@ import ipaddress
 import socket
 from collections.abc import AsyncIterator, Awaitable
 from contextlib import asynccontextmanager, suppress
+from http import HTTPStatus
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -24,6 +25,7 @@ from radar_synth.view.schema import RBWS_HZ, SPANS_HZ, parse_command
 
 STATIC = Path(__file__).parent / "static"
 MAX_VIEWERS = 20
+VIEW_ONLY = "View only. Change settings on the computer running the server."
 POLICY_VIOLATION = 1008
 TRY_AGAIN_LATER = 1013
 HEADERS = {
@@ -78,9 +80,9 @@ class HostGuard:
             await response(scope, receive, send)
 
 
-def _same_site(ws: WebSocket) -> bool:
-    origin = ws.headers.get("origin")
-    return origin is None or urlsplit(origin).netloc == ws.headers.get("host")
+def _same_site(connection: HTTPConnection) -> bool:
+    origin = connection.headers.get("origin")
+    return origin is None or urlsplit(origin).netloc == connection.headers.get("host")
 
 
 def _explain(exc: ValueError) -> str:
@@ -104,10 +106,21 @@ async def _obey(ws: WebSocket, engine: Engine, can_control: bool) -> None:
         text = await ws.receive_text()
         try:
             if not can_control:
-                raise ValueError("View only. Change settings on the computer running the server.")
+                raise ValueError(VIEW_ONLY)
             engine.submit(parse_command(text))
         except ValueError as exc:
             await ws.send_text(encode("refused", {"message": _explain(exc)}))
+
+
+async def _answer(request: Request, engine: Engine) -> Response:
+    """Obey one command from the command line, under the same rules as the page's."""
+    if not (_same_site(request) and may_control(request)):
+        return JSONResponse({"message": VIEW_ONLY}, status_code=HTTPStatus.FORBIDDEN)
+    try:
+        engine.submit(parse_command((await request.body()).decode()))
+    except ValueError as exc:
+        return JSONResponse({"message": _explain(exc)}, status_code=HTTPStatus.CONFLICT)
+    return JSONResponse({})
 
 
 def create_app(engine: Engine, hub: Hub, instance: str) -> ASGIApp:
@@ -127,6 +140,9 @@ def create_app(engine: Engine, hub: Hub, instance: str) -> ASGIApp:
 
     async def status(_request: Request) -> Response:
         return JSONResponse({"instance": instance})
+
+    async def command(request: Request) -> Response:
+        return await _answer(request, engine)
 
     async def live(ws: WebSocket) -> None:
         if not _same_site(ws):
@@ -167,6 +183,7 @@ def create_app(engine: Engine, hub: Hub, instance: str) -> ASGIApp:
     routes = [
         Route("/", index),
         Route("/api/status", status),
+        Route("/api/command", command, methods=["POST"]),
         WebSocketRoute("/ws", live),
         Mount("/static", StaticFiles(directory=STATIC)),
     ]

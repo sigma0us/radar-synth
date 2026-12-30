@@ -23,6 +23,7 @@ from radar_synth.view.schema import (
     RunCheck,
     RunSteps,
     RunSweep,
+    SynthTuned,
     ViewSettings,
 )
 
@@ -148,6 +149,10 @@ class Engine:
                 self._next_step.set()
             case RestartNoise():
                 self._restart_noise.set()
+            case SynthTuned(freq_hz=freq_hz):
+                settings = self._settings.model_copy(update={"centre_hz": freq_hz})
+                self._check_view(settings)
+                self._configure(settings)
             case Configure(settings=settings):
                 self._check_view(settings)
                 self._configure(settings)

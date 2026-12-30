@@ -310,3 +310,10 @@ def test_phase_noise_builds_up_and_restarts(running):
 def test_the_page_refuses_steps_that_a_stuck_synth_could_pass():
     with pytest.raises(ValidationError, match="100 MHz"):
         parse_command('{"action": "steps", "freqs_hz": [5.7e9, 5.8e9, 5.9e9]}')
+
+
+def test_the_view_does_not_move_during_a_measurement():
+    engine = Engine(lambda: SimReceiver("locked"), Recorder(), ViewSettings(centre_hz=5.8e9))
+    engine.submit(parse_command('{"action": "check"}'))
+    with pytest.raises(ValueError, match="measurement is running"):
+        engine.submit(parse_command('{"action": "synth_tuned", "freq_hz": 5.7e9}'))

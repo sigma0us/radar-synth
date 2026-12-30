@@ -75,6 +75,9 @@ With the board on USB and running this repository's firmware:
 
 - `freq` turns RF off, tunes, and restores the outputs only once the PLL locks. If it does not
   lock, RF stays off: run `freq` again, then `on`.
+- `freq` also moves a live view that is running on this computer, so the page's synth frequency,
+  error and lock check match. Add `--no-view` to leave it. A measurement in progress there, or a
+  frequency beyond the radio's range, leaves the view where it is and says so.
 - The power code is not in dBm, and has little effect above 35. Keep the attenuation fitted.
 - Settings last until the board restarts. It then returns to 5.8 GHz with output A on.
 - `registers` interrupts lock and RF for a moment. The other commands, except `freq`, do not.

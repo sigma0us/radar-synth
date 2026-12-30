@@ -1,4 +1,4 @@
-"""What the browser may ask for, validated on arrival."""
+"""What the browser and the command line may ask for, validated on arrival."""
 
 from typing import Annotated, Literal, Self
 
@@ -52,6 +52,13 @@ class Configure(_Message):
     settings: ViewSettings
 
 
+class SynthTuned(_Message):
+    """The synth now produces another frequency, so centre the view there."""
+
+    action: Literal["synth_tuned"]
+    freq_hz: float
+
+
 class RunCheck(_Message):
     """Run the lock check at the centre frequency."""
 
@@ -103,18 +110,25 @@ class Cancel(_Message):
 
 
 type Job = RunCheck | RunSweep | RunSteps
-type Command = Configure | Job | NextStep | RestartNoise | Cancel
+type Command = Configure | SynthTuned | Job | NextStep | RestartNoise | Cancel
 
 _COMMAND: TypeAdapter[Command] = TypeAdapter(
     Annotated[
-        Configure | RunCheck | RunSweep | RunSteps | NextStep | RestartNoise | Cancel,
+        Configure
+        | SynthTuned
+        | RunCheck
+        | RunSweep
+        | RunSteps
+        | NextStep
+        | RestartNoise
+        | Cancel,
         Field(discriminator="action"),
     ]
 )
 
 
 def parse_command(text: str) -> Command:
-    """Read a command sent by the browser.
+    """Read a command.
 
     Args:
         text: The JSON message.

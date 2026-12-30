@@ -12,6 +12,8 @@ from radar_synth.commands.devices import open_synth
 from radar_synth.commands.options import Commands, board_options, synth_frequency
 from radar_synth.synth.control import LAST_REGISTER, MAX_POWER, State, Synth
 from radar_synth.synth.sim import SimBoard
+from radar_synth.view import daemon
+from radar_synth.view.schema import SynthTuned
 
 NOT_LOCKED = 1  # the same exit code as a failed measurement
 
@@ -51,6 +53,8 @@ def add_parser(commands: Commands) -> None:
     actions.add_parser("status", parents=[board], help="show lock, frequency, power and outputs")
     p = actions.add_parser("freq", parents=[board], help="tune, with RF off until locked")
     p.add_argument("freq", type=synth_frequency, help="12.5M to 6.4G")
+    p.add_argument("--no-view", action="store_true",
+                   help="leave a running live view where it is, instead of moving it to FREQ")
     p = actions.add_parser("power", parents=[board], help="set output A's power code")
     p.add_argument("power", type=power_code,
                    help=f"0 to {MAX_POWER}; not dBm, and it has little effect above 35")
@@ -90,6 +94,17 @@ def _describe(state: State) -> str:
     return f"{text}, output B on" if state.output_b else text
 
 
+def _move_view(freq_hz: int) -> None:
+    """Centre a running live view on the synth. Trouble there does not fail the command."""
+    try:
+        moved = daemon.send(SynthTuned(action="synth_tuned", freq_hz=freq_hz))
+    except RuntimeError as exc:
+        print(f"Live view not moved: {exc}", file=sys.stderr)
+        return
+    if moved:
+        print(f"Live view moved to {freq_hz / 1e6:.6f} MHz", file=sys.stderr)
+
+
 def run(args: argparse.Namespace) -> int:
     """Carry out a ``synth`` command.
 
@@ -113,4 +128,6 @@ def run(args: argparse.Namespace) -> int:
         for number, value in values.items():
             print(f"R{number} 0x{value:04X}")
         print(_describe(state))
+    if args.action == "freq" and not (args.sim or args.no_view):
+        _move_view(args.freq)
     return 0 if state.locked else NOT_LOCKED

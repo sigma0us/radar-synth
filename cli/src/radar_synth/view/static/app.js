@@ -92,9 +92,8 @@ const handlers = {
     showLink();
   },
   state(data) {
-    const first = model.state === null;
     model.state = data;
-    if (first) suggestRanges(data);
+    suggestRanges(data);
     showSettings(data.settings);
     $("source").textContent = data.simulated ? `Simulated synth and ${data.radio}` : data.radio;
     showControls();
@@ -134,19 +133,33 @@ function fillSelect(select, options) {
   select.replaceChildren(...options.map(([value, text]) => new Option(text, value)));
 }
 
+const filled = {}; // what the page last put in each box
+
+function fill(id, value) {
+  $(id).value = filled[id] = String(value);
+}
+
+function isUntouched(id) {
+  return $(id).value === (filled[id] ?? "");
+}
+
 function showSettings(settings, force = false) {
   const values = { centre: plainMhz(settings.centre_hz), span: settings.span_hz, rbw: settings.rbw_hz, gain: settings.gain_db ?? "" };
   for (const [id, value] of Object.entries(values)) {
-    if (force || document.activeElement !== $(id)) $(id).value = value;
+    // Typing is kept, but a box that merely has focus must not hold on to an old value.
+    if (force || document.activeElement !== $(id) || isUntouched(id)) fill(id, value);
   }
   toggle($("follow"), settings.follow);
 }
 
 function suggestRanges({ settings, rf_min_hz: low, rf_max_hz: high }) {
   const centre = settings.centre_hz;
-  $("sweep-start").value = plainMhz(Math.max(low, centre - 200e6));
-  $("sweep-stop").value = plainMhz(Math.min(high, centre + 200e6));
-  $("steps-freqs").value = [-10e6, 0, 10e6].map((d) => plainMhz(centre + d)).join(", ");
+  const ranges = {
+    "sweep-start": plainMhz(Math.max(low, centre - 200e6)),
+    "sweep-stop": plainMhz(Math.min(high, centre + 200e6)),
+    "steps-freqs": [-10e6, 0, 10e6].map((d) => plainMhz(centre + d)).join(", "),
+  };
+  for (const [id, value] of Object.entries(ranges)) if (isUntouched(id)) fill(id, value);
 }
 
 // Accepts MHz, or a number followed by G, M or k.

@@ -168,3 +168,75 @@ def test_stop_never_signals_a_process_that_is_not_the_server(state_dir):
     finally:
         os.kill(other.pid, signal.SIGKILL)
         other.wait()
+
+
+TUNED = {"action": "synth_tuned", "freq_hz": 5.7e9}
+
+
+def test_the_view_moves_with_the_synth_and_keeps_its_other_settings():
+    with client() as c, connect(c) as ws:
+        ws.send_text(json.dumps({"action": "configure", "settings": {
+            "centre_hz": 5.8e9, "span_hz": 400e3, "gain_db": 20, "follow": True}}))
+        assert c.post("/api/command", json=TUNED).status_code == 200
+        settings = receive(ws, "state", lambda s: s["settings"]["centre_hz"] == 5.7e9)["settings"]
+        assert (settings["span_hz"], settings["gain_db"], settings["follow"]) == (400e3, 20, True)
+        assert receive(ws, "frame", lambda f: f["centre_hz"] == 5.7e9)
+
+
+def test_only_this_computer_and_this_page_can_send_commands():
+    with client(REMOTE, "192.0.2.1:8765") as c:
+        assert c.post("/api/command", json=TUNED).status_code == 403
+    with client() as c:
+        evil = {"origin": "http://evil.example"}
+        assert c.post("/api/command", json=TUNED, headers=evil).status_code == 403
+        with connect(c) as ws:
+            assert receive(ws, "state")["settings"]["centre_hz"] == 5.8e9
+
+
+def test_a_command_the_view_cannot_obey_is_explained():
+    with client() as c:
+        reply = c.post("/api/command", json=TUNED | {"freq_hz": 6.2e9})
+        assert reply.status_code == 409
+        assert "range" in reply.json()["message"]
+
+
+@pytest.fixture
+def viewer(state_dir):
+    """A simulated live view, running in the background."""
+    port = free_port()
+    assert main(["view", "start", "--sim", "locked", "--port", port]) == 0
+    return port
+
+
+def shown_frequency(port):
+    from websockets.sync.client import connect as open_socket
+
+    with open_socket(f"ws://127.0.0.1:{port}/ws") as ws:
+        while True:
+            message = json.loads(ws.recv(timeout=5))
+            if message["kind"] == "state":
+                return message["data"]["settings"]["centre_hz"]
+
+
+def test_tuning_the_synth_moves_a_running_view(viewer, attached, capsys):
+    assert main(["synth", "freq", "5.7G"]) == 0
+    assert "Live view" in capsys.readouterr().err
+    assert shown_frequency(viewer) == 5.7e9
+    assert main(["synth", "freq", "5.6G", "--no-view"]) == 0
+    assert main(["synth", "freq", "5.5G", "--sim"]) == 0
+    assert main(["synth", "power", "20"]) == 0
+    assert shown_frequency(viewer) == 5.7e9
+
+
+def test_a_view_that_cannot_move_does_not_fail_the_command(viewer, attached, board, capsys):
+    assert main(["synth", "freq", "6.2G"]) == 0
+    assert "range" in capsys.readouterr().err
+    assert board.synth.rf_out_hz("A") == 6_200_000_000
+    assert shown_frequency(viewer) == 5.8e9
+
+
+def test_tuning_without_a_view_says_nothing_about_it(state_dir, attached, capsys):
+    assert main(["synth", "freq", "5.7G", "--json"]) == 0
+    captured = capsys.readouterr()
+    assert captured.err == ""
+    assert json.loads(captured.out)["freq_hz"] == 5_700_000_000

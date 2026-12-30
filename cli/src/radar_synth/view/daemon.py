@@ -12,10 +12,13 @@ from pathlib import Path
 import httpx
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from radar_synth.view.schema import Command
+
 LOCAL_HOST = "127.0.0.1"
 EVERY_INTERFACE = "0.0.0.0"
 START_TIMEOUT_S = 30.0
 STOP_TIMEOUT_S = 20.0
+SEND_TIMEOUT_S = 3.0
 POLL_S = 0.1
 # Reserved for documentation (RFC 5737). Connecting a UDP socket sends nothing.
 ROUTE_PROBE = ("192.0.2.1", 9)
@@ -128,6 +131,33 @@ def _is_ready(options: ServeOptions) -> bool:
         return bool(reply.json().get("instance") == options.instance)
     except (httpx.HTTPError, ValueError, AttributeError):
         return False
+
+
+def send(command: Command) -> bool:
+    """Give the running server a command.
+
+    Args:
+        command: What to do.
+
+    Returns:
+        Whether there was a server to tell.
+
+    Raises:
+        RuntimeError: If the server refused, with its reason, or did not answer.
+    """
+    record = running()
+    if record is None:
+        return False
+    url = f"http://{LOCAL_HOST}:{record.port}/api/command"
+    body = command.model_dump_json()
+    try:
+        reply = httpx.post(url, content=body, timeout=SEND_TIMEOUT_S, trust_env=False)
+        if reply.is_success:
+            return True
+        reason = str(reply.json()["message"])
+    except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
+        raise RuntimeError("it did not answer; stop it and start it again") from exc
+    raise RuntimeError(reason)
 
 
 def _last_log_line() -> str:
