@@ -81,3 +81,15 @@ def test_lo_stays_in_tuning_range_and_out_of_band(freq):
 def test_out_of_range_frequency_is_refused(freq):
     with pytest.raises(TuneError):
         lo_offset_for(B200, freq, 2e6)
+
+
+def test_fit_ppm_recovers_a_common_error():
+    commanded = (2353e6, 2453e6, 2553e6)
+    ppm, residual = measure.fit_ppm([(hz, hz * (1 + 12e-6)) for hz in commanded])
+    assert ppm == pytest.approx(12, abs=1e-3)
+    assert residual < 1
+
+
+def test_fit_ppm_reports_the_worst_residual():
+    _, residual = measure.fit_ppm([(2353e6, 2353e6), (2453e6, 2453e6 + 9e3), (2553e6, 2553e6)])
+    assert 5e3 < residual < 9e3

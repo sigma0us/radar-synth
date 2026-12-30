@@ -243,6 +243,14 @@ def check(
     return report
 
 
+def fit_ppm(measured: Sequence[tuple[float, float]]) -> tuple[float, float]:
+    """Best common ppm error for (commanded, actual) pairs, and the worst misfit in Hz."""
+    commanded, actual = np.array(measured, dtype=float).T
+    error = actual - commanded
+    scale = float(error @ commanded / (commanded @ commanded))
+    return scale * 1e6, float(np.abs(error - scale * commanded).max())
+
+
 def steps(
     rx: Receiver,
     freqs: Sequence[float],
@@ -277,14 +285,11 @@ def steps(
         return StepReport(Verdict.INCONCLUSIVE, "clipping; add attenuation", None, measured)
     if any(value is None for _, value in measured):
         return StepReport(Verdict.FAIL, "no carrier at every commanded step", None, measured)
-    commanded, actual = np.array(measured, dtype=float).T
-    error = actual - commanded
-    scale = float(error @ commanded / (commanded @ commanded))
-    residual = float(np.abs(error - scale * commanded).max())
-    followed = residual <= STEP_RESIDUAL_HZ and abs(scale * 1e6) <= tolerance_ppm
+    ppm, residual = fit_ppm(measured)
+    followed = residual <= STEP_RESIDUAL_HZ and abs(ppm) <= tolerance_ppm
     return StepReport(
         Verdict.PASS if followed else Verdict.FAIL,
-        f"common error {scale * 1e6:+.2f} ppm, worst residual {residual:.1f} Hz",
-        scale * 1e6,
+        f"common error {ppm:+.2f} ppm, worst residual {residual:.1f} Hz",
+        ppm,
         measured,
     )

@@ -51,8 +51,23 @@ def spectrum(iq: NDArray, rate: float) -> tuple[NDArray, NDArray]:
     return freqs[usable], _db(power[usable])
 
 
-def find_carrier(iq: NDArray, rate: float) -> Carrier:
+def _inside(freqs: NDArray, rate: float, band: tuple[float, float] | None) -> NDArray:
+    """Mask of the usable offsets, narrowed to a search band if one is given."""
+    mask = np.abs(freqs) <= USABLE_FRACTION * rate / 2
+    if band is not None:
+        mask &= (freqs >= band[0]) & (freqs <= band[1])
+        if not mask.any():
+            raise ValueError(f"the search band {band} Hz holds no usable spectrum")
+    return mask
+
+
+def find_carrier(
+    iq: NDArray, rate: float, band: tuple[float, float] | None = None
+) -> Carrier:
+    """Strongest line and the noise around it, within a band of offsets if one is given."""
     freqs, level = spectrum(iq, rate)
+    keep = _inside(freqs, rate, band)
+    freqs, level = freqs[keep], level[keep]
     peak = int(np.argmax(level))
     floor = float(np.median(level))
     total = float(_db(np.sum(10 ** (level / 10))))
@@ -65,19 +80,20 @@ def find_carrier(iq: NDArray, rate: float) -> Carrier:
 
 
 def frequency_track(
-    iq: NDArray, rate: float, block_s: float = 0.01
+    iq: NDArray, rate: float, block_s: float = 0.01, band: tuple[float, float] | None = None
 ) -> tuple[NDArray, NDArray]:
     """Carrier frequency in each block: block centre times in s, offsets in Hz.
 
     Each block's FFT peak is refined from the phase advance between its two halves, which
-    is unambiguous because the peak is within half a bin of the true frequency.
+    is unambiguous because the peak is within half a bin of the true frequency. A band
+    limits where the peak may be.
     """
     size = int(round(block_s * rate)) // 2 * 2
     count = len(iq) // size
     if count == 0:
         raise ValueError(f"need at least {block_s} s of samples")
     freqs = fft.fftfreq(size, 1 / rate)
-    unusable = np.abs(freqs) > USABLE_FRACTION * rate / 2
+    unusable = ~_inside(freqs, rate, band)
     window = signal.get_window("hann", size)
     half_window = signal.get_window("hann", size // 2)
     t = np.arange(size) / rate

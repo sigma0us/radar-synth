@@ -94,7 +94,79 @@ Exit codes: 0 pass, 1 fail, 2 could not run, 3 marginal or inconclusive.
   spurs, need `scan` or are out of reach.
 - Spurs are listed but do not change the verdict unless they add up to a phase jitter failure.
 
+## Check the board on its own
+
+`onboard` needs no radio, cable or attenuator. The board's own ESP32-S3 listens for the small
+amount of RF that leaks across from the synthesizer. **Connect USB and nothing else**: leave
+J4, J5 and the XIAO's antenna connector empty.
+
+```bash
+pixi run synthscope onboard --port /dev/cu.usbmodemXXXX
+```
+
+The ESP32-S3 must be running [esp-sdr](https://github.com/ESPARGOS/esp-sdr) commit `1e8715f` in
+place of MicroPython (see below). The command refuses any other device or build. It has been
+tested only against a simulated board: nobody has shown yet that the leakage is strong enough.
+
+It tests at 2453 MHz, and at 100 MHz either side. An ESP32-S3 cannot receive 5.8 GHz.
+
+| Check | Passes when |
+|---|---|
+| chip off | the line drops at least 10 dB when CE goes low |
+| output switch | over 5 rounds, every on state is at least 10 dB above every off state |
+| frequency | one error of at most 86.5 ppm explains all three frequencies to within 3 kHz |
+| receiver moved | the line stays within 3 kHz when the receiver moves 1 MHz |
+
+- **PASS** shows that the PLL runs at the commanded frequency and that output A switches on and
+  off. It does not show output power, the J4 connector path, lock-detect status or 5.8 GHz
+  operation.
+- **INCONCLUSIVE** is a normal result. Weak leakage and a dead output look the same here. So does
+  leakage from the synthesizer's divider, which keeps running with output A off.
+- **FAIL** means a line that goes away with CE low, so it is the synthesizer's, is at the wrong
+  frequency, stays behind after a retune, or moves with the receiver.
+- The 86.5 ppm is 61.5 for the Si570 plus an assumed 25 for the ESP32-S3's crystal.
+- The gain is a table index, not dB. Levels can be compared only within one run.
+
+The command first chooses its settings. It raises the output power (codes 10, 25 and 50) until the
+line is at least 16 dB stronger with output A on than off: the 10 dB limit plus a 6 dB margin. If
+no code reaches that, it uses the highest that does not overload the receiver. It lowers the gain
+only if most bursts clip, so passing Wi-Fi packets do not. Those readings are not counted: every
+result comes from new ones.
+
+The synthesizer and its reference are switched off when the command ends, including after an
+error, Ctrl-C or closing the terminal. **That cannot happen if you unplug USB data while the
+board stays powered, or stop the command with `kill -9`. Remove power from the board if either
+happens.** esp-sdr can also transmit briefly while it calibrates itself, with no antenna to
+transmit into.
+
+### Fit and remove esp-sdr
+
+These steps have not been tried on the board. They use `esptool` 5, and `PORT` is the board's port;
+check it first, because another ESP32 may be attached. Keep the backup out of git: it may hold Wi-Fi
+passwords.
+
+1. Back up the whole flash twice. Stop if `cmp` reports a difference.
+
+   ```bash
+   esptool --chip esp32s3 --port PORT flash-id        # expect 16MB
+   esptool --chip esp32s3 --port PORT read-flash 0 0x1000000 backup-1.bin
+   esptool --chip esp32s3 --port PORT read-flash 0 0x1000000 backup-2.bin
+   cmp backup-1.bin backup-2.bin && echo match
+   ```
+
+2. Build esp-sdr's `esp32s3` target from a clean checkout of `1e8715f`, as its README describes,
+   and flash it with `idf.py -B build-s3 -p PORT flash`.
+3. Run `synthscope onboard`.
+4. Put MicroPython and the board's files back:
+
+   ```bash
+   esptool --chip esp32s3 --port PORT write-flash 0 backup-1.bin
+   esptool --chip esp32s3 --port PORT verify-flash 0 backup-1.bin
+   uvx mpremote connect PORT resume exec "print(pll.is_locked())"
+   ```
+
 ## Development
 
 `pixi run test` and `pixi run lint`. Tests need no hardware. The Pluto path has been run on a
-real Pluto (Rev.B, firmware v0.39); the B200 path has not been run on a real B200.
+real Pluto (Rev.B, firmware v0.39); the B200 path has not been run on a real B200, and
+`onboard` has not been run on a real board.

@@ -70,3 +70,36 @@ def test_a_clean_tone_has_no_spurs():
 
 def test_peak_dbfs():
     assert dsp.peak_dbfs(np.array([0.5 + 0j, 0.1j])) == pytest.approx(-6.02, abs=0.01)
+
+
+S3_RATE = 16e6  # One ESP32-S3 burst is only about 1 ms long.
+BAND = (2.8e6, 3.2e6)
+
+
+def burst_with_a_stronger_line_at_dc(freq_hz=3.1e6, noise=1e-3):
+    t = np.arange(16_380) / S3_RATE
+    rng = np.random.default_rng(5)
+    x = 0.1 + 0.01 * np.exp(2j * np.pi * freq_hz * t)
+    return x + noise * (rng.standard_normal(len(t)) + 1j * rng.standard_normal(len(t)))
+
+
+def test_band_ignores_a_stronger_line_outside_it():
+    x = burst_with_a_stronger_line_at_dc()
+    assert abs(dsp.find_carrier(x, S3_RATE).freq_hz) < 2e3
+    carrier = dsp.find_carrier(x, S3_RATE, band=BAND)
+    assert carrier.freq_hz == pytest.approx(3.1e6, abs=1e3)
+    assert carrier.level_dbfs == pytest.approx(-40, abs=1)
+
+
+def test_band_frequency_track_works_on_one_burst():
+    x = burst_with_a_stronger_line_at_dc(3_100_321)
+    _, track = dsp.frequency_track(x, S3_RATE, block_s=0.001, band=BAND)
+    assert track == pytest.approx([3_100_321], abs=50)
+
+
+def test_empty_band_is_an_error():
+    x = burst_with_a_stronger_line_at_dc()
+    with pytest.raises(ValueError, match="band"):
+        dsp.find_carrier(x, S3_RATE, band=(9e6, 10e6))
+    with pytest.raises(ValueError, match="band"):
+        dsp.frequency_track(x, S3_RATE, block_s=0.001, band=(9e6, 10e6))

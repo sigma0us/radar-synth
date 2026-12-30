@@ -6,9 +6,11 @@ import math
 import shlex
 import subprocess
 import sys
+from contextlib import closing
 from pathlib import Path
 
-from synthscope import dsp, measure, recording
+from synthscope import dsp, measure, onboard, recording, serial_link
+from synthscope.espsdr import EspSdr
 from synthscope.measure import CheckReport, Verdict
 from synthscope.radio import SPECS, Receiver, check_tunable
 from synthscope.sim import SimReceiver
@@ -45,6 +47,31 @@ def positive(text: str) -> float:
     if not (math.isfinite(value) and value > 0):
         raise argparse.ArgumentTypeError("must be a finite number above zero")
     return value
+
+
+def add_board_commands(commands: argparse._SubParsersAction) -> None:
+    """Commands whose hardware is not a radio connected to the synth."""
+    p = commands.add_parser(
+        "selftest",
+        help="test the Pluto and cabling with its own transmitter",
+        description="Transmits at low power from the Pluto's TX port. Disconnect the synth and "
+                    "cable TX to RX through 20 to 30 dB of attenuation first.",
+    )
+    p.add_argument("freq", type=frequency, nargs="?", default=5.8e9)
+    p.add_argument("--uri", default="usb:", help="Pluto address (default: the one on USB)")
+
+    p = commands.add_parser(
+        "onboard",
+        help="check output A using only the board, with no radio or cable",
+        description="Listens with the board's own ESP32-S3, which must be running esp-sdr in "
+                    "place of MicroPython; the README explains how. Connect nothing but USB.",
+    )
+    p.add_argument("--port", required=True, help="the board's serial port")
+    p.add_argument("--freq", type=frequency, default=onboard.DEFAULT_FREQ_HZ,
+                   help=f"main test frequency (default: {onboard.DEFAULT_FREQ_HZ / 1e6:g}M)")
+    p.add_argument("--rounds", type=int, default=onboard.MIN_ROUNDS,
+                   help="times to switch output A on and off (default and minimum: "
+                        f"{onboard.MIN_ROUNDS})")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -94,14 +121,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--seconds", type=positive, default=1)
     p.add_argument("-o", "--output", type=Path, required=True, metavar="BASE")
 
-    p = commands.add_parser(
-        "selftest",
-        help="test the Pluto and cabling with its own transmitter",
-        description="Transmits at low power from the Pluto's TX port. Disconnect the synth and "
-                    "cable TX to RX through 20 to 30 dB of attenuation first.",
-    )
-    p.add_argument("freq", type=frequency, nargs="?", default=5.8e9)
-    p.add_argument("--uri", default="usb:", help="Pluto address (default: the one on USB)")
+    add_board_commands(commands)
 
     p = commands.add_parser("analyze", help="measure a recording")
     p.add_argument("recording", type=Path)
@@ -268,6 +288,15 @@ def cmd_selftest(args) -> int:
     return 0 if ok else 1
 
 
+def cmd_onboard(args) -> int:
+    freq = onboard.check_request(args.freq, args.rounds)
+    print("Testing; this takes a minute or more. Ctrl-C stops it safely.", file=sys.stderr)
+    with closing(serial_link.SerialLink(args.port)) as link:
+        result = onboard.run(EspSdr(link), freq, args.rounds)
+    print("\n".join(onboard.format_result(result)))
+    return EXIT_CODES[result.verdict]
+
+
 def cmd_analyze(args) -> int:
     cap, commanded = recording.load_capture(args.recording)
     report = measure.assess(cap, commanded)
@@ -280,6 +309,11 @@ def cmd_analyze(args) -> int:
     return EXIT_CODES[report.verdict]
 
 
+def print_notes(exc: BaseException) -> None:
+    for note in getattr(exc, "__notes__", ()):
+        print(f"synthscope: {note}", file=sys.stderr)
+
+
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
@@ -287,4 +321,8 @@ def main(argv: list[str] | None = None) -> int:
     except (RuntimeError, ValueError, OSError, EOFError, subprocess.CalledProcessError) as exc:
         # Exit code 1 means the synth failed, so no other problem may use it.
         print(f"synthscope: {exc or type(exc).__name__}", file=sys.stderr)
+        print_notes(exc)
         return USAGE_ERROR
+    except SystemExit as exc:  # Python does not show the notes of this one.
+        print_notes(exc)
+        raise
