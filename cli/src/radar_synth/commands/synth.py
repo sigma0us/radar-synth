@@ -23,7 +23,7 @@ from radar_synth.synth.chirp import Chirp, ChirpRequest
 from radar_synth.synth.control import LAST_REGISTER, MAX_POWER, State, Synth
 from radar_synth.synth.sim import SimBoard
 from radar_synth.view import daemon
-from radar_synth.view.schema import MAX_CHIRP_HZ, ChirpSettings, SynthChirped, SynthTuned
+from radar_synth.view.schema import ChirpSettings, SynthChirped, SynthTuned
 
 NOT_LOCKED = 1  # the same exit code as a failed measurement
 
@@ -65,7 +65,7 @@ def _add_chirp(actions: Commands, board: argparse.ArgumentParser) -> None:
         actions, "chirp", "sweep repeatedly, until synth freq or synth off\n\n"
         "One sweep takes 100 us to 1.31 ms. The chip climbs in whole steps, so the time may move "
         "to fit the bandwidth; the command prints what the chip really does. A live view running "
-        "on this computer switches to Chirp mode, if the sweep fits there.\n\n"
+        "on this computer switches to Chirp mode.\n\n"
         "With --wide, sweeps far beyond 10 MHz pause to recalibrate the oscillator, for at least "
         "50 us each time, so they take longer than --time says.",
         "radar-synth synth chirp 5.8G --bandwidth 10M --rate 10M/ms\n"
@@ -173,25 +173,20 @@ def _describe(state: State) -> str:
 def _move_view(state: State) -> None:
     """Show the synth's output in a running live view. Trouble there does not fail the command."""
     chirp = state.chirp
-    width_hz = chirp.stop_hz - chirp.start_hz if chirp else 0.0
-    fits = width_hz <= MAX_CHIRP_HZ
-    freq_hz = state.freq_hz if fits else round(state.freq_hz + width_hz / 2)
     try:
-        if chirp and fits:
+        if chirp:
             expected = ChirpSettings(
-                start_hz=chirp.start_hz, bandwidth_hz=width_hz,
+                start_hz=chirp.start_hz, bandwidth_hz=chirp.stop_hz - chirp.start_hz,
                 time_s=chirp.time_s, triangle=chirp.triangle)
             moved = daemon.send(SynthChirped(action="synth_chirped", chirp=expected))
         else:
-            moved = daemon.send(SynthTuned(action="synth_tuned", freq_hz=freq_hz))
+            moved = daemon.send(SynthTuned(action="synth_tuned", freq_hz=state.freq_hz))
     except (RuntimeError, ValueError) as exc:
         print(f"Live view not moved: {exc}", file=sys.stderr)
         return
     if moved:
-        shown = "the chirp" if chirp and fits else f"{freq_hz / 1e6:.6f} MHz"
-        hint = "" if fits else (", in CW mode. This chirp is too wide for the Chirp page; the Wide "
-                                "sweep tab shows the range it covers")
-        print(f"Live view moved to {shown}{hint}", file=sys.stderr)
+        shown = "the chirp" if chirp else f"{state.freq_hz / 1e6:.6f} MHz"
+        print(f"Live view moved to {shown}", file=sys.stderr)
 
 
 def run(args: argparse.Namespace) -> int:

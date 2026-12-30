@@ -6,14 +6,13 @@ from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, field_validator,
 
 from radar_synth.analysis.measure import check_steps
 from radar_synth.radio.base import PLUTO, SPECS
-from radar_synth.synth.chirp import Chirp
+from radar_synth.synth.chirp import Chirp, recalibration_hz
 
 SPANS_HZ = (100e3, 400e3, 1.6e6, 3.2e6, 6.4e6)
 RBWS_HZ = (200.0, 1000.0, 5000.0)
 MAX_SWEEP_HZ = 1e9
 MIN_STEPS, MAX_STEPS = 2, 10
-# Wider than the synth allows today, but within what a capture can hold.
-MIN_CHIRP_HZ, MAX_CHIRP_HZ = 100e3, 10.6e6
+MIN_CHIRP_HZ, MAX_CHIRP_HZ = 100e3, 201e6  # the synth's 200 MHz, as its steps round it
 MIN_CHIRP_S, MAX_CHIRP_S = 20e-6, 4e-3
 
 Frequency = Annotated[float, Field(ge=PLUTO.rf_min_hz, le=PLUTO.rf_max_hz)]
@@ -45,7 +44,8 @@ class ChirpSettings(_Message):
     def expected(self) -> Chirp:
         """The chirp to look for."""
         stop = self.start_hz + self.bandwidth_hz
-        return Chirp(self.start_hz, stop, self.time_s, self.triangle)
+        pauses = recalibration_hz(self.start_hz, self.bandwidth_hz)
+        return Chirp(self.start_hz, stop, self.time_s, self.triangle, pauses)
 
 
 class ViewSettings(_Message):

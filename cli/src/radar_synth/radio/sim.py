@@ -10,16 +10,39 @@ from radar_synth.synth.chirp import Chirp
 # of the bandwidth below the start.
 LOOP_DECAY_S = 1.5e-6
 LOOP_RINGING_RAD_PER_S = 2.2 / LOOP_DECAY_S
+PAUSE_S = 55e-6  # what the board takes to recalibrate during a wide sweep
 
 
 def chirp_offset(chirp: Chirp, t: NDArray[np.float64]) -> NDArray[np.float64]:
     """Frequency above the start of a chirp, one of whose sweeps begins at t = 0."""
+    if chirp.recalibrate_hz:
+        return _staircase(chirp, chirp.recalibrate_hz, t)
     if chirp.triangle:
         phase = np.mod(t, 2 * chirp.time_s)
         return chirp.rate_hz_per_s * (chirp.time_s - np.abs(phase - chirp.time_s))
     phase = np.mod(t, chirp.time_s)
     ringing = np.exp(-phase / LOOP_DECAY_S) * np.cos(LOOP_RINGING_RAD_PER_S * phase)
     return chirp.rate_hz_per_s * phase + (chirp.stop_hz - chirp.start_hz) * ringing
+
+
+def _staircase(chirp: Chirp, every_hz: float, t: NDArray[np.float64]) -> NDArray[np.float64]:
+    """A sweep that stops to recalibrate after every so many Hz, either way."""
+    bandwidth = chirp.stop_hz - chirp.start_hz
+    halts = np.arange(every_hz, bandwidth, every_hz)
+    travelled = np.concatenate([[0], np.repeat(halts, 2), [bandwidth]])
+    paused = np.concatenate([[0], np.arange(2 * len(halts)) // 2 + np.tile([0, 1], len(halts)),
+                             [len(halts)]])
+    times = travelled / chirp.rate_hz_per_s + paused * PAUSE_S
+    offsets = travelled
+    if chirp.triangle:
+        times = np.concatenate([times, times[-1] + times[1:]])
+        offsets = np.concatenate([travelled, bandwidth - travelled[1:]])
+    phase = np.mod(t, times[-1])
+    swept: NDArray[np.float64] = np.interp(phase, times, offsets)
+    if chirp.triangle:
+        return swept
+    ringing = np.exp(-phase / LOOP_DECAY_S) * np.cos(LOOP_RINGING_RAD_PER_S * phase)
+    return swept + bandwidth * ringing
 
 
 class SimReceiver:

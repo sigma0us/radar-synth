@@ -134,9 +134,22 @@ The reply says `recalibrating every 50 MHz` if there will be pauses. Then:
 The smooth range shrinks when the board is hot, so check it before relying on it. 200 MHz from 5.8 GHz
 runs well outside the 5.8 GHz ISM band. Use a cable and attenuator, not an antenna.
 
-The Pluto cannot see 200 MHz at once, and the Chirp page shows about 10 MHz. For a wider sweep, the page
-goes to CW mode, where **Wide sweep** shows the range the chirp covers, with small peaks where it
-pauses. It does not show the shape against time.
+### See it on the page
+
+The Pluto cannot see 200 MHz at once, so for a sweep over about 10 MHz the Chirp page takes several
+overlapping captures, one every 10 MHz or less, and joins them into one picture. The chirp repeats, so
+each capture can be lined up with the next where the sweep passes from one into the other.
+
+- **It is slower.** A 200 MHz picture takes 21 captures, about 4 to 6 seconds. The line above the
+  picture counts them.
+- **It comes from many sweeps**, a different one for each capture. What repeats shows properly; a fault
+  in a single sweep may be missed or look cut off.
+- **Pauses show as steps**, with a streak where the output wanders. **Pauses take** is their total.
+- **Faint short dashes slanting the other way** are images made by the receiver, typically 30 dB
+  below the sweep. They are not synth spurs. Lower **Range** to hide them.
+- **Frequency error** is not measured for these sweeps.
+- If the oscillator stops short, a message says how far the sweep could be followed.
+- The sweep must end at 6 GHz or below, the top of the Pluto's range.
 
 ## Read the Chirp page
 
@@ -215,7 +228,7 @@ radar-synth radio selftest
 |---|---|---|
 | "No signal" in CW mode | the page is tuned away from the synth, RF is off, or it is chirping | run `synth status`, then `synth freq` with the frequency you want |
 | "No matching sweep found" | the page's chirp settings differ from the synth's, or RF is off | run the `synth chirp` command again; it sets the page |
-| A chirp shows as a flat block | the page is in CW mode | press **Chirp**; for a `--wide` sweep over 10 MHz this is normal |
+| A chirp shows as a flat block | the page is in CW mode | press **Chirp** |
 | "The live view may be using it" | `measure` and `radio` cannot share the radio with the page | `radar-synth view stop` |
 | The board is not found, or is busy | another program, such as Thonny, has its serial port | close it; with several boards, use `--board` |
 | `NOT locked` | the synth did not settle | run `synth freq` again, then `synth on` |

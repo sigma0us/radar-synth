@@ -113,7 +113,7 @@ With the board on USB and running this repository's firmware:
 - A sawtooth needs about 25 us to settle after each jump back, and dips below its start for a few
   microseconds: by up to 3 MHz for a 10 MHz sweep. Keep that far from a band edge. A triangle does
   neither.
-- The live view switches to Chirp mode, or to CW mode if the sweep is too wide to show there, and back to CW after `synth freq`. The `measure` commands
+- The live view switches to Chirp mode, and back to CW after `synth freq`. The `measure` commands
   need a steady tone.
 
 ## Live view in a browser
@@ -177,8 +177,9 @@ shows one complete sweep at a time instead of a spectrum.
 - No wire joins the synth to the receiver. The start is found in the signal, from the jump back or
   the turn. That can put the start frequency out by about 50 kHz on the fastest sawtooth, and less
   on slower ones.
-- The Pluto shows sweeps up to 10 MHz wide if its receive filter opens to 40 MHz or more. An
-  unmodified one, and the B200, stop at about 3.8 MHz.
+- The Pluto captures sweeps up to 10 MHz wide at once if its receive filter opens to 40 MHz or more,
+  and joins wider ones from several captures, which takes a few seconds. An unmodified one, and the
+  B200, stop at about 3.8 MHz.
 
 ## Measure
 

@@ -112,7 +112,7 @@ def test_a_chosen_gain_is_kept():
         {"start_hz": 5.995e9},  # stops above the receiver's range
         {"start_hz": 1e6},
         {"bandwidth_hz": 0},
-        {"bandwidth_hz": 20e6},
+        {"bandwidth_hz": 202e6},
         {"time_s": 1e-6},
         {"time_s": 1},
     ],
@@ -230,3 +230,112 @@ def test_the_choices_outlast_a_new_chirp(engine):
     engine.submit(command(CHIRPED))
     settings = engine._hub.last("state")["settings"]
     assert (settings["sweeps"], settings["detail"]) == (16, 2)
+
+
+# --- sweeps too wide for one capture ---------------------------------------------------------
+
+WIDE = {"start_hz": 5.79e9, "bandwidth_hz": 200e6, "time_s": 1.25e-3, "triangle": True}
+
+
+def test_a_wide_sweep_is_joined_from_slices():
+    settings = view(**WIDE)
+    seen = []
+    frame, gain = chirps.capture_frame(
+        chirping(settings), settings, None, lambda *step: seen.append(step))
+    assert json.dumps(frame, allow_nan=False)
+    assert frame["found"] is True
+    assert frame["note"] is None
+    assert gain == frame["gain_db"] > 0
+    assert seen == [(n, 21) for n in range(22)]
+    assert frame["slices"] == 21
+    picture = frame["map"]
+    assert picture["duration_s"] == frame["readings"]["period_s"]
+    assert picture["duration_s"] == pytest.approx(2.83e-3, rel=0.01)
+    assert frame["readings"]["pauses_s"] == pytest.approx(330e-6, abs=5e-6)
+    assert levels(picture).max() == pytest.approx(frame["peak_db"], abs=0.5)
+    assert picture["start_hz"] < 5.79e9
+    assert picture["start_hz"] + picture["columns"] * picture["step_hz"] > 5.99e9
+
+
+def test_a_sweep_that_one_capture_holds_is_not_sliced():
+    settings = view()
+    seen = []
+    frame, _ = chirps.capture_frame(
+        chirping(settings), settings, 20.0, lambda *step: seen.append(step))
+    assert frame["found"]
+    assert not seen
+
+
+def test_a_missing_wide_sweep_is_explained():
+    settings = view(**WIDE)
+    frame, _ = chirps.capture_frame(chirping(settings, "absent"), settings, 20.0)
+    assert frame["found"] is False
+    assert "RF is on" in frame["message"]
+
+
+def test_a_wide_sweep_that_clips_lowers_the_gain():
+    settings = view(**WIDE)
+    frame, gain = chirps.capture_frame(chirping(settings, level_dbfs=-5), settings, 40.0)
+    assert frame["clipped"]
+    assert gain == 30
+
+
+@pytest.mark.parametrize("level_dbfs", [-65, -50, -45, -41, -36, -30])
+def test_a_wide_sweep_uses_the_receivers_range_without_clipping(level_dbfs):
+    settings = view(**WIDE | {"bandwidth_hz": 30e6})
+    frame, gain = chirps.capture_frame(
+        chirping(settings, level_dbfs=level_dbfs), settings, None)
+    assert not frame["clipped"]
+    assert gain == frame["gain_db"]
+    assert frame["peak_dbfs"] > -18 or gain == 60
+
+
+def test_wide_captures_stay_within_the_radios_memory():
+    settings = view(**WIDE | {"time_s": 4e-3}).model_copy(update={"sweeps": 64})
+    rx = chirping(settings)
+    lengths = []
+    record = rx.burst
+
+    def burst(*args):
+        cap = record(*args)
+        lengths.append(len(cap.iq))
+        return cap
+
+    rx.burst = burst
+    frame, _ = chirps.capture_frame(rx, settings, 20.0)
+    assert frame["found"] is True
+    assert frame["averaged"] >= 1
+    assert max(lengths) <= PLUTO.max_burst_samples
+
+
+def test_a_new_view_does_not_wait_for_the_rest_of_the_slices(engine):
+    engine.submit(command({"action": "synth_chirped", "chirp": WIDE}))
+    hub = engine._hub
+    publish = hub.publish
+
+    def change_mind(kind, payload):
+        publish(kind, payload)
+        if kind == "chirp_progress" and payload["done"] == 3:
+            engine.submit(command({"action": "synth_tuned", "freq_hz": 5.75e9}))
+
+    hub.publish = change_mind
+    engine._run_once()
+    kinds = [kind for kind, _ in hub.messages]
+    assert "chirp" not in kinds
+    assert hub.last("chirp_progress")["done"] == 3
+    assert hub.last("state")["error"] is None
+
+
+def test_a_new_view_does_not_inherit_the_gain_of_the_capture_it_interrupted(engine):
+    rx = engine._receiver
+    capture = rx.capture
+
+    def switch_meanwhile(*args):
+        if engine._settings.mode == "cw":
+            engine.submit(command({"action": "synth_chirped", "chirp": WIDE}))
+        return capture(*args)
+
+    rx.capture = switch_meanwhile
+    engine._run_once()
+    assert engine._settings.mode == "chirp"
+    assert engine._auto_gain is None

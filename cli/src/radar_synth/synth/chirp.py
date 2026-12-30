@@ -82,7 +82,7 @@ class ChirpPlan:
     registers: list[tuple[int, int]]
 
 
-def _divider(freq_hz: int) -> int:
+def _divider(freq_hz: float) -> int:
     divider = 1
     while freq_hz * divider < MIN_VCO_HZ:
         divider *= 2
@@ -126,10 +126,29 @@ def _fit(request: ChirpRequest, divider: int) -> tuple[int, int]:
     return increment, round(units / increment)
 
 
+def _reach(start_vco_hz: float) -> int:
+    return next(hz for top, hz in VCO_REACH_HZ if start_vco_hz <= top)
+
+
 def _threshold(start_vco_hz: int, bandwidth_vco_hz: int) -> int:
     """How far the VCO may sweep before it recalibrates, in Hz."""
-    reach = next(hz for top, hz in VCO_REACH_HZ if start_vco_hz <= top)
+    reach = _reach(start_vco_hz)
     return NEVER * bandwidth_vco_hz if bandwidth_vco_hz <= reach else reach
+
+
+def recalibration_hz(start_hz: float, bandwidth_hz: float) -> float | None:
+    """How often a sweep planned here pauses.
+
+    Args:
+        start_hz: Where it starts, at the output.
+        bandwidth_hz: How far it rises.
+
+    Returns:
+        How far it rises between pauses, or None if it does not pause.
+    """
+    divider = _divider(start_hz)
+    reach = _reach(start_hz * divider) / divider
+    return reach if bandwidth_hz > reach else None
 
 
 def _split(value: int, first: int) -> list[tuple[int, int]]:

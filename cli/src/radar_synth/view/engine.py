@@ -177,7 +177,7 @@ class Engine:
 
     def _check_view(self, settings: ViewSettings) -> None:
         if settings.mode == "chirp" and settings.chirp:
-            chirps.rate_for(self._spec, settings.chirp)
+            chirps.check(self._spec, settings.chirp)
             return
         check_tunable(self._spec, settings.centre_hz, frames.rate_for(settings.span_hz))
 
@@ -272,14 +272,32 @@ class Engine:
     def _gain(self, receiver: Receiver, settings: ViewSettings) -> float:
         if settings.gain_db is not None:
             return min(settings.gain_db, receiver.spec.max_gain_db)
-        if self._auto_gain is None:
+        gain = self._auto_gain
+        if gain is None:
             rate = frames.rate_for(settings.span_hz)
-            self._auto_gain = measure.auto_gain(receiver, settings.centre_hz, rate)
-        return self._auto_gain
+            gain = measure.auto_gain(receiver, settings.centre_hz, rate)
+            self._keep_gain(settings, gain)
+        return gain
+
+    def _keep_gain(self, settings: ViewSettings, gain: float | None) -> None:
+        """Remember the gain, unless the user has moved on to a view that needs its own."""
+        with self._lock:
+            if settings is self._settings:
+                self._auto_gain = gain
 
     def _live_chirp(self, receiver: Receiver) -> None:
         settings = self._settings
-        frame, self._auto_gain = chirps.capture_frame(receiver, settings, self._auto_gain)
+
+        def progress(done: int, count: int) -> None:
+            if settings is not self._settings or self._stopping.is_set():
+                raise JobCancelled
+            self._hub.publish("chirp_progress", {"done": done, "count": count})
+
+        try:
+            frame, gain = chirps.capture_frame(receiver, settings, self._auto_gain, progress)
+        except JobCancelled:  # The user wants another view; do not finish this one first.
+            return
+        self._keep_gain(settings, gain)
         if settings is self._settings:
             self._hub.publish("chirp", {"time": time.time(), **frame})
 

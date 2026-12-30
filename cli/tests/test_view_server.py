@@ -262,11 +262,12 @@ def test_a_chirp_switches_a_running_view_to_chirp_mode_and_a_tone_back(viewer, a
 
 
 
-def test_a_chirp_too_wide_for_chirp_mode_shows_its_middle_in_cw_mode(viewer, attached, capsys):
+def test_a_wide_chirp_shows_in_chirp_mode_too(viewer, attached, capsys):
     chirp = ["synth", "chirp", "5.7G", "--time", "1ms", "--bandwidth"]
     assert main([*chirp, "10M"]) == 0
     assert main([*chirp, "200M", "--wide"]) == 0
-    assert "Wide sweep" in capsys.readouterr().err
+    assert "moved to the chirp" in capsys.readouterr().err
     settings = shown_settings(viewer)
-    assert settings["mode"] == "cw"
+    assert settings["mode"] == "chirp"
+    assert settings["chirp"]["bandwidth_hz"] == pytest.approx(200e6, rel=1e-4)
     assert settings["centre_hz"] == pytest.approx(5.8e9, abs=1e5)

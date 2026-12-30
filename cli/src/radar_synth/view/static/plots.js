@@ -255,6 +255,23 @@ function placeImage(image, { ctx, area }) {
   ctx.drawImage(image, area.left, area.top, area.right - area.left, area.bottom - area.top);
 }
 
+// Shrinks a map to the pixels it will cover, keeping the strongest level in each, so that no part
+// of a thin line is skipped.
+function shrink({ rows, columns, levels }, { left, right, top, bottom }) {
+  const down = Math.min(rows, Math.max(1, Math.floor((bottom - top) * devicePixelRatio)));
+  const across = Math.min(columns, Math.max(1, Math.floor((right - left) * devicePixelRatio)));
+  if (down === rows && across === columns) return { rows, columns, levels };
+  const kept = new Float32Array(down * across).fill(-Infinity);
+  for (let row = 0; row < rows; row++) {
+    const start = Math.floor((row * down) / rows) * across;
+    for (let i = 0; i < columns; i++) {
+      const at = start + Math.floor((i * across) / columns);
+      kept[at] = Math.max(kept[at], levels[row * columns + i]);
+    }
+  }
+  return { rows: down, columns: across, levels: kept };
+}
+
 // Frequency across, time down, starting from zero at the top.
 export class TimeFrequencyMap {
   constructor(canvas, options) {
@@ -283,8 +300,14 @@ export class TimeFrequencyMap {
   repaint() {
     const { map } = this;
     if (!map) return;
-    shade(this.image, map.columns, map.rows, (row, i) => map.levels[row * map.columns + i], map.range);
+    let shadedFor = null; // moving the crosshair draws again, at the same size
     this.plot.show(map.x, [map.duration, 0], (plot) => {
+      const size = JSON.stringify(plot.area);
+      if (size !== shadedFor) {
+        const { rows, columns, levels } = shrink(map, plot.area);
+        shade(this.image, columns, rows, (row, i) => levels[row * columns + i], map.range);
+        shadedFor = size;
+      }
       placeImage(this.image, plot);
       plot.crosshair(this.describe);
     });

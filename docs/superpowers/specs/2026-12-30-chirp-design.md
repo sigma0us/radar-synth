@@ -103,7 +103,12 @@ The board was mapped in 12 MHz slices with the Pluto:
 - The chip resets its pause to about 350 us, so both pause registers are now written.
 
 Not built: calibrating at the middle of the sweep instead of its start, which may nearly double the
-smooth range, and a stitched view of wide sweeps on the page.
+smooth range.
+
+The Chirp page joins wide sweeps from captures 10 MHz apart or less (`analysis/stitch.py`). Neighbours
+overlap, and each is timed from the moment the rising sweep crosses their boundary. Boundaries keep
+clear of the pauses on the way up. A sweep that cannot be followed to its end is reported, since lock
+does not show that.
 
 ## Left out for now
 

@@ -1,5 +1,6 @@
 """Turn captures and reports into messages for the browser. No hardware or network access."""
 
+import base64
 from typing import Any
 
 import numpy as np
@@ -16,6 +17,8 @@ MAX_TRACE_POINTS = 1600
 MAX_SWEEP_POINTS = 2400
 PHASE_NOISE_POINTS = 160
 SPOT_OFFSETS_HZ = (1e3, 1e4, 1e5)
+MAP_DEPTH_DB = 100  # below the strongest point; anything weaker is shown as this
+COUNTS = 255  # largest value of a byte
 SPOT_WIDTH = 0.1  # fraction of the offset averaged on each side
 # The synth's reference is 100 MHz, so its spurs sit at multiples of that from the carrier.
 SYNTH_REFERENCE_HZ = 100e6
@@ -218,3 +221,35 @@ def sweep_signals(signals: list[Signal]) -> list[Payload]:
         }
         for s in signals
     ]
+
+
+def chirp_header(settings: ViewSettings, gain_db: float, peak: float) -> Payload:
+    """What every chirp mode message says about its capture, found or not."""
+    assert settings.chirp is not None  # noqa: S101 - ViewSettings checks this
+    return {
+        "chirp": settings.chirp.model_dump(),
+        "sweeps": settings.sweeps,
+        "detail": settings.detail,
+        "gain_db": gain_db,
+        "peak_dbfs": round(peak, 1),
+        "clipped": peak > measure.CLIP_DBFS,
+    }
+
+
+def chirp_map(
+    level_db: NDArray[np.float64], start_hz: float, step_hz: float, duration_s: float
+) -> Payload:
+    """Pack a picture of level against frequency and time, at a byte for each point."""
+    low, step = float(level_db.max()) - MAP_DEPTH_DB, MAP_DEPTH_DB / COUNTS
+    counts = np.clip(np.round((level_db - low) / step), 0, COUNTS).astype(np.uint8)
+    rows, columns = counts.shape
+    return {
+        "start_hz": start_hz,
+        "step_hz": step_hz,
+        "duration_s": duration_s,
+        "rows": rows,
+        "columns": columns,
+        "low_db": low,
+        "db_per_count": step,
+        "levels": base64.b64encode(counts.tobytes()).decode(),
+    }

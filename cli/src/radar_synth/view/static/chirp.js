@@ -10,6 +10,7 @@ const RANGE_KEPT_AS = "radar-synth-range";
 const PAST_SWEEPS = 60;
 const PAST_RANGE = [-30, 0]; // dB from the highest
 const MARGIN_FACTOR = 1.5; // the server shows this many bandwidths
+const MOST_SPARE_HZ = 7.5e6; // or this much on either side of a sweep joined from several captures
 const MIN_LEVEL_RANGE_DB = 6;
 
 const NEW_CHIRP = { bandwidth_hz: 10e6, time_s: 100e-6, triangle: false };
@@ -58,6 +59,7 @@ export class ChirpView {
   constructor() {
     this.latest = null; // the newest message, shown or not
     this.expected = null;
+    this.progress = "";
     this.state = "running"; // or "waiting", for a single sweep, then "held"
     const across = { xLabel: "Frequency (MHz)", xFormat: tidyMhz };
     this.map = new TimeFrequencyMap($("chirp-map"), { ...across, yLabel: "Time into the sweep (µs)", yFormat: tidyMicros });
@@ -102,10 +104,18 @@ export class ChirpView {
   }
 
   showStatus(frame = null) {
-    if (frame) [this.shownAt, this.averaged] = [new Date(frame.time * 1000).toLocaleTimeString(), frame.averaged];
-    const newest = this.averaged > 1 ? `Average of ${this.averaged} sweeps` : "Newest whole sweep";
-    const texts = { running: newest, waiting: "Waiting for the next sweep", held: `Held from ${this.shownAt}${this.averaged > 1 ? `, ${newest.toLowerCase()}` : ""}` };
-    if ($("chirp-status").textContent !== texts[this.state]) $("chirp-status").textContent = texts[this.state];
+    if (frame) [this.shownAt, this.averaged, this.slices] = [new Date(frame.time * 1000).toLocaleTimeString(), frame.averaged, frame.slices ?? 1];
+    const several = [this.averaged > 1 && `average of ${this.averaged} sweeps`, this.slices > 1 && `joined from ${this.slices} captures`].filter(Boolean).join(", ");
+    const newest = several ? several[0].toUpperCase() + several.slice(1) : "Newest whole sweep";
+    const texts = { running: newest, waiting: "Waiting for the next sweep", held: `Held from ${this.shownAt}${several ? `, ${several}` : ""}` };
+    const text = texts[this.state] + (this.state === "held" ? "" : this.progress);
+    if ($("chirp-status").textContent !== text) $("chirp-status").textContent = text;
+  }
+
+  // A sweep too wide for one capture takes a while, so show how far it has come.
+  receiveProgress({ done, count }) {
+    this.progress = done < count ? `. Next: capture ${done + 1} of ${count}` : ". Joining";
+    this.showStatus();
   }
 
   // A different chirp makes everything on show out of date.
@@ -119,6 +129,7 @@ export class ChirpView {
       return;
     }
     [this.key, this.expected, this.latest] = [key, chirp, null];
+    [this.averaged, this.slices, this.progress] = [1, 1, ""];
     this.past.clear();
     this.clear("Looking for a sweep");
     this.enter("running");
@@ -126,7 +137,7 @@ export class ChirpView {
 
   clear(title) {
     const { start_hz: start, bandwidth_hz: bandwidth, time_s: time, triangle } = this.expected;
-    const spare = ((MARGIN_FACTOR - 1) / 2) * bandwidth;
+    const spare = Math.min(((MARGIN_FACTOR - 1) / 2) * bandwidth, MOST_SPARE_HZ);
     const [x, duration] = [[start - spare, start + bandwidth + spare], triangle ? 2 * time : time];
     this.map.clear(x, duration);
     this.error.show([0, duration], [-1e5, 1e5], () => {});
@@ -141,6 +152,7 @@ export class ChirpView {
     // Ignore what is left over from the previous settings.
     if (JSON.stringify(frame.chirp) !== this.key || `${frame.sweeps},${frame.detail}` !== this.drawing) return;
     this.latest = frame;
+    this.progress = "";
     if (this.state === "held") return;
     if (!frame.found) {
       if (this.state === "running") this.clear("No sweep found");
@@ -152,13 +164,14 @@ export class ChirpView {
   }
 
   show(frame) {
-    const { map } = frame;
+    const { map, readings } = frame;
     const levels = unpack(map);
     const x = [map.start_hz - map.step_hz / 2, map.start_hz + (map.columns - 0.5) * map.step_hz];
     this.peak = frame.peak_db;
-    const { start_hz: start, stop_hz: stop, rate_hz_per_s: rate } = frame.readings;
+    const { start_hz: start, stop_hz: stop, rate_hz_per_s: rate } = readings;
+    const pausing = readings.pauses_s > 0; // so the frequency alone does not give the time
     this.map.show({ rows: map.rows, columns: map.columns, levels, range: this.range(), x, duration: map.duration_s }, (hz) => {
-      const reached = hz >= start && hz <= stop ? `, at ${micros((hz - start) / rate)}` : "";
+      const reached = !pausing && hz >= start && hz <= stop ? `, at ${micros((hz - start) / rate)}` : "";
       return { x: hz, label: `${mhz(hz)} MHz${reached}` };
     });
     this.past.add(sweepSpectrum({ rows: map.rows, columns: map.columns, levels }), x, PAST_RANGE);
@@ -168,6 +181,11 @@ export class ChirpView {
   }
 
   drawError({ error, readings, map }) {
+    if (!error) {
+      $("error-text").textContent = "Only measured for a sweep that fits in one capture, up to about 10 MHz wide.";
+      this.error.show([0, map.duration_s], [-1e5, 1e5], () => {});
+      return;
+    }
     const { settled_within_hz: within, settling_s: settling, straightness_hz: straightness, averaged_s: each } = readings;
     const settled = settling === null ? "" : ` Within ${bandText(Number(within.toPrecision(2)))} after ${micros(settling)}.`;
     $("error-text").textContent = `${(straightness / 1e3).toFixed(1)} kHz rms from a straight line once settled.${settled} Each point covers ${micros(each, 2)}.`;
@@ -193,20 +211,26 @@ export class ChirpView {
     });
   }
 
-  showReadings({ readings: r, gain_db: gain }) {
+  showReadings({ readings: r, gain_db: gain, slices = 1 }) {
     const chirp = this.expected;
+    const levels = [["Level", `${minus(r.level_dbfs.toFixed(1))} dBFS`], ["Receive gain", `${gain.toFixed(0)} dB`]];
+    const rate = ["Rate", `${(r.rate_hz_per_s / 1e9).toFixed(2)} MHz/ms`];
     $("chirp-title").textContent = `${wholeMhz(r.start_hz)} to ${wholeMhz(r.stop_hz)} MHz`;
     $("chirp-title").classList.remove("none");
+    if (slices > 1) {
+      fillReadings($("chirp-readings"), [rate, [chirp.triangle ? "Up and down" : "Sweep", micros(r.period_s)], ["Pauses take", micros(r.pauses_s)], ...levels]);
+      return;
+    }
     const rows = [
       ["Start error", offsetText(r.start_hz - chirp.start_hz)],
-      ["Rate", `${(r.rate_hz_per_s / 1e9).toFixed(2)} MHz/ms`],
+      rate,
       [chirp.triangle ? "Up and down" : "Sweep", micros(r.period_s, 2)],
       ["Off a straight line", `${(r.straightness_hz / 1e3).toFixed(1)} kHz rms`],
     ];
     if (r.settling_s !== null) {
       rows.push([`Settles to ${bandText(Number(r.settled_within_hz.toPrecision(2)))}`, micros(r.settling_s)], ["Dips below start by", bandText(Number(r.dip_hz.toPrecision(2)))]);
     }
-    rows.push(["Level", `${minus(r.level_dbfs.toFixed(1))} dBFS`], ["Receive gain", `${gain.toFixed(0)} dB`]);
+    rows.push(...levels);
     fillReadings($("chirp-readings"), rows);
   }
 }

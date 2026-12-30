@@ -48,6 +48,7 @@ const sweepPlot = new Plot($("sweep"), {
 
 const chirpView = new ChirpView();
 const inChirpMode = () => model.state?.settings.mode === "chirp";
+const heard = () => { model.lastFrameAt = Date.now(); showLink(); };
 
 /* Connection */
 
@@ -94,15 +95,14 @@ const handlers = {
   },
   chirp(data) {
     if (!inChirpMode()) return;
-    model.lastFrameAt = Date.now();
-    showLink();
+    heard();
     chirpView.receive(data);
     showNotice();
   },
+  chirp_progress: (data) => { if (inChirpMode()) { heard(); chirpView.receiveProgress(data); } },
   frame(data) {
     if (inChirpMode()) return;
-    model.lastFrameAt = Date.now();
-    showLink();
+    heard();
     if (!model.frozen) showFrame(data);
   },
   check: showCheck,
@@ -216,7 +216,7 @@ function showNotice() {
   if (Date.now() < model.refusedUntil) text = model.refused;
   else if (state?.error) text = `The radio reported a problem: ${state.error}. Trying again.`;
   else if (frame?.clipped) text = "The signal is clipping, so readings are wrong. Lower the gain or add attenuation.";
-  else if (frame?.found === false) text = frame.message;
+  else if (frame?.found === false || frame?.note) text = frame.message ?? frame.note;
   else if (frame?.carrier?.own_clock) text = "This line is the receiver's own clock, not the synth. Check that the synth is connected and on.";
   $("notice").textContent = text;
   $("notice").hidden = !text;

@@ -1,19 +1,15 @@
 """Chirp mode: captures a few sweeps, and turns one of them into a message for the browser."""
 
-import base64
 from typing import Any
-
-import numpy as np
 
 from radar_synth.analysis import dsp, measure, sweeps
 from radar_synth.radio.base import SYNTH_REFERENCE_PPM, Capture, Receiver, ReceiverSpec
+from radar_synth.view import frames, wide
 from radar_synth.view.schema import ChirpSettings, ViewSettings
 
 RATES_HZ = (2e6, 4e6, 8e6, 20e6)
 SPAN_FACTOR = 1.5  # shows the dip after a sawtooth's jump, about a quarter of the bandwidth
 GAIN_STEP_DB = 10
-MAP_DEPTH_DB = 100  # below the strongest point; anything weaker is shown as this
-COUNTS = 255  # largest value of a byte
 
 type Payload = dict[str, Any]
 
@@ -46,6 +42,30 @@ def rate_for(spec: ReceiverSpec, chirp: ChirpSettings) -> float:
             return rate
     widest = (offered[-1] * dsp.USABLE_FRACTION - slack) / SPAN_FACTOR
     raise ValueError(f"The {spec.title} can show sweeps up to {widest / 1e6:.1f} MHz wide.")
+
+
+def check(spec: ReceiverSpec, chirp: ChirpSettings) -> None:
+    """Refuse a sweep that this receiver cannot show, in one capture or several.
+
+    Args:
+        spec: The receiver.
+        chirp: The sweep to show.
+
+    Raises:
+        ValueError: If the sweep is too wide for the receiver, or out of its range.
+    """
+    if not _needs_slices(spec, chirp):
+        rate_for(spec, chirp)
+
+
+def _needs_slices(spec: ReceiverSpec, chirp: ChirpSettings) -> bool:
+    if not wide.can_show(spec, chirp):
+        return False
+    try:
+        rate_for(spec, chirp)
+    except ValueError:
+        return True
+    return False
 
 
 def seconds_for(chirp: ChirpSettings, count: int) -> float:
@@ -83,7 +103,10 @@ def _capture(receiver: Receiver, settings: ViewSettings, gain: float | None) -> 
 
 
 def capture_frame(
-    receiver: Receiver, settings: ViewSettings, gain: float | None
+    receiver: Receiver,
+    settings: ViewSettings,
+    gain: float | None,
+    progress: wide.Progress = lambda _done, _count: None,
 ) -> tuple[Payload, float | None]:
     """Capture some sweeps, and describe the first whole one or the average of several.
 
@@ -91,23 +114,20 @@ def capture_frame(
         receiver: The radio.
         settings: The view, in chirp mode.
         gain: The automatic gain in use, or None to choose it.
+        progress: Told after every slice of a sweep too wide for one capture. May raise to
+            give up.
 
     Returns:
         The message, and the automatic gain to use next time. ``found`` is false, with a
         ``message`` for the user, if the capture does not hold the sweep.
     """
     assert settings.chirp is not None  # noqa: S101 - ViewSettings checks this
+    if _needs_slices(receiver.spec, settings.chirp):
+        return wide.capture_frame(receiver, settings, gain, progress)
     cap = _capture(receiver, settings, gain)
     peak = measure.peak_dbfs(cap)
     keep = settings.gain_db is None and not measure.gain_is_off(peak, cap.gain_db)
-    frame: Payload = {
-        "chirp": settings.chirp.model_dump(),
-        "sweeps": settings.sweeps,
-        "detail": settings.detail,
-        "gain_db": cap.gain_db,
-        "peak_dbfs": round(peak, 1),
-        "clipped": peak > measure.CLIP_DBFS,
-    }
+    frame = frames.chirp_header(settings, cap.gain_db, peak)
     try:
         sweep = sweeps.find(cap, settings.chirp.expected())
         frame |= {"found": True} | _describe(sweep, settings, _span(settings.chirp))
@@ -120,22 +140,10 @@ def _describe(sweep: sweeps.Sweep, settings: ViewSettings, span_hz: float) -> Pa
     count = min(settings.sweeps, sweep.count)
     result = sweeps.measure(sweep, count, settings.detail)
     picture = sweeps.time_frequency(sweep, span_hz, count, settings.detail)
-    peak = float(picture.level_db.max())
-    low, step = peak - MAP_DEPTH_DB, MAP_DEPTH_DB / COUNTS
-    counts = np.clip(np.round((picture.level_db - low) / step), 0, COUNTS).astype(np.uint8)
-    rows, columns = counts.shape
     return {
-        "map": {
-            "start_hz": picture.start_hz,
-            "step_hz": picture.step_hz,
-            "duration_s": sweeps.period_s(sweep.chirp),
-            "rows": rows,
-            "columns": columns,
-            "low_db": low,
-            "db_per_count": step,
-            "levels": base64.b64encode(counts.tobytes()).decode(),
-        },
-        "peak_db": peak,
+        "map": frames.chirp_map(
+            picture.level_db, picture.start_hz, picture.step_hz, sweeps.period_s(sweep.chirp)),
+        "peak_db": float(picture.level_db.max()),
         "averaged": count,
         "error": {
             "time_s": [round(float(t), 9) for t in result.times_s],
