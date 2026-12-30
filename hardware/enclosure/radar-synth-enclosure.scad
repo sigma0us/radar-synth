@@ -5,9 +5,19 @@
 //        x = Xkicad - 160, y = 79 - Ykicad
 // ============================================
 include <printable-lib.scad>
+use <stroke-font.scad>
 
 // --- What to output ---
-part = "assembly";      // [assembly, exploded, base, lid, base_print, lid_print]
+part = "assembly";      // [assembly, exploded, base, lid, base_print, lid_print, lid_face, lid_body]
+
+// --- Colors (preview only, see README for the filament swap) ---
+face_color = "#0C65A7"; // first layers of the lid
+lid_color = "#F5F8FA";  // rest of the lid, shows through the logo and labels
+base_color = "#0C65A7";
+
+// --- Print ---
+layer = 0.2;            // match the slicer: mating faces land on whole layers
+skin_layers = 3;        // lid layers printed in the face color
 
 // --- Board (from radar-synth.kicad_pcb) ---
 board = [50, 56, 1.526];
@@ -23,41 +33,46 @@ usb_j6_y = -6.1;        // USB-C and J6 share one window
 usb_z = 4.15;           // USB-C shell centre
 usb_top = 5.75;         // tallest part on the top side
 j6_bottom = -4.31;      // deepest part on the underside
-button_pos = [[-23.3, -11.94], [-23.3, -0.08]];  // XIAO boot and reset
-led_pos = [-21.5, -17.8];                        // D2
-pll_pos = [8, 0];
-esp_pos = [-12.9, -6];
+reset_pos = [-23.3, -11.94];    // XIAO "R"
+boot_pos = [-23.3, -0.08];      // XIAO "B"
+led_pos = [-21.5, -17.8];       // D2
 
 // --- Box ---
 wall = 2.6;             // [mm] split into two 1.2 laps plus clearance
 floor_t = 2;
 lid_t = 2;
 board_gap = 0.5;        // [mm] board edge to wall, per side
-under_gap = 1;          // [mm] below J6
+under_gap = 1;          // [mm] below J6, at least
 usb_plug = [13.2, 7.5]; // [mm] window for the USB cable's plug body
-lap_h = 1.5;
+lap_h = 1.6;
 lap_t = 1.2;
-seam_gap = 0.2;         // lid clamps the board, not the rim
-chamfer = 0.6;          // bed-side edges
+seam_gap = 0.2;         // at least; the lid clamps the board, not the rim
 
 // --- M2.5 x 12 socket head screws, M2.5 hex nuts ---
 screw_len = 12;
 screw_d = 2.9;          // free fit for M2.5
 head_d = 5.0;           // 4.5 head
-head_seat = 6.2;        // z of the face under the head
+head_depth = 4.4;       // recess from the lid face to under the head
 nut_af = 5.0;
 nut_t = 2.0;
-nut_ceiling = -3.5;     // z the nut pulls up against
+nut_pocket = 4;         // recess from the underside to the nut seat
 post_r = 4.4;
-bridge_layer = 0.2;     // match the slicer layer height
 
-// --- SMA coupling nut relief, lid openings, labels ---
+// --- SMA coupling nut relief ---
 nut_relief_d = 11;
-button_d = 2;
+
+// --- Lid openings, logo and labels ---
+button_d = 2.4;         // paper clip
 led_d = 3;
-vent = [1.8, 12];
+vent = [1.8, 15];
 vent_pitch = 3.4;
-label_depth = 0.6;
+vent_count = 8;
+vent_x = 8;             // over the LMX2572
+logo_h = 17.5;
+logo_pos = [0, -17.6];
+title = [4.4, 2.2];     // letter height, width between stroke centers
+label = [4, 1.9];
+text_edge = 3;          // [mm] labels to the lid edge
 
 $fn = 64;
 
@@ -66,22 +81,32 @@ inner = [board[0] + 2*board_gap, board[1] + 2*board_gap];
 outer = [inner[0] + 2*wall, inner[1] + 2*wall];
 inner_r = tab_r + board_gap;
 outer_r = inner_r + wall;
-split = sma_z;
-floor_top = j6_bottom - under_gap;
-z_bot = floor_top - floor_t;
-ceiling = usb_z + usb_plug[1]/2 + 0.5;
-z_top = ceiling + lid_t;
+// Heights count in whole layers from the bed face of each part, and the board
+// seats (z = 0 in the base, z = board[2] in the lid) are whole layers too.
+function layers_up(h) = ceil(h/layer - eps) * layer;
+skin = skin_layers * layer;     // also the skin and the logo depth
+window_top = usb_z + usb_plug[1]/2;
+z_bot = -layers_up(floor_t + under_gap - j6_bottom);
+z_top = board[2] + layers_up(window_top + 0.5 + lid_t - board[2]);
+floor_top = z_bot + floor_t;
+ceiling = z_top - lid_t;
+split = z_bot + layers_up(sma_z - z_bot) - layer;
+lid_rim = z_top - layers_up(z_top - split - seam_gap) + layer;
+lap_top = split + lap_h;
+nut_seat = z_bot + nut_pocket;
+head_seat = z_top - head_depth;
 lap_gap = fit_clearance("loose") / 2;
-nut_pocket_af = nut_af + fit_clearance("loose");
+nut_pocket_af = nut_af + fit_clearance("close");   // holds the nut while you assemble
 sma_slot = sma_body + 0.64;
 relief_x = inner[0]/2 + lap_t + lap_gap/2;   // inside the lap gap, never on a lap face
-post_step = split + seam_gap + 0.3;   // above the rim, never on its plane
+post_step = lid_rim + 0.3;   // above the rim, never on its plane
 screw_tip = head_seat - screw_len;
 
 assert(wall >= 2*lap_t + lap_gap - eps, "wall too thin for the lap joint");
 assert(lap_t >= min_wall, "lap below minimum wall");
 assert(ceiling > usb_top, "lid hits the USB shell");
-assert(screw_tip < nut_ceiling - nut_t, "screw does not pass through the nut");
+assert(lid_rim - split >= seam_gap - eps, "lid would close on the rim");
+assert(screw_tip < nut_seat - nut_t, "screw does not pass through the nut");
 assert(screw_tip > z_bot, "screw sticks out of the base");
 assert(post_r - nut_pocket_af/2/cos(30) >= min_wall, "nut pocket wall too thin");
 echo(outer_size=[outer[0], outer[1], z_top - z_bot], z_bot=z_bot, z_top=z_top,
@@ -90,17 +115,21 @@ echo(outer_size=[outer[0], outer[1], z_top - z_bot], z_bot=z_bot, z_top=z_top,
 // --- Main ---
 if (part == "base") base();
 else if (part == "lid") lid();
+else if (part == "lid_face") lid_face();
+else if (part == "lid_body") lid_body();
 else if (part == "base_print") translate([0, 0, -z_bot]) base();
 else if (part == "lid_print") translate([0, 0, z_top]) rotate([180, 0, 0]) lid();
-else if (part == "exploded") { base(); translate([0, 0, 25]) lid(); }
-else { base(); lid(); }
+else {
+    color(base_color) base();
+    translate([0, 0, part == "exploded" ? 25 : 0]) lid_in_color();
+}
 
 // --- Parts ---
 module base() {
     difference() {
         union() {
             difference() {
-                shell_solid(z_bot, split + lap_h, bed_low = true);
+                shell_solid(z_bot, lap_top, bed_low = true);
                 translate([0, 0, floor_top]) prism(inner, inner_r, 50);
                 // outer half of the wall carries on above the split
                 translate([0, 0, split])
@@ -112,9 +141,9 @@ module base() {
         openings();
         at_holes() {
             translate([0, 0, z_bot - 1]) cylinder(d = screw_d, h = 50);
-            translate([0, 0, nut_ceiling]) mirror([0, 0, 1])
-                hex(nut_ceiling - z_bot + eps);
-            bridge_steps(nut_ceiling, 1) hex(1);
+            translate([0, 0, z_bot - eps]) hex(nut_pocket + eps);
+            translate([0, 0, z_bot - eps]) hex(skin, flare = skin);
+            bridge_steps(nut_seat, 1) hex(1);
         }
     }
 }
@@ -123,10 +152,10 @@ module lid() {
     difference() {
         union() {
             difference() {
-                shell_solid(split + seam_gap, z_top, bed_low = false);
+                shell_solid(lid_rim, z_top, bed_low = false);
                 translate([0, 0, ceiling - 50]) prism(inner, inner_r, 50);
                 // recess that drops over the base's rim
-                translate([0, 0, split - 50 + lap_h + seam_gap]) difference() {
+                translate([0, 0, lap_top - 50 + seam_gap]) difference() {
                     prism(outer + [2, 2], outer_r + 1, 50);
                     translate([0, 0, -1])
                         prism(outer - 2*(lap_t + lap_gap)*[1, 1],
@@ -136,7 +165,7 @@ module lid() {
             // check_scad: allow sculptor-violation -- posts belong inside the hollow; the cuts follow
             posts(board[2], post_step + eps, inset = 2*lap_gap);
             posts(post_step, ceiling + eps);
-            for (p = button_pos) translate([p[0], p[1], usb_top + 0.7])
+            for (p = [reset_pos, boot_pos]) translate([p[0], p[1], usb_top + 0.7])
                 cylinder(d = button_d + 2*min_wall, h = ceiling - usb_top);
         }
         openings();
@@ -145,14 +174,11 @@ module lid() {
             translate([0, 0, head_seat]) cylinder(d = head_d, h = 50);
             bridge_steps(head_seat, -1) cylinder(d = head_d, h = 1);
         }
-        for (p = button_pos) translate([p[0], p[1], 0]) {
-            cylinder(d = button_d, h = 50);
-            translate([0, 0, z_top - 0.8]) cylinder(d1 = button_d, d2 = button_d + 1.7, h = 0.81);
-        }
+        for (p = [reset_pos, boot_pos])
+            translate([p[0], p[1], 0]) cylinder(d = button_d, h = 50);
         translate([led_pos[0], led_pos[1], 0]) cylinder(d = led_d, h = 50);
-        vents(pll_pos, 5);
-        vents(esp_pos, 4);
-        labels();
+        vents();
+        translate([0, 0, z_top - skin]) linear_extrude(skin + 1) { logo(); labels(); }
     }
 }
 
@@ -160,7 +186,6 @@ module lid() {
 module openings() {
     for (y = sma_y_left) sma_cut(-1, y);
     for (y = sma_y_right) sma_cut(1, y);
-    window_top = usb_z + usb_plug[1]/2;
     translate([-outer[0]/2 - 1, usb_j6_y - usb_plug[0]/2, floor_top])
         cube([1 + wall + eps, usb_plug[0], window_top - floor_top]);
 }
@@ -172,25 +197,47 @@ module sma_cut(side, y) {
         cylinder(d = nut_relief_d, h = wall + 1);
 }
 
-module vents(pos, n) {
-    for (i = [0 : n - 1])
-        translate([pos[0] + (i - (n - 1)/2) * vent_pitch, pos[1], ceiling - 1])
+module vents() {
+    for (i = [0 : vent_count - 1])
+        translate([vent_x + (i - (vent_count - 1)/2) * vent_pitch, 0, ceiling - 1])
             linear_extrude(lid_t + 2) rounded_rect_2d(vent, r = vent[0]/2 - eps);
 }
 
-module labels() {
-    edge = outer[0]/2 - 3;
-    lid_text("RADAR SYNTH", [0, 22], 3);
-    lid_text("REF IN", [-edge, 12.5], 3.6, "left");
-    lid_text("RFA", [edge, 12.5], 3.6, "right");
-    lid_text("RFB", [edge, -12.5], 3.6, "right");
-    translate([-20.9, usb_j6_y, 0]) rotate(90) lid_text("USB", [0, 0], 2.8);
+// --- Lid artwork (2D), cut through the face color ---
+// RadarFlow single-color mark, unchanged from radar-flow/apps/www/public/brand.
+module logo() {
+    translate(logo_pos) resize([0, logo_h], auto = true)
+        import("radarflow-mark-mono.svg", center = true, convexity = 10);
 }
 
-module lid_text(txt, pos, size, halign = "center") {
-    translate([pos[0], pos[1], z_top - label_depth]) linear_extrude(1)
-        text(txt, size = size, font = "Liberation Sans:style=Bold",
-             halign = halign, valign = "center", spacing = 1.1);
+module labels() {
+    edge = outer[0]/2 - text_edge;
+    hole_x = boot_pos[0] + button_d/2 + 1;
+    lid_text("RADAR SYNTH", [0, 18.6], title, "center");
+    lid_text("REF IN", [-edge, sma_y_left[0]], label, "left");
+    lid_text("RFA", [edge, sma_y_right[0]], label, "right");
+    lid_text("RFB", [edge, sma_y_right[1]], label, "right");
+    lid_text("BOOT", [hole_x, boot_pos[1]], label, "left");
+    lid_text("USB", [-edge, usb_j6_y], label, "left");
+    lid_text("RST", [hole_x, reset_pos[1]], label, "left");
+}
+
+module lid_text(txt, pos, size, halign) {
+    translate(pos) stroke_text(txt, size[0], size[1], halign = halign);
+}
+
+// The lid split where the filament changes.
+module lid_in_color() {
+    color(face_color) lid_face();
+    color(lid_color) lid_body();
+}
+
+module lid_face() { intersection() { lid(); face_slab(); } }
+module lid_body() { difference() { lid(); face_slab(); } }
+
+module face_slab() {
+    // eps up, so the floor of the logo takes the lid color
+    translate([-50, -50, z_top - skin + eps]) cube([100, 100, 10]);
 }
 
 // --- Building blocks ---
@@ -198,14 +245,14 @@ module prism(size, r, h) { linear_extrude(h) rounded_rect_2d(size, r = r); }
 
 // Outer block with a chamfer on the edge that sits on the print bed.
 module shell_solid(z0, z1, bed_low) {
-    small = outer - 2*[chamfer, chamfer];
+    small = outer - 2*[skin, skin];
     hull() {
-        translate([0, 0, z0 + (bed_low ? chamfer : 0)])
-            prism(outer, outer_r, z1 - z0 - chamfer);
+        translate([0, 0, z0 + (bed_low ? skin : 0)])
+            prism(outer, outer_r, z1 - z0 - skin);
         translate([0, 0, z0]) prism(bed_low ? small : outer,
-                                    bed_low ? outer_r - chamfer : outer_r, eps);
+                                    bed_low ? outer_r - skin : outer_r, eps);
         translate([0, 0, z1 - eps]) prism(bed_low ? outer : small,
-                                          bed_low ? outer_r : outer_r - chamfer, eps);
+                                          bed_low ? outer_r : outer_r - skin, eps);
     }
 }
 
@@ -228,15 +275,17 @@ module posts(z0, z1, inset = -0.2) {
     }
 }
 
-module hex(h) { cylinder(d = nut_pocket_af / cos(30), h = h, $fn = 6); }
+module hex(h, flare = 0) {
+    cylinder(d1 = nut_pocket_af / cos(30) + flare, d2 = nut_pocket_af / cos(30), h = h, $fn = 6);
+}
 
 // Two one-layer steps that let a hole print above a wider pocket without support.
 module bridge_steps(z, dir) {
     translate([0, 0, z]) scale([1, 1, dir]) {
         translate([0, 0, -eps]) intersection() {
             children();
-            translate([-10, -screw_d/2, 0]) cube([20, screw_d, bridge_layer + eps]);
+            translate([-10, -screw_d/2, 0]) cube([20, screw_d, layer + eps]);
         }
-        translate([-screw_d/2, -screw_d/2, 0]) cube([screw_d, screw_d, 2*bridge_layer]);
+        translate([-screw_d/2, -screw_d/2, 0]) cube([screw_d, screw_d, 2*layer]);
     }
 }
