@@ -298,6 +298,19 @@
 				)
 			)
 		)
+		(property "LCSC" "C408132"
+			(at 0 0 135)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f438387c-e0a7-4075-aa33-a5987f15329c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "C" "10uF"
 			(at 0 0 135)
 			(unlocked yes)
@@ -601,7 +614,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/272/mlcc02_e-1307760.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -614,7 +627,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 1UF 16V X5R 0402"
+		(property "Description" "1uF ±10% 25V Ceramic Capacitor X5R 0402"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -627,7 +640,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Taiyo Yudon"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -640,12 +653,25 @@
 				)
 			)
 		)
-		(property "MPN" "EMK105BJ105KV-F"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d6bb94f4-5d6b-4a9f-9394-0def4393e2dc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fbf71a53-05c5-4ca6-9559-a3cdec4bdfe9")
 			(effects
 				(font
 					(size 1 1)
@@ -666,7 +692,7 @@
 				)
 			)
 		)
-		(property "Voltage" "16V"
+		(property "Voltage" "25V"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -705,7 +731,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -718,7 +744,7 @@
 				)
 			)
 		)
-		(property "SPN" "587-2477-1-ND"
+		(property "SPN" "C52923"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -964,7 +990,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://rfs.kyocera-avx.com/userFiles/uploads/pdfs/520l.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -977,7 +1003,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 10000PF 16V X7R 0402"
+		(property "Description" "10nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -990,7 +1016,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Kyocera Avx"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1003,7 +1029,7 @@
 				)
 			)
 		)
-		(property "MPN" "520L103KT16T"
+		(property "MPN" "CL05B103KB5NNNC"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1016,7 +1042,33 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "BOM Comments" "RF output coupling. Same-size RF alternative: Kyocera AVX 520L103KT16T"
+			(at 0 0 45)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f9121bcb-63d1-41d9-9a1c-e6daa0a96770")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C15195"
+			(at 0 0 45)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "58441a05-c243-48af-b948-c62b2ce14cd5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1029,7 +1081,7 @@
 				)
 			)
 		)
-		(property "SPN" "1284-1540-1-ND"
+		(property "SPN" "C15195"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1055,7 +1107,7 @@
 				)
 			)
 		)
-		(property "Voltage" "16V"
+		(property "Voltage" "50V"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1311,7 +1363,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/272/mlcc02_e-1307760.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1324,7 +1376,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 1UF 16V X5R 0402"
+		(property "Description" "1uF ±10% 25V Ceramic Capacitor X5R 0402"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1337,7 +1389,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Taiyo Yudon"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1350,12 +1402,25 @@
 				)
 			)
 		)
-		(property "MPN" "EMK105BJ105KV-F"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5ee2e2d1-6685-4bdb-8333-0550723bb156")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "78e4002e-8c2c-4f9e-a72c-14c1b5507a4d")
 			(effects
 				(font
 					(size 1 1)
@@ -1376,7 +1441,7 @@
 				)
 			)
 		)
-		(property "Voltage" "16V"
+		(property "Voltage" "25V"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1415,7 +1480,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1428,7 +1493,7 @@
 				)
 			)
 		)
-		(property "SPN" "587-2477-1-ND"
+		(property "SPN" "C52923"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1666,7 +1731,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/272/mlcc02_e-1307760.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1679,7 +1744,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 1UF 16V X5R 0402"
+		(property "Description" "1uF ±10% 25V Ceramic Capacitor X5R 0402"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1692,7 +1757,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Taiyo Yudon"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1705,12 +1770,25 @@
 				)
 			)
 		)
-		(property "MPN" "EMK105BJ105KV-F"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f6982820-722a-42de-a078-4618d46ed44d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 0 0 315)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "45a74bc8-ade3-419c-b825-7ed68c683696")
 			(effects
 				(font
 					(size 1 1)
@@ -1731,7 +1809,7 @@
 				)
 			)
 		)
-		(property "Voltage" "16V"
+		(property "Voltage" "25V"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1770,7 +1848,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -1783,7 +1861,7 @@
 				)
 			)
 		)
-		(property "SPN" "587-2477-1-ND"
+		(property "SPN" "C52923"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2038,7 +2116,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/609/CL05B104KP5NNNC_Spec.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2051,7 +2129,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 0.1UF 25V X7R 0402"
+		(property "Description" "100nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2077,7 +2155,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KA5NNNC"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2090,7 +2168,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C307331"
+			(at 0 0 45)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dcf673f7-9310-4807-a7f6-d62145416471")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2103,7 +2194,7 @@
 				)
 			)
 		)
-		(property "SPN" "1276-6720-1-ND"
+		(property "SPN" "C307331"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2129,7 +2220,7 @@
 				)
 			)
 		)
-		(property "Voltage" "25V"
+		(property "Voltage" "50V"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2790,7 +2881,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.vishay.com/doc?45199"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/ae687d21155af07a1c72ad1115e7421f.pdf"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2803,7 +2894,7 @@
 				)
 			)
 		)
-		(property "Description" "Multilayer Ceramic Capacitors MLCC - SMD/SMT 2200pF 5% 25V"
+		(property "Description" "2.2nF ±2% 50V Ceramic Capacitor C0G 0402"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2829,7 +2920,7 @@
 				)
 			)
 		)
-		(property "MPN" "VJ0402Y222JXXAC"
+		(property "MPN" "GRM1555C1H222GA01D"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2842,7 +2933,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Mouser"
+		(property "LCSC" "C2987940"
+			(at 0 0 135)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dd05ee75-f1fa-4ab9-adfb-0276154935da")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -2855,7 +2959,7 @@
 				)
 			)
 		)
-		(property "SPN" "77-VJ0402Y222JXXAC "
+		(property "SPN" "C2987940"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3116,7 +3220,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://bourns.com/docs/product-datasheets/cr.pdf?sfvrsn=574d41f6_14"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3129,7 +3233,7 @@
 				)
 			)
 		)
-		(property "Description" "RES SMD 18 OHM 1% 1/16W 0402"
+		(property "Description" "18Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3142,7 +3246,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Bourns Inc."
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3155,7 +3259,7 @@
 				)
 			)
 		)
-		(property "MPN" "CR0402-FX-18R0GLF"
+		(property "MPN" "0402WGF180JTCE"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3168,7 +3272,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C25084"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e7f0301a-e00a-4c3a-83f5-cf339498ae2b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3181,7 +3298,7 @@
 				)
 			)
 		)
-		(property "SPN" "CR0402-FX-18R0GLFCT-ND"
+		(property "SPN" "C25084"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3436,7 +3553,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://rfs.kyocera-avx.com/userFiles/uploads/pdfs/520l.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3449,7 +3566,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 10000PF 16V X7R 0402"
+		(property "Description" "10nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3462,7 +3579,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Kyocera Avx"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3475,7 +3592,7 @@
 				)
 			)
 		)
-		(property "MPN" "520L103KT16T"
+		(property "MPN" "CL05B103KB5NNNC"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3488,7 +3605,33 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "BOM Comments" "RF output coupling. Same-size RF alternative: Kyocera AVX 520L103KT16T"
+			(at 0 0 315)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b84a7882-00a3-4922-a7c4-a7423e183657")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C15195"
+			(at 0 0 315)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a3856761-6431-416e-8989-72ea345b6def")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3501,7 +3644,7 @@
 				)
 			)
 		)
-		(property "SPN" "1284-1540-1-ND"
+		(property "SPN" "C15195"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3527,7 +3670,7 @@
 				)
 			)
 		)
-		(property "Voltage" "16V"
+		(property "Voltage" "50V"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -3968,6 +4111,32 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d9104c07-cbd8-4e0a-b82c-3abe057a208c")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C1670559"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "267af098-924c-4bfe-94b3-14ea06763727")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "BOM Comments" "JLCPCB pre-order part: order before the assembly order. No substitute, firmware expects this 100 MHz variant"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c6718e1a-0ad9-4ca8-a7b1-6e0840012392")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4461,7 +4630,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/609/CL05B104KP5NNNC_Spec.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4474,7 +4643,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 0.1UF 25V X7R 0402"
+		(property "Description" "100nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4500,7 +4669,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KA5NNNC"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4513,7 +4682,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C307331"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eea5fc35-3388-40fd-84d1-9582419d30ec")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4526,7 +4708,7 @@
 				)
 			)
 		)
-		(property "SPN" "1276-6720-1-ND"
+		(property "SPN" "C307331"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4552,7 +4734,7 @@
 				)
 			)
 		)
-		(property "Voltage" "25V"
+		(property "Voltage" "50V"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4839,7 +5021,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/272/mlcc02_e-1307760.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 225)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4852,7 +5034,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 1UF 16V X5R 0402"
+		(property "Description" "1uF ±10% 25V Ceramic Capacitor X5R 0402"
 			(at 0 0 225)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4865,7 +5047,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Taiyo Yudon"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 225)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4878,12 +5060,25 @@
 				)
 			)
 		)
-		(property "MPN" "EMK105BJ105KV-F"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 0 0 225)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "9544941f-77b7-4c22-a907-0bea038b4f98")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 0 0 225)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5c64be20-709c-48fa-89eb-21c40bd6d877")
 			(effects
 				(font
 					(size 1 1)
@@ -4904,7 +5099,7 @@
 				)
 			)
 		)
-		(property "Voltage" "16V"
+		(property "Voltage" "25V"
 			(at 0 0 225)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4943,7 +5138,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 0 0 225)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -4956,7 +5151,7 @@
 				)
 			)
 		)
-		(property "SPN" "587-2477-1-ND"
+		(property "SPN" "C52923"
 			(at 0 0 225)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5223,6 +5418,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d05501b3-44b5-4e2a-a0ce-4a350d45ffb7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C5199907"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8a684797-e338-4717-82c0-51e365b36dfd")
 			(effects
 				(font
 					(size 1 1)
@@ -5776,7 +5984,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/609/CL05B104KP5NNNC_Spec.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5789,7 +5997,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 0.1UF 25V X7R 0402"
+		(property "Description" "100nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5815,7 +6023,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KA5NNNC"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5828,7 +6036,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C307331"
+			(at 0 0 45)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2dcde347-efba-4007-9135-8b40980d0d56")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5841,7 +6062,7 @@
 				)
 			)
 		)
-		(property "SPN" "1276-6720-1-ND"
+		(property "SPN" "C307331"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -5867,7 +6088,7 @@
 				)
 			)
 		)
-		(property "Voltage" "25V"
+		(property "Voltage" "50V"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6182,6 +6403,19 @@
 				)
 			)
 		)
+		(property "LCSC" "C560034"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6cc77378-ebc4-4942-89fa-eda35579c3e9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "Supplier" "Mouser"
 			(at 0 0 0)
 			(unlocked yes)
@@ -6452,7 +6686,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://rfs.kyocera-avx.com/userFiles/uploads/pdfs/520l.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6465,7 +6699,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 10000PF 16V X7R 0402"
+		(property "Description" "10nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6478,7 +6712,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Kyocera Avx"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6491,7 +6725,7 @@
 				)
 			)
 		)
-		(property "MPN" "520L103KT16T"
+		(property "MPN" "CL05B103KB5NNNC"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6504,7 +6738,33 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "BOM Comments" "RF output coupling. Same-size RF alternative: Kyocera AVX 520L103KT16T"
+			(at 0 0 315)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cbe85bcc-564a-4850-812c-2a174455879e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C15195"
+			(at 0 0 315)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8fd087dd-518f-46ea-aa2d-9ea2d78b964e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6517,7 +6777,7 @@
 				)
 			)
 		)
-		(property "SPN" "1284-1540-1-ND"
+		(property "SPN" "C15195"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6543,7 +6803,7 @@
 				)
 			)
 		)
-		(property "Voltage" "16V"
+		(property "Voltage" "50V"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6826,7 +7086,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheets.kyocera-avx.com/KGM_X7R.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6839,7 +7099,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 100PF 50V X7R 0402"
+		(property "Description" "100pF ±5% 50V Ceramic Capacitor C0G 0402"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6852,7 +7112,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "KYOCERA AVX"
+		(property "Manufacturer" "Fenghua (FH)"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6865,7 +7125,7 @@
 				)
 			)
 		)
-		(property "MPN" "KGM05AR71H101KN"
+		(property "MPN" "0402CG101J500NT"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6878,7 +7138,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C1546"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e1a6f97b-bf58-499b-9d88-71569c05ceda")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -6891,7 +7164,7 @@
 				)
 			)
 		)
-		(property "SPN" "478-KGM05AR71H101KNCT-ND"
+		(property "SPN" "C1546"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -7188,6 +7461,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "87686a9d-de34-47ba-8c13-f7f85229555b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C5199907"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7bb46ed3-19f7-40fc-b268-1d874b3a052a")
 			(effects
 				(font
 					(size 1 1)
@@ -7786,6 +8072,19 @@
 				)
 			)
 		)
+		(property "LCSC" "C5199907"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "aef6b400-3f88-4b33-a590-d744df7e496d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "Supplier" ""
 			(at 0 0 0)
 			(unlocked yes)
@@ -8349,7 +8648,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/609/CL05B104KP5NNNC_Spec.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8362,7 +8661,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 0.1UF 25V X7R 0402"
+		(property "Description" "100nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8388,7 +8687,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KA5NNNC"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8401,7 +8700,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C307331"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "61c00f17-9619-4134-af11-99befa780fd8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8414,7 +8726,7 @@
 				)
 			)
 		)
-		(property "SPN" "1276-6720-1-ND"
+		(property "SPN" "C307331"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8440,7 +8752,7 @@
 				)
 			)
 		)
-		(property "Voltage" "25V"
+		(property "Voltage" "50V"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8698,12 +9010,64 @@
 				)
 			)
 		)
-		(property "MPN" "113991114"
+		(property "MPN" "102010671"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "bfdf7115-2604-47f6-883f-987068411b25")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C47997983"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d82f5975-1a58-4f38-9fa4-5131495d9bb0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "BOM Comments" "Must be the Plus version. JLCPCB Standard assembly only"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "71c35f63-876b-4156-b83e-5228ccef30cd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "SPN" "102010671"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ddd0e87a-9608-4e77-b562-14695f610778")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "Seeed Studio"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b894641d-45d5-4d93-bdbf-69bdd7cb9990")
 			(effects
 				(font
 					(size 1 1)
@@ -9499,7 +9863,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/609/CL05B104KP5NNNC_Spec.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9512,7 +9876,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 0.1UF 25V X7R 0402"
+		(property "Description" "100nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9538,7 +9902,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KA5NNNC"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9551,7 +9915,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C307331"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e0f83498-79da-4dca-b482-f0d3ce78778e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9564,7 +9941,7 @@
 				)
 			)
 		)
-		(property "SPN" "1276-6720-1-ND"
+		(property "SPN" "C307331"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9590,7 +9967,7 @@
 				)
 			)
 		)
-		(property "Voltage" "25V"
+		(property "Voltage" "50V"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9844,7 +10221,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.susumu.co.jp/common/pdf/n_catalog_partition05_en.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9857,7 +10234,7 @@
 				)
 			)
 		)
-		(property "Description" "RES SMD 49.9 OHM 0.5% 1/16W 0402"
+		(property "Description" "49.9Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9870,7 +10247,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Susumu"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9883,7 +10260,7 @@
 				)
 			)
 		)
-		(property "MPN" "RR0510R-49R9-D"
+		(property "MPN" "0402WGF499JTCE"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9896,7 +10273,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C25120"
+			(at 0 0 315)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "34a36611-d355-4457-a434-0dda3bff2da1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -9909,7 +10299,7 @@
 				)
 			)
 		)
-		(property "SPN" "RR05R49.9DCT-ND"
+		(property "SPN" "C25120"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10178,6 +10568,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "bbf8e7f2-c107-4b93-97bd-a1221e24598e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C626276"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3faca839-b3af-42dd-88a4-bb3a352d069f")
 			(effects
 				(font
 					(size 1 1)
@@ -10607,7 +11010,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/609/CL05B104KP5NNNC_Spec.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10620,7 +11023,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 0.1UF 25V X7R 0402"
+		(property "Description" "100nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10646,7 +11049,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KA5NNNC"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10659,7 +11062,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C307331"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a65c8ca2-db5d-42a5-9dee-e34a1ec54d06")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10672,7 +11088,7 @@
 				)
 			)
 		)
-		(property "SPN" "1276-6720-1-ND"
+		(property "SPN" "C307331"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10698,7 +11114,7 @@
 				)
 			)
 		)
-		(property "Voltage" "25V"
+		(property "Voltage" "50V"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10979,7 +11395,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/609/CL05B104KP5NNNC_Spec.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10992,7 +11408,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 0.1UF 25V X7R 0402"
+		(property "Description" "100nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11018,7 +11434,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KA5NNNC"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11031,7 +11447,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C307331"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8698d86a-a3ee-4097-99a9-4fb09437eb79")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11044,7 +11473,7 @@
 				)
 			)
 		)
-		(property "SPN" "1276-6720-1-ND"
+		(property "SPN" "C307331"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11070,7 +11499,7 @@
 				)
 			)
 		)
-		(property "Voltage" "25V"
+		(property "Voltage" "50V"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11366,7 +11795,7 @@
 				)
 			)
 		)
-		(property "MPN" "LMX2572RHAT"
+		(property "MPN" "LMX2572RHAR"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11379,7 +11808,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C2665711"
+			(at 0 0 45)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "417516a2-021a-42fe-82d8-9dbb456cc844")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -11392,7 +11834,7 @@
 				)
 			)
 		)
-		(property "SPN" "296-47540-1-ND"
+		(property "SPN" "C2665711"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12358,7 +12800,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheets.kyocera-avx.com/KGM_X7R.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12371,7 +12813,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 100PF 50V X7R 0402"
+		(property "Description" "100pF ±5% 50V Ceramic Capacitor C0G 0402"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12384,7 +12826,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "KYOCERA AVX"
+		(property "Manufacturer" "Fenghua (FH)"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12397,7 +12839,7 @@
 				)
 			)
 		)
-		(property "MPN" "KGM05AR71H101KN"
+		(property "MPN" "0402CG101J500NT"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12410,7 +12852,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C1546"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c572d168-92ca-461b-857d-e8897a84eccc")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12423,7 +12878,7 @@
 				)
 			)
 		)
-		(property "SPN" "478-KGM05AR71H101KNCT-ND"
+		(property "SPN" "C1546"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12673,7 +13128,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/272/mlcc02_e-1307760.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12686,7 +13141,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 1UF 16V X5R 0402"
+		(property "Description" "1uF ±10% 25V Ceramic Capacitor X5R 0402"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12699,7 +13154,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Taiyo Yudon"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12712,12 +13167,25 @@
 				)
 			)
 		)
-		(property "MPN" "EMK105BJ105KV-F"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3fa47db6-7132-4319-a0bc-7a51d975562d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 0 0 315)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ce260b60-cc64-4170-a22a-d6e58078e3fe")
 			(effects
 				(font
 					(size 1 1)
@@ -12738,7 +13206,7 @@
 				)
 			)
 		)
-		(property "Voltage" "16V"
+		(property "Voltage" "25V"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12777,7 +13245,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -12790,7 +13258,7 @@
 				)
 			)
 		)
-		(property "SPN" "587-2477-1-ND"
+		(property "SPN" "C52923"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13282,7 +13750,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -13293,7 +13761,7 @@
 				)
 			)
 		)
-		(property "Description" "RES 1.5 OHM 5% 1/16W 0402"
+		(property "Description" "1.5Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -13304,7 +13772,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402JR-071R5L"
+		(property "MPN" "0402WGF150KTCE"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13317,7 +13785,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C270642"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4fab84af-367f-460e-bc3d-4e5767003bff")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13330,7 +13811,7 @@
 				)
 			)
 		)
-		(property "SPN" "YAG3288CT-ND"
+		(property "SPN" "C270642"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -13343,7 +13824,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -13520,6 +14001,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "33ac8eb1-c041-4596-8c0a-929826693b67")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C82288"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "74ab8b15-9207-4eba-adb0-8e66e392e241")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13922,6 +14416,19 @@
 				)
 			)
 		)
+		(property "LCSC" "C76967"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4805b888-32e4-4c47-a3ec-d12412e564ea")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "Supplier" ""
 			(at 0 0 180)
 			(unlocked yes)
@@ -14178,7 +14685,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14191,7 +14698,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small symbol"
+		(property "Description" "0Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14204,7 +14711,33 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Panasonic Electronic Components"
+		(property "MPN" "0402WGF0000TCE"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d694dc88-d0c9-45e4-9001-4284c2d91a8e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "99c43cb1-cf3e-4c39-b4bb-7e068b5ac8ed")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14217,7 +14750,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14230,7 +14763,7 @@
 				)
 			)
 		)
-		(property "SPN" "P0.0JCT-ND"
+		(property "SPN" "C17168"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14243,7 +14776,7 @@
 				)
 			)
 		)
-		(property "MFN" "ERJ-2GE0R00X"
+		(property "MFN" "0402WGF0000TCE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14553,7 +15086,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://rfs.kyocera-avx.com/userFiles/uploads/pdfs/520l.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14566,7 +15099,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 10000PF 16V X7R 0402"
+		(property "Description" "10nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14579,7 +15112,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Kyocera Avx"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14592,7 +15125,7 @@
 				)
 			)
 		)
-		(property "MPN" "520L103KT16T"
+		(property "MPN" "CL05B103KB5NNNC"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14605,7 +15138,33 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "BOM Comments" "RF output coupling. Same-size RF alternative: Kyocera AVX 520L103KT16T"
+			(at 0 0 45)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a28cdfdb-79b1-447a-ada2-ca34dabfa0e4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C15195"
+			(at 0 0 45)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f377b72b-9e9d-4adc-ae98-f3861f90705f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14618,7 +15177,7 @@
 				)
 			)
 		)
-		(property "SPN" "1284-1540-1-ND"
+		(property "SPN" "C15195"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14644,7 +15203,7 @@
 				)
 			)
 		)
-		(property "Voltage" "16V"
+		(property "Voltage" "50V"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14943,7 +15502,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/272/mlcc02_e-1307760.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14956,7 +15515,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 1UF 16V X5R 0402"
+		(property "Description" "1uF ±10% 25V Ceramic Capacitor X5R 0402"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14969,7 +15528,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Taiyo Yudon"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -14982,12 +15541,25 @@
 				)
 			)
 		)
-		(property "MPN" "EMK105BJ105KV-F"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f15242b2-0ad0-4966-baa6-8f972bb6da00")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "534c620c-f774-4cc9-9e8e-da697c323a19")
 			(effects
 				(font
 					(size 1 1)
@@ -15008,7 +15580,7 @@
 				)
 			)
 		)
-		(property "Voltage" "16V"
+		(property "Voltage" "25V"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15047,7 +15619,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15060,7 +15632,7 @@
 				)
 			)
 		)
-		(property "SPN" "587-2477-1-ND"
+		(property "SPN" "C52923"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15305,7 +15877,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/products/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15318,7 +15890,7 @@
 				)
 			)
 		)
-		(property "Description" "RES 330 OHM 5% 1/16W 0402"
+		(property "Description" "330Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15331,7 +15903,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15344,7 +15916,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15357,7 +15929,7 @@
 				)
 			)
 		)
-		(property "SPN" "311-330JRCT-ND"
+		(property "SPN" "C25104"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -15370,12 +15942,25 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402JR-07330RL"
+		(property "MPN" "0402WGF3300TCE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ee989541-bb70-415b-bd11-8dc685d0d1db")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C25104"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a9c97dd8-3963-448c-a0a5-5d2e1456b731")
 			(effects
 				(font
 					(size 1 1)
@@ -15655,6 +16240,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b3bf3b0a-94c3-47a3-a91b-451f1b8a03da")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C626276"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a7456999-46d4-41fc-b490-f29f1b832541")
 			(effects
 				(font
 					(size 1 1)
@@ -16080,7 +16678,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16093,7 +16691,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor, small symbol"
+		(property "Description" "470nF ±10% 25V Ceramic Capacitor X7R 0603"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16106,7 +16704,33 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Taiyo Yuden"
+		(property "MPN" "CL10B474KA8NNNC"
+			(at 0 0 135)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cb1f2f51-b987-462c-b0bd-3c824d6f6c0d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C1623"
+			(at 0 0 135)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4e63048e-9b78-4c3d-8cb7-2b4811b6fbd6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16119,7 +16743,7 @@
 				)
 			)
 		)
-		(property "MFN" "MBAST168SB7474KTNA18"
+		(property "MFN" "CL10B474KA8NNNC"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16132,7 +16756,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Mouser"
+		(property "Supplier" "LCSC"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16145,7 +16769,7 @@
 				)
 			)
 		)
-		(property "SPN" "963-MBAST168SB7474KT "
+		(property "SPN" "C1623"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16428,7 +17052,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/272/mlcc02_e-1307760.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16441,7 +17065,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 1UF 16V X5R 0402"
+		(property "Description" "1uF ±10% 25V Ceramic Capacitor X5R 0402"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16454,7 +17078,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Taiyo Yudon"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16467,12 +17091,25 @@
 				)
 			)
 		)
-		(property "MPN" "EMK105BJ105KV-F"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "83b01c5b-d458-4740-aa67-cc55c4cd00cf")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 0 0 135)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0a01dfc4-740b-490d-b419-2449786157a2")
 			(effects
 				(font
 					(size 1 1)
@@ -16493,7 +17130,7 @@
 				)
 			)
 		)
-		(property "Voltage" "16V"
+		(property "Voltage" "25V"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16532,7 +17169,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16545,7 +17182,7 @@
 				)
 			)
 		)
-		(property "SPN" "587-2477-1-ND"
+		(property "SPN" "C52923"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16785,7 +17422,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/272/mlcc02_e-1307760.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16798,7 +17435,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 1UF 16V X5R 0402"
+		(property "Description" "1uF ±10% 25V Ceramic Capacitor X5R 0402"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16811,7 +17448,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Taiyo Yudon"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16824,12 +17461,25 @@
 				)
 			)
 		)
-		(property "MPN" "EMK105BJ105KV-F"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "5403937e-9a5e-4186-b208-0aee6c9cf15d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 0 0 315)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2e0e7811-8c77-406e-8a7a-c434d126a7d6")
 			(effects
 				(font
 					(size 1 1)
@@ -16850,7 +17500,7 @@
 				)
 			)
 		)
-		(property "Voltage" "16V"
+		(property "Voltage" "25V"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16889,7 +17539,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -16902,7 +17552,7 @@
 				)
 			)
 		)
-		(property "SPN" "587-2477-1-ND"
+		(property "SPN" "C52923"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17163,7 +17813,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://bourns.com/docs/product-datasheets/cr.pdf?sfvrsn=574d41f6_14"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17176,7 +17826,7 @@
 				)
 			)
 		)
-		(property "Description" "RES SMD 18 OHM 1% 1/16W 0402"
+		(property "Description" "18Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17189,7 +17839,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Bourns Inc."
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17202,7 +17852,7 @@
 				)
 			)
 		)
-		(property "MPN" "CR0402-FX-18R0GLF"
+		(property "MPN" "0402WGF180JTCE"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17215,7 +17865,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C25084"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "263ee80e-7ce2-4ec4-8662-812ff4eba6ae")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17228,7 +17891,7 @@
 				)
 			)
 		)
-		(property "SPN" "CR0402-FX-18R0GLFCT-ND"
+		(property "SPN" "C25084"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17522,6 +18185,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "ad5072a9-0bf3-4b15-b726-35e9886d1ff1")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C408132"
+			(at 0 0 45)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "012f514f-977c-48f5-8432-0c9451361b3c")
 			(effects
 				(font
 					(size 1 1)
@@ -17855,7 +18531,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -17866,7 +18542,7 @@
 				)
 			)
 		)
-		(property "Description" "RES 1.5 OHM 5% 1/16W 0402"
+		(property "Description" "1.5Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -17877,7 +18553,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402JR-071R5L"
+		(property "MPN" "0402WGF150KTCE"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17890,7 +18566,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C270642"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1889fcd8-a88d-4fcb-8f76-2a827a198d6a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17903,7 +18592,7 @@
 				)
 			)
 		)
-		(property "SPN" "YAG3288CT-ND"
+		(property "SPN" "C270642"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -17916,7 +18605,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -18087,7 +18776,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18100,7 +18789,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small symbol"
+		(property "Description" "49.9Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18113,7 +18802,33 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Vishay Dale"
+		(property "MPN" "0402WGF499JTCE"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "6e3adc34-79b6-49ec-9e83-6770e31a22c9")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C25120"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7148813d-6fbf-4c53-84ae-8bd5a5e312f6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18126,7 +18841,7 @@
 				)
 			)
 		)
-		(property "MFN" "CRCW040251R0JNED"
+		(property "MFN" "0402WGF499JTCE"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18139,7 +18854,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Mouser"
+		(property "Supplier" "LCSC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18152,7 +18867,7 @@
 				)
 			)
 		)
-		(property "SPN" "71-CRCW0402J-51-E3 "
+		(property "SPN" "C25120"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18165,7 +18880,7 @@
 				)
 			)
 		)
-		(property "R" "51R"
+		(property "R" "49R9"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18178,7 +18893,7 @@
 				)
 			)
 		)
-		(property "Tolerance" "5%"
+		(property "Tolerance" "1%"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -18478,6 +19193,19 @@
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "c4429bd7-aece-44ce-8b62-40784260aa54")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C408132"
+			(at 0 0 135)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "354114ba-e12d-4377-b85d-6990f556ce3a")
 			(effects
 				(font
 					(size 1 1)
@@ -18852,6 +19580,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C408132"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d7874f51-9cf4-4d5f-ad58-47c3e6f84e1c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(property "Manufacturer" "Murata Electronics"
 			(at 0 0 0)
 			(layer "F.Fab")
@@ -19093,7 +19832,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://product.tdk.com/system/files/dam/doc/product/capacitor/ceramic/mlcc/catalog/mlcc_commercial_general_en.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/23ccee80ee542e7cf156a772bb589942.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19106,7 +19845,7 @@
 				)
 			)
 		)
-		(property "Description" "Multilayer Ceramic Capacitors MLCC - SMD/SMT 16V 0.015uF X7R 0402 5%"
+		(property "Description" "15nF ±5% 16V Ceramic Capacitor X7R 0402"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19119,7 +19858,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "KEMET"
+		(property "Manufacturer" "YAGEO"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19132,7 +19871,7 @@
 				)
 			)
 		)
-		(property "MPN" "C0402C153J4RACTU"
+		(property "MPN" "CC0402JRX7R7BB153"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19145,7 +19884,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Mouser"
+		(property "LCSC" "C527002"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "dfd6c78d-3ac7-48ed-8751-3c88e4773115")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19158,7 +19910,7 @@
 				)
 			)
 		)
-		(property "SPN" "80-C0402C153J4R "
+		(property "SPN" "C527002"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19412,7 +20164,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://bourns.com/docs/product-datasheets/cr.pdf?sfvrsn=574d41f6_14"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19425,7 +20177,7 @@
 				)
 			)
 		)
-		(property "Description" "RES SMD 18 OHM 1% 1/16W 0402"
+		(property "Description" "18Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19438,7 +20190,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Bourns Inc."
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19451,7 +20203,7 @@
 				)
 			)
 		)
-		(property "MPN" "CR0402-FX-18R0GLF"
+		(property "MPN" "0402WGF180JTCE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19464,7 +20216,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C25084"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b85939ff-d78d-4763-84dc-008ddd8c4eb4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19477,7 +20242,7 @@
 				)
 			)
 		)
-		(property "SPN" "CR0402-FX-18R0GLFCT-ND"
+		(property "SPN" "C25084"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19741,7 +20506,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19752,7 +20517,7 @@
 				)
 			)
 		)
-		(property "Description" "RES 1.5 OHM 5% 1/16W 0402"
+		(property "Description" "1.5Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19763,7 +20528,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402JR-071R5L"
+		(property "MPN" "0402WGF150KTCE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19776,7 +20541,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C270642"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f75fb484-f4cf-4d27-9391-5c6ed9a70f8c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19789,7 +20567,7 @@
 				)
 			)
 		)
-		(property "SPN" "YAG3288CT-ND"
+		(property "SPN" "C270642"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -19802,7 +20580,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -19969,7 +20747,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/011ec3e8cb1e825f6961d29bc4db4c7a.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20008,7 +20786,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Würth Elektronik"
+		(property "Manufacturer" "Hubei KENTO Elec"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20021,7 +20799,7 @@
 				)
 			)
 		)
-		(property "MPN" "150060SS75000"
+		(property "MPN" "KT-0603R"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20034,7 +20812,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C2286"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e380894a-a099-4224-a5c8-3add38dd9211")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20047,7 +20838,7 @@
 				)
 			)
 		)
-		(property "SPN" "732-4979-1-ND"
+		(property "SPN" "C2286"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20385,6 +21176,19 @@
 				)
 			)
 		)
+		(property "LCSC" "C408132"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ea1c1ae5-bb9d-4bfc-bef0-8bb06cafb269")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "Supplier" "Digikey"
 			(at 0 0 90)
 			(unlocked yes)
@@ -20705,7 +21509,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/609/CL05B104KP5NNNC_Spec.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20718,7 +21522,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 0.1UF 25V X7R 0402"
+		(property "Description" "100nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20744,7 +21548,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KA5NNNC"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20757,7 +21561,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C307331"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "195fcf11-f40a-485d-8f4a-371091f77648")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20770,7 +21587,7 @@
 				)
 			)
 		)
-		(property "SPN" "1276-6720-1-ND"
+		(property "SPN" "C307331"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -20796,7 +21613,7 @@
 				)
 			)
 		)
-		(property "Voltage" "25V"
+		(property "Voltage" "50V"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21057,7 +21874,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/products/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21070,7 +21887,7 @@
 				)
 			)
 		)
-		(property "Description" "RES 10K OHM 5% 1/16W 0402"
+		(property "Description" "10kΩ ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21083,7 +21900,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21096,7 +21913,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402JR-0710KL"
+		(property "MPN" "0402WGF1002TCE"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21109,7 +21926,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C25744"
+			(at 0 0 45)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "949cf675-98a4-401b-a703-90b96f4bf9f2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21122,7 +21952,7 @@
 				)
 			)
 		)
-		(property "SPN" "311-10KJRCT-ND"
+		(property "SPN" "C25744"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21727,7 +22557,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/products/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21740,7 +22570,7 @@
 				)
 			)
 		)
-		(property "Description" "RES 10K OHM 5% 1/16W 0402"
+		(property "Description" "2.2kΩ ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21753,7 +22583,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Panasonic Electronic Components"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21766,7 +22596,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21779,7 +22609,7 @@
 				)
 			)
 		)
-		(property "SPN" "P2.2KDECT-ND"
+		(property "SPN" "C25879"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -21792,12 +22622,25 @@
 				)
 			)
 		)
-		(property "MPN" "ERA-2AED222X"
+		(property "MPN" "0402WGF2201TCE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "d90ad276-6ef8-47a7-8627-5c8f12b231ac")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C25879"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8f458dde-142b-4862-85a4-6b69f748ae38")
 			(effects
 				(font
 					(size 1 1)
@@ -22021,7 +22864,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/609/CL05B104KP5NNNC_Spec.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22034,7 +22877,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 0.1UF 25V X7R 0402"
+		(property "Description" "100nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22060,7 +22903,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KA5NNNC"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22073,7 +22916,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C307331"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "98832858-ea16-4716-b32f-afbd8a856476")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22086,7 +22942,7 @@
 				)
 			)
 		)
-		(property "SPN" "1276-6720-1-ND"
+		(property "SPN" "C307331"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22112,7 +22968,7 @@
 				)
 			)
 		)
-		(property "Voltage" "25V"
+		(property "Voltage" "50V"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22374,7 +23230,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22387,7 +23243,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small symbol"
+		(property "Description" "0Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22400,7 +23256,33 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Panasonic Electronic Components"
+		(property "MPN" "0402WGF0000TCE"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9eb5af3f-f6e7-4357-9c35-4eb1ecc396cf")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e5bd076f-b074-4f1d-90d3-10eae1bb5ab8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22413,7 +23295,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22426,7 +23308,7 @@
 				)
 			)
 		)
-		(property "SPN" "P0.0JCT-ND"
+		(property "SPN" "C17168"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22439,7 +23321,7 @@
 				)
 			)
 		)
-		(property "MFN" "ERJ-2GE0R00X"
+		(property "MFN" "0402WGF0000TCE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22738,7 +23620,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/272/mlcc02_e-1307760.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22751,7 +23633,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 1UF 16V X5R 0402"
+		(property "Description" "1uF ±10% 25V Ceramic Capacitor X5R 0402"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22764,7 +23646,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Taiyo Yudon"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22777,12 +23659,25 @@
 				)
 			)
 		)
-		(property "MPN" "EMK105BJ105KV-F"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "f5dbc7f8-8788-4d7d-a70a-55e09adcaeeb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 0 0 45)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "45d48c23-3cc3-468b-93a6-74af15f142ca")
 			(effects
 				(font
 					(size 1 1)
@@ -22803,7 +23698,7 @@
 				)
 			)
 		)
-		(property "Voltage" "16V"
+		(property "Voltage" "25V"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22842,7 +23737,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -22855,7 +23750,7 @@
 				)
 			)
 		)
-		(property "SPN" "587-2477-1-ND"
+		(property "SPN" "C52923"
 			(at 0 0 45)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23122,7 +24017,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23135,7 +24030,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor, small symbol"
+		(property "Description" "100nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23148,7 +24043,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "KYOCERA AVX"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23161,7 +24056,7 @@
 				)
 			)
 		)
-		(property "MPN" "04025C104JAT2A"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23174,7 +24069,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Mouser"
+		(property "LCSC" "C307331"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4c46acec-9379-4987-8ad9-b40b48147ac9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23187,7 +24095,7 @@
 				)
 			)
 		)
-		(property "SPN" "581-04025C104JAT2A "
+		(property "SPN" "C307331"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23444,7 +24352,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://bourns.com/docs/product-datasheets/cr.pdf?sfvrsn=574d41f6_14"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23457,7 +24365,7 @@
 				)
 			)
 		)
-		(property "Description" "RES SMD 18 OHM 1% 1/16W 0402"
+		(property "Description" "18Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23470,7 +24378,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Bourns Inc."
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23483,7 +24391,7 @@
 				)
 			)
 		)
-		(property "MPN" "CR0402-FX-18R0GLF"
+		(property "MPN" "0402WGF180JTCE"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23496,7 +24404,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C25084"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "94a9c56b-1483-44f7-b765-84b0e5df6c9c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23509,7 +24430,7 @@
 				)
 			)
 		)
-		(property "SPN" "CR0402-FX-18R0GLFCT-ND"
+		(property "SPN" "C25084"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23782,7 +24703,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheets.kyocera-avx.com/KGM_X7R.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23795,7 +24716,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 100PF 50V X7R 0402"
+		(property "Description" "100pF ±5% 50V Ceramic Capacitor C0G 0402"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23808,7 +24729,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "KYOCERA AVX"
+		(property "Manufacturer" "Fenghua (FH)"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23821,7 +24742,7 @@
 				)
 			)
 		)
-		(property "MPN" "KGM05AR71H101KN"
+		(property "MPN" "0402CG101J500NT"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23834,7 +24755,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C1546"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "52638fb5-7c36-4d70-adac-d61ceec22c45")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -23847,7 +24781,7 @@
 				)
 			)
 		)
-		(property "SPN" "478-KGM05AR71H101KNCT-ND"
+		(property "SPN" "C1546"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24108,7 +25042,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/609/CL05B104KP5NNNC_Spec.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 225)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24121,7 +25055,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 0.1UF 25V X7R 0402"
+		(property "Description" "100nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 0 0 225)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24147,7 +25081,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KA5NNNC"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 0 0 225)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24160,7 +25094,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C307331"
+			(at 0 0 225)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fff47440-c412-4001-883d-5662355043c5")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 225)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24173,7 +25120,7 @@
 				)
 			)
 		)
-		(property "SPN" "1276-6720-1-ND"
+		(property "SPN" "C307331"
 			(at 0 0 225)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24199,7 +25146,7 @@
 				)
 			)
 		)
-		(property "Voltage" "25V"
+		(property "Voltage" "50V"
 			(at 0 0 225)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24469,7 +25416,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.susumu.co.jp/common/pdf/n_catalog_partition05_en.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24482,7 +25429,7 @@
 				)
 			)
 		)
-		(property "Description" "RES SMD 49.9 OHM 0.5% 1/16W 0402"
+		(property "Description" "49.9Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24495,7 +25442,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Susumu"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24508,7 +25455,7 @@
 				)
 			)
 		)
-		(property "MPN" "RR0510R-49R9-D"
+		(property "MPN" "0402WGF499JTCE"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24521,7 +25468,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C25120"
+			(at 0 0 315)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1a445834-5836-447f-9679-d503e097eaf3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24534,7 +25494,7 @@
 				)
 			)
 		)
-		(property "SPN" "RR05R49.9DCT-ND"
+		(property "SPN" "C25120"
 			(at 0 0 315)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -24889,6 +25849,19 @@
 				)
 			)
 		)
+		(property "LCSC" "C162095"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "412d6616-661b-46fe-810d-e3d6fb260b6e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
 		(property "Supplier" ""
 			(at 0 0 180)
 			(unlocked yes)
@@ -25152,7 +26125,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "TI"
+		(property "Manufacturer" "Texas Instruments"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25165,12 +26138,25 @@
 				)
 			)
 		)
-		(property "MPN" "SN74AUP1G04DCKR "
+		(property "MPN" "SN74AUP1G04DCKR"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "b2cb5084-cafe-47d0-bd44-b47645b2c013")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C132032"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "febc7329-5058-4cac-8788-9a02d8c4b9ca")
 			(effects
 				(font
 					(size 1 1)
@@ -25492,7 +26478,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25505,7 +26491,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor, small symbol"
+		(property "Description" "0Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25518,7 +26504,33 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Panasonic Electronic Components"
+		(property "MPN" "0402WGF0000TCE"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0d6d0203-543a-41a4-a9cc-57e3fde27ba8")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c2e6d440-2937-440f-876e-742b98a75ca6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25531,7 +26543,7 @@
 				)
 			)
 		)
-		(property "MFN" "ERJ-2GE0R00X"
+		(property "MFN" "0402WGF0000TCE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25544,7 +26556,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25557,7 +26569,7 @@
 				)
 			)
 		)
-		(property "SPN" "P0.0JCT-ND"
+		(property "SPN" "C17168"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25856,7 +26868,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/609/CL05B104KP5NNNC_Spec.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25869,7 +26881,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 0.1UF 25V X7R 0402"
+		(property "Description" "100nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25895,7 +26907,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KA5NNNC"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25908,7 +26920,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C307331"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "2ed28337-4802-4840-95c5-997bac8a825d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25921,7 +26946,7 @@
 				)
 			)
 		)
-		(property "SPN" "1276-6720-1-ND"
+		(property "SPN" "C307331"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -25947,7 +26972,7 @@
 				)
 			)
 		)
-		(property "Voltage" "25V"
+		(property "Voltage" "50V"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26226,7 +27251,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://search.kemet.com/download/datasheet/C0402C103K4REC7867"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26239,7 +27264,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 0402 10NF 16V X7R 10%"
+		(property "Description" "10nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26252,7 +27277,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "KEMET"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26265,7 +27290,7 @@
 				)
 			)
 		)
-		(property "MPN" "C0402C103K4RECTU"
+		(property "MPN" "CL05B103KB5NNNC"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26278,7 +27303,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C15195"
+			(at 0 0 135)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e4a5b74c-e630-453e-be37-c17981eb076b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26291,7 +27329,7 @@
 				)
 			)
 		)
-		(property "SPN" "399-C0402C103K4RECTUCT-ND"
+		(property "SPN" "C15195"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26317,7 +27355,7 @@
 				)
 			)
 		)
-		(property "Voltage" "16V"
+		(property "Voltage" "50V"
 			(at 0 0 135)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26595,7 +27633,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://bourns.com/docs/product-datasheets/cr.pdf?sfvrsn=574d41f6_14"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26608,7 +27646,7 @@
 				)
 			)
 		)
-		(property "Description" "RES SMD 18 OHM 1% 1/16W 0402"
+		(property "Description" "18Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26621,7 +27659,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Bourns Inc."
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26634,7 +27672,7 @@
 				)
 			)
 		)
-		(property "MPN" "CR0402-FX-18R0GLF"
+		(property "MPN" "0402WGF180JTCE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26647,7 +27685,20 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C25084"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b8f18ca0-c63f-4225-b82f-3c0a636d1845")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26660,7 +27711,7 @@
 				)
 			)
 		)
-		(property "SPN" "CR0402-FX-18R0GLFCT-ND"
+		(property "SPN" "C25084"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -26900,7 +27951,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/609/CL05B104KP5NNNC_Spec.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -26914,7 +27965,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "CAP CER 0.1UF 25V X7R 0402"
+		(property "Description" "100nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -26942,7 +27993,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "CL05B104KA5NNNC"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -26956,7 +28007,21 @@
 				(justify mirror)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C307331"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c7d0a639-e6ca-4532-b613-c157ed733790")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -26970,7 +28035,7 @@
 				(justify mirror)
 			)
 		)
-		(property "SPN" "1276-6720-1-ND"
+		(property "SPN" "C307331"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -26998,7 +28063,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Voltage" "25V"
+		(property "Voltage" "50V"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -27281,7 +28346,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" ""
+		(property "Manufacturer" "Texas Instruments"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -27295,7 +28360,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" ""
+		(property "MPN" "SN74AUP1G34DCKR"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -27309,7 +28374,21 @@
 				(justify mirror)
 			)
 		)
-		(property "Supplier" ""
+		(property "LCSC" "C2675656"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "fd53d4f2-e160-45fa-be9e-a3776f925f7d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -27323,7 +28402,7 @@
 				(justify mirror)
 			)
 		)
-		(property "SPN" ""
+		(property "SPN" "C2675656"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -27637,7 +28716,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/AOA0000C307.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -27651,7 +28730,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "RES SMD 2.2K OHM 0.5% 1/16W 0402"
+		(property "Description" "2.2kΩ ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -27665,7 +28744,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Panasonic Electronic Components"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -27679,7 +28758,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "ERA-2AED222X"
+		(property "MPN" "0402WGF2201TCE"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -27693,7 +28772,21 @@
 				(justify mirror)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C25879"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e1ff14cf-73db-4a9e-8e91-29331e1ea2b0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -27707,7 +28800,7 @@
 				(justify mirror)
 			)
 		)
-		(property "SPN" "P2.2KDECT-ND"
+		(property "SPN" "C25879"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -27960,7 +29053,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/AOA0000C307.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -27974,7 +29067,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "RES SMD 2.2K OHM 0.5% 1/16W 0402"
+		(property "Description" "2.2kΩ ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -27988,7 +29081,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Panasonic Electronic Components"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -28002,7 +29095,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "ERA-2AED222X"
+		(property "MPN" "0402WGF2201TCE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -28016,7 +29109,21 @@
 				(justify mirror)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C25879"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1924600d-018a-4169-8038-49db6c384f7f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -28030,7 +29137,7 @@
 				(justify mirror)
 			)
 		)
-		(property "SPN" "P2.2KDECT-ND"
+		(property "SPN" "C25879"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -28243,7 +29350,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -28255,7 +29362,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, small symbol"
+		(property "Description" "100kΩ ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -28280,7 +29387,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -28293,7 +29400,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "RC0402JR-07100KL"
+		(property "MPN" "0402WGF1003TCE"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -28306,7 +29413,20 @@
 				(justify mirror)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C25741"
+			(at 0 0 270)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "885982d5-5056-4c21-9ae2-9f4b6e41adf6")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -28319,7 +29439,7 @@
 				(justify mirror)
 			)
 		)
-		(property "SPN" "311-100KJRCT-ND"
+		(property "SPN" "C25741"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -28551,6 +29671,20 @@
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "07cfa783-4f13-46b3-8a79-9dd50b4366ff")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C133065"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "ba8d508e-02ee-4129-a42d-87feec2cae30")
 			(effects
 				(font
 					(size 1 1)
@@ -28951,7 +30085,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/AOA0000C307.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -28965,7 +30099,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "RES SMD 2.2K OHM 0.5% 1/16W 0402"
+		(property "Description" "2.2kΩ ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -28979,7 +30113,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Panasonic Electronic Components"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -28993,7 +30127,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "ERA-2AED222X"
+		(property "MPN" "0402WGF2201TCE"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -29007,7 +30141,21 @@
 				(justify mirror)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C25879"
+			(at 0 0 270)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "6bdca0a9-328f-45b0-a2fb-69bc93c2f51e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -29021,7 +30169,7 @@
 				(justify mirror)
 			)
 		)
-		(property "SPN" "P2.2KDECT-ND"
+		(property "SPN" "C25879"
 			(at 0 0 270)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -29291,7 +30439,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2GE0R00X"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -29305,7 +30453,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "RES SMD 0 OHM JUMPER 1/10W 0402"
+		(property "Description" "0Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -29319,7 +30467,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Panasonic Electronic Components"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -29333,7 +30481,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "ERJ-2GE0R00X"
+		(property "MPN" "0402WGF0000TCE"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -29347,7 +30495,21 @@
 				(justify mirror)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C17168"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f950e991-8e7f-4b5d-89fc-5090ee919954")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -29361,7 +30523,7 @@
 				(justify mirror)
 			)
 		)
-		(property "SPN" "P0.0JCT-ND"
+		(property "SPN" "C17168"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -29635,7 +30797,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/609/CL05B104KP5NNNC_Spec.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -29649,7 +30811,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "CAP CER 0.1UF 25V X7R 0402"
+		(property "Description" "100nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -29677,7 +30839,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "CL05B104KA5NNNC"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -29691,7 +30853,21 @@
 				(justify mirror)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C307331"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "d3c49752-ef8a-47ec-b30a-ab0728d75595")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -29705,7 +30881,7 @@
 				(justify mirror)
 			)
 		)
-		(property "SPN" "1276-6720-1-ND"
+		(property "SPN" "C307331"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -29733,7 +30909,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Voltage" "25V"
+		(property "Voltage" "50V"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -30008,7 +31184,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2GE0R00X"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -30022,7 +31198,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "RES SMD 0 OHM JUMPER 1/10W 0402"
+		(property "Description" "0Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -30036,7 +31212,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Panasonic Electronic Components"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -30050,7 +31226,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "ERJ-2GE0R00X"
+		(property "MPN" "0402WGF0000TCE"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -30064,7 +31240,21 @@
 				(justify mirror)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C17168"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "2752b07e-3b73-42ab-a91b-25e3f04ad1af")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -30078,7 +31268,7 @@
 				(justify mirror)
 			)
 		)
-		(property "SPN" "P0.0JCT-ND"
+		(property "SPN" "C17168"
 			(at 0 0 90)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -30308,7 +31498,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -30322,7 +31512,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "Resistor, small symbol"
+		(property "Description" "0Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -30336,7 +31526,35 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Panasonic Electronic Components"
+		(property "MPN" "0402WGF0000TCE"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0b113131-01ac-48cb-816f-92cf2b19b132")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c96d683f-ab0c-44f2-841f-70e2c3c47c03")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -30350,7 +31568,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MFN" "ERJ-2GE0R00X"
+		(property "MFN" "0402WGF0000TCE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -30364,7 +31582,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -30378,7 +31596,7 @@
 				(justify mirror)
 			)
 		)
-		(property "SPN" "P0.0JCT-ND"
+		(property "SPN" "C17168"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -30682,7 +31900,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2GE0R00X"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -30696,7 +31914,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "RES SMD 0 OHM JUMPER 1/10W 0402"
+		(property "Description" "0Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -30710,7 +31928,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Panasonic Electronic Components"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -30724,7 +31942,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "ERJ-2GE0R00X"
+		(property "MPN" "0402WGF0000TCE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -30738,7 +31956,21 @@
 				(justify mirror)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C17168"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3df843d6-8d2e-4204-83ad-32f06d3f50b9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -30752,7 +31984,7 @@
 				(justify mirror)
 			)
 		)
-		(property "SPN" "P0.0JCT-ND"
+		(property "SPN" "C17168"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -30982,7 +32214,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://industrial.panasonic.com/ww/products/pt/general-purpose-chip-resistors/models/ERJ2GE0R00X"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -30996,7 +32228,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "RES SMD 0 OHM JUMPER 1/10W 0402"
+		(property "Description" "0Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -31010,7 +32242,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Panasonic Electronic Components"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -31024,7 +32256,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "ERJ-2GE0R00X"
+		(property "MPN" "0402WGF0000TCE"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -31038,7 +32270,21 @@
 				(justify mirror)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C17168"
+			(at 0 0 180)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "b3395e6a-8c90-411d-9e4f-753ad2595753")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -31052,7 +32298,7 @@
 				(justify mirror)
 			)
 		)
-		(property "SPN" "P0.0JCT-ND"
+		(property "SPN" "C17168"
 			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -31320,7 +32566,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/609/CL05B104KP5NNNC_Spec.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -31334,7 +32580,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "CAP CER 0.1UF 25V X7R 0402"
+		(property "Description" "100nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -31362,7 +32608,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "CL05B104KA5NNNC"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -31376,7 +32622,21 @@
 				(justify mirror)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "LCSC" "C307331"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3f2c768d-0b52-4fb4-8704-e5facfd6e4ba")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Supplier" "LCSC"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -31390,7 +32650,7 @@
 				(justify mirror)
 			)
 		)
-		(property "SPN" "1276-6720-1-ND"
+		(property "SPN" "C307331"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
@@ -31418,7 +32678,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Voltage" "25V"
+		(property "Voltage" "50V"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
