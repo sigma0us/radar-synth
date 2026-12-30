@@ -1131,173 +1131,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:FerriteBead_Small"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "FB"
-				(at 1.905 1.27 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "FerriteBead_Small"
-				(at 1.905 -1.27 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" ""
-				(at -1.778 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Ferrite bead, small symbol"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "L ferrite bead inductor filter"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Inductor_* L_* *Ferrite*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "FerriteBead_Small_0_1"
-				(polyline
-					(pts
-						(xy -1.8288 0.2794) (xy -1.1176 1.4986) (xy 1.8288 -0.2032) (xy 1.1176 -1.4224) (xy -1.8288 0.2794)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 0.889) (xy 0 1.2954)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -1.27) (xy 0 -0.7874)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "FerriteBead_Small_1_1"
-				(pin passive line
-					(at 0 2.54 270)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -2.54 90)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:R_Small"
 			(pin_numbers
 				(hide yes)
@@ -1965,6 +1798,12 @@
 		(uuid "9ca70383-2b7e-4444-960d-da686985e8fa")
 	)
 	(junction
+		(at 64.77 33.02)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a2c749a3-a951-40f3-85ef-5de145932321")
+	)
+	(junction
 		(at 63.5 73.66)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2240,6 +2079,16 @@
 			(type default)
 		)
 		(uuid "1176d6ab-46a6-4937-8964-102bc4cb60e9")
+	)
+	(wire
+		(pts
+			(xy 64.77 33.02) (xy 64.77 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "11e26366-ed06-4bfc-a68c-7d3f420713e3")
 	)
 	(wire
 		(pts
@@ -2943,7 +2792,7 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 33.02) (xy 68.58 33.02)
+			(xy 59.69 33.02) (xy 64.77 33.02)
 		)
 		(stroke
 			(width 0)
@@ -3140,6 +2989,16 @@
 			(type default)
 		)
 		(uuid "b330aff3-bfbc-44d4-9b80-cf2267cdf14c")
+	)
+	(wire
+		(pts
+			(xy 64.77 33.02) (xy 68.58 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b4114718-1917-4b79-908c-7845dd7085dc")
 	)
 	(wire
 		(pts
@@ -5668,7 +5527,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:FerriteBead_Small")
+		(lib_id "Device:R_Small")
 		(at 57.15 33.02 90)
 		(unit 1)
 		(body_style 1)
@@ -5678,7 +5537,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2cd9ae49-7b1b-4aee-a5f0-3510cb573e23")
-		(property "Reference" "FB3"
+		(property "Reference" "R29"
 			(at 57.15 29.845 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5688,7 +5547,7 @@
 				)
 			)
 		)
-		(property "Value" "180R"
+		(property "Value" "1R5"
 			(at 57.15 36.195 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5698,18 +5557,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_0402_1005Metric"
-			(at 57.15 34.798 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/281/QNFA9118-1915745.pdf"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 57.15 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -5720,7 +5568,7 @@
 				)
 			)
 		)
-		(property "Description" "Ferrite bead, small symbol"
+		(property "Datasheet" ""
 			(at 57.15 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -5731,7 +5579,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Description" "RES 1.5 OHM 5% 1/16W 0402"
+			(at 57.15 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402JR-071R5L"
 			(at 57.15 33.02 90)
 			(hide yes)
 			(show_name no)
@@ -5742,7 +5601,7 @@
 				)
 			)
 		)
-		(property "MPN" "BLM15PX181SZ1D"
+		(property "Manufacturer" "YAGEO"
 			(at 57.15 33.02 90)
 			(hide yes)
 			(show_name no)
@@ -5753,7 +5612,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Mouser"
+		(property "SPN" "YAG3288CT-ND"
 			(at 57.15 33.02 90)
 			(hide yes)
 			(show_name no)
@@ -5764,18 +5623,7 @@
 				)
 			)
 		)
-		(property "SPN" "81-BLM15PX181SZ1D "
-			(at 57.15 33.02 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Imax" "1.5A"
+		(property "Supplier" "Digikey"
 			(at 57.15 33.02 90)
 			(hide yes)
 			(show_name no)
@@ -5795,7 +5643,7 @@
 		(instances
 			(project "radar-synth"
 				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/fa04d8bf-17bc-4a69-9799-540c46a82936"
-					(reference "FB3")
+					(reference "R29")
 					(unit 1)
 				)
 			)
@@ -6966,6 +6814,175 @@
 			(project "radar-synth"
 				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/fa04d8bf-17bc-4a69-9799-540c46a82936"
 					(reference "C12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 64.77 38.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5eaad3c8-6ee1-43f1-ad86-ba58a1193fbd")
+		(property "Reference" "C42"
+			(at 65.024 36.322 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10u"
+			(at 65.024 40.132 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 64.77 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM155R61A106ME11-01A.pdf"
+			(at 64.77 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "CAP CER 10UF 10V X5R 0402"
+			(at 64.77 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "C" "10uF"
+			(at 64.77 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Dielectric" "X5R"
+			(at 64.77 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GRM155R61A106ME11D"
+			(at 64.77 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata Electronics"
+			(at 64.77 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "SPN" "490-GRM155R61A106ME11DCT-ND"
+			(at 64.77 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier" "Digikey"
+			(at 64.77 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Tolerance" "20%"
+			(at 64.77 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "10v"
+			(at 64.77 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f542e2fc-e0da-45c3-bcfa-4bb86593b750")
+		)
+		(pin "2"
+			(uuid "9eeca097-357f-4d0d-9c97-6fc2420c2802")
+		)
+		(instances
+			(project "radar-synth"
+				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/fa04d8bf-17bc-4a69-9799-540c46a82936"
+					(reference "C42")
 					(unit 1)
 				)
 			)
@@ -9587,7 +9604,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:FerriteBead_Small")
+		(lib_id "Device:R_Small")
 		(at 57.15 22.86 90)
 		(unit 1)
 		(body_style 1)
@@ -9597,7 +9614,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c28554ea-1200-4876-84ba-7693574f03bc")
-		(property "Reference" "FB2"
+		(property "Reference" "R28"
 			(at 57.15 19.685 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9607,7 +9624,7 @@
 				)
 			)
 		)
-		(property "Value" "180R"
+		(property "Value" "1R5"
 			(at 57.15 26.035 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9617,18 +9634,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_0402_1005Metric"
-			(at 57.15 24.638 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/281/QNFA9118-1915745.pdf"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 57.15 22.86 0)
 			(hide yes)
 			(show_name no)
@@ -9639,7 +9645,7 @@
 				)
 			)
 		)
-		(property "Description" "Ferrite bead, small symbol"
+		(property "Datasheet" ""
 			(at 57.15 22.86 0)
 			(hide yes)
 			(show_name no)
@@ -9650,7 +9656,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Description" "RES 1.5 OHM 5% 1/16W 0402"
+			(at 57.15 22.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402JR-071R5L"
 			(at 57.15 22.86 90)
 			(hide yes)
 			(show_name no)
@@ -9661,7 +9678,7 @@
 				)
 			)
 		)
-		(property "MPN" "BLM15PX181SZ1D"
+		(property "Manufacturer" "YAGEO"
 			(at 57.15 22.86 90)
 			(hide yes)
 			(show_name no)
@@ -9672,7 +9689,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Mouser"
+		(property "SPN" "YAG3288CT-ND"
 			(at 57.15 22.86 90)
 			(hide yes)
 			(show_name no)
@@ -9683,18 +9700,7 @@
 				)
 			)
 		)
-		(property "SPN" "81-BLM15PX181SZ1D "
-			(at 57.15 22.86 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Imax" "1.5A"
+		(property "Supplier" "Digikey"
 			(at 57.15 22.86 90)
 			(hide yes)
 			(show_name no)
@@ -9714,7 +9720,7 @@
 		(instances
 			(project "radar-synth"
 				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/fa04d8bf-17bc-4a69-9799-540c46a82936"
-					(reference "FB2")
+					(reference "R28")
 					(unit 1)
 				)
 			)
@@ -10554,6 +10560,84 @@
 			(project "radar-synth"
 				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/fa04d8bf-17bc-4a69-9799-540c46a82936"
 					(reference "#PWR028")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 64.77 40.64 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d3dad1a6-4d23-476b-82f7-914226ac4f52")
+		(property "Reference" "#PWR065"
+			(at 64.77 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 64.77 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 64.77 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 64.77 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 64.77 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "79fca923-4ee8-4842-8188-507796ccaea3")
+		)
+		(instances
+			(project "radar-synth"
+				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/fa04d8bf-17bc-4a69-9799-540c46a82936"
+					(reference "#PWR065")
 					(unit 1)
 				)
 			)

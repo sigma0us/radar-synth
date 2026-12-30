@@ -338,173 +338,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:FerriteBead_Small"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(offset 0)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "FB"
-				(at 1.905 1.27 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Value" "FerriteBead_Small"
-				(at 1.905 -1.27 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Footprint" ""
-				(at -1.778 0 90)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Ferrite bead, small symbol"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "L ferrite bead inductor filter"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Inductor_* L_* *Ferrite*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "FerriteBead_Small_0_1"
-				(polyline
-					(pts
-						(xy -1.8288 0.2794) (xy -1.1176 1.4986) (xy 1.8288 -0.2032) (xy 1.1176 -1.4224) (xy -1.8288 0.2794)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 0.889) (xy 0 1.2954)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -1.27) (xy 0 -0.7874)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "FerriteBead_Small_1_1"
-				(pin passive line
-					(at 0 2.54 270)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -2.54 90)
-					(length 1.27)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:R_Small"
 			(pin_numbers
 				(hide yes)
@@ -4789,7 +4622,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "10u"
 			(at 129.286 53.086 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4811,7 +4644,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/609/CL05B104KP5NNNC_Spec.pdf"
+		(property "Datasheet" "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM155R61A106ME11-01A.pdf"
 			(at 121.92 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -4822,7 +4655,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 0.1UF 25V X7R 0402"
+		(property "Description" "CAP CER 10UF 10V X5R 0402"
 			(at 121.92 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -4833,7 +4666,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "Murata Electronics"
 			(at 121.92 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -4844,7 +4677,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KA5NNNC"
+		(property "MPN" "GRM155R61A106ME11D"
 			(at 121.92 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -4866,7 +4699,7 @@
 				)
 			)
 		)
-		(property "SPN" "1276-6720-1-ND"
+		(property "SPN" "490-GRM155R61A106ME11DCT-ND"
 			(at 121.92 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -4877,7 +4710,7 @@
 				)
 			)
 		)
-		(property "C" "100n"
+		(property "C" "10uF"
 			(at 121.92 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -4888,7 +4721,7 @@
 				)
 			)
 		)
-		(property "Voltage" "25V"
+		(property "Voltage" "10v"
 			(at 121.92 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -4899,7 +4732,7 @@
 				)
 			)
 		)
-		(property "Tolerance" "10%"
+		(property "Tolerance" "20%"
 			(at 121.92 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -4910,7 +4743,7 @@
 				)
 			)
 		)
-		(property "Dielectric" "X7R"
+		(property "Dielectric" "X5R"
 			(at 121.92 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -6088,7 +5921,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:FerriteBead_Small")
+		(lib_id "Device:R_Small")
 		(at 59.69 33.02 90)
 		(unit 1)
 		(body_style 1)
@@ -6098,7 +5931,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c2dd2f81-70ea-4c49-bf8d-8555c0c66b35")
-		(property "Reference" "FB4"
+		(property "Reference" "R30"
 			(at 59.69 29.845 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6108,7 +5941,7 @@
 				)
 			)
 		)
-		(property "Value" "180R"
+		(property "Value" "1R5"
 			(at 59.69 36.195 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6118,18 +5951,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_0402_1005Metric"
-			(at 59.69 34.798 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/281/QNFA9118-1915745.pdf"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 59.69 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -6140,7 +5962,7 @@
 				)
 			)
 		)
-		(property "Description" "Ferrite bead, small symbol"
+		(property "Datasheet" ""
 			(at 59.69 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -6151,7 +5973,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Description" "RES 1.5 OHM 5% 1/16W 0402"
+			(at 59.69 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0402JR-071R5L"
 			(at 59.69 33.02 90)
 			(hide yes)
 			(show_name no)
@@ -6162,7 +5995,7 @@
 				)
 			)
 		)
-		(property "MPN" "BLM15PX181SZ1D"
+		(property "Manufacturer" "YAGEO"
 			(at 59.69 33.02 90)
 			(hide yes)
 			(show_name no)
@@ -6173,7 +6006,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Mouser"
+		(property "SPN" "YAG3288CT-ND"
 			(at 59.69 33.02 90)
 			(hide yes)
 			(show_name no)
@@ -6184,18 +6017,7 @@
 				)
 			)
 		)
-		(property "SPN" "81-BLM15PX181SZ1D "
-			(at 59.69 33.02 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Imax" "1.5A"
+		(property "Supplier" "Digikey"
 			(at 59.69 33.02 90)
 			(hide yes)
 			(show_name no)
@@ -6215,7 +6037,7 @@
 		(instances
 			(project "radar-synth"
 				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/f9c9f3e4-41b6-42b0-88ef-d3deea5ad4a4"
-					(reference "FB4")
+					(reference "R30")
 					(unit 1)
 				)
 			)
