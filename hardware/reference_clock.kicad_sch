@@ -2467,7 +2467,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/609/CL05B104KP5NNNC_Spec.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 186.69 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -2478,7 +2478,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 0.1UF 25V X7R 0402"
+		(property "Description" "100nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 186.69 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -2500,7 +2500,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KA5NNNC"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 186.69 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -2511,7 +2511,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 186.69 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -2522,7 +2522,7 @@
 				)
 			)
 		)
-		(property "SPN" "1276-6720-1-ND"
+		(property "SPN" "C307331"
 			(at 186.69 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -2544,7 +2544,7 @@
 				)
 			)
 		)
-		(property "Voltage" "25V"
+		(property "Voltage" "50V"
 			(at 186.69 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -2575,6 +2575,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C307331" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -2635,7 +2643,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://bourns.com/docs/product-datasheets/cr.pdf?sfvrsn=574d41f6_14"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 186.69 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -2646,7 +2654,7 @@
 				)
 			)
 		)
-		(property "Description" "RES SMD 18 OHM 1% 1/16W 0402"
+		(property "Description" "18Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 186.69 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -2657,7 +2665,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Bourns Inc."
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 186.69 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -2668,7 +2676,7 @@
 				)
 			)
 		)
-		(property "MPN" "CR0402-FX-18R0GLF"
+		(property "MPN" "0402WGF180JTCE"
 			(at 186.69 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -2679,7 +2687,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 186.69 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -2690,7 +2698,7 @@
 				)
 			)
 		)
-		(property "SPN" "CR0402-FX-18R0GLFCT-ND"
+		(property "SPN" "C25084"
 			(at 186.69 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -2699,6 +2707,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C25084" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -2760,7 +2776,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/609/CL05B104KP5NNNC_Spec.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 93.98 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -2771,7 +2787,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 0.1UF 25V X7R 0402"
+		(property "Description" "100nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 93.98 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -2793,7 +2809,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KA5NNNC"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 93.98 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -2804,7 +2820,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 93.98 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -2815,7 +2831,7 @@
 				)
 			)
 		)
-		(property "SPN" "1276-6720-1-ND"
+		(property "SPN" "C307331"
 			(at 93.98 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -2837,7 +2853,7 @@
 				)
 			)
 		)
-		(property "Voltage" "25V"
+		(property "Voltage" "50V"
 			(at 93.98 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -2868,6 +2884,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C307331" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -3012,7 +3036,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/609/CL05B104KP5NNNC_Spec.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 187.96 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -3023,7 +3047,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 0.1UF 25V X7R 0402"
+		(property "Description" "100nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 187.96 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -3045,7 +3069,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KA5NNNC"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 187.96 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -3056,7 +3080,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 187.96 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -3067,7 +3091,7 @@
 				)
 			)
 		)
-		(property "SPN" "1276-6720-1-ND"
+		(property "SPN" "C307331"
 			(at 187.96 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -3089,7 +3113,7 @@
 				)
 			)
 		)
-		(property "Voltage" "25V"
+		(property "Voltage" "50V"
 			(at 187.96 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -3120,6 +3144,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C307331" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -3180,7 +3212,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://bourns.com/docs/product-datasheets/cr.pdf?sfvrsn=574d41f6_14"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 186.69 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -3191,7 +3223,7 @@
 				)
 			)
 		)
-		(property "Description" "RES SMD 18 OHM 1% 1/16W 0402"
+		(property "Description" "18Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 186.69 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -3202,7 +3234,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Bourns Inc."
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 186.69 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -3213,7 +3245,7 @@
 				)
 			)
 		)
-		(property "MPN" "CR0402-FX-18R0GLF"
+		(property "MPN" "0402WGF180JTCE"
 			(at 186.69 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -3224,7 +3256,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 186.69 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -3235,7 +3267,7 @@
 				)
 			)
 		)
-		(property "SPN" "CR0402-FX-18R0GLFCT-ND"
+		(property "SPN" "C25084"
 			(at 186.69 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -3244,6 +3276,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C25084" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -3378,6 +3418,14 @@
 				)
 			)
 		)
+		(property "LCSC" "C626276" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "f0c95bda-f15e-4f15-b306-19642bcf9660")
 		)
@@ -3457,7 +3505,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://bourns.com/docs/product-datasheets/cr.pdf?sfvrsn=574d41f6_14"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 222.25 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -3468,7 +3516,7 @@
 				)
 			)
 		)
-		(property "Description" "RES SMD 18 OHM 1% 1/16W 0402"
+		(property "Description" "18Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 222.25 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -3479,7 +3527,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Bourns Inc."
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 222.25 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -3490,7 +3538,7 @@
 				)
 			)
 		)
-		(property "MPN" "CR0402-FX-18R0GLF"
+		(property "MPN" "0402WGF180JTCE"
 			(at 222.25 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -3501,7 +3549,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 222.25 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -3512,7 +3560,7 @@
 				)
 			)
 		)
-		(property "SPN" "CR0402-FX-18R0GLFCT-ND"
+		(property "SPN" "C25084"
 			(at 222.25 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -3521,6 +3569,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C25084" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -3580,7 +3636,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 139.7 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -3591,7 +3647,7 @@
 				)
 			)
 		)
-		(property "Description" "RES SMD 0 OHM JUMPER 1/10W 0402"
+		(property "Description" "0Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 139.7 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -3602,7 +3658,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Panasonic Electronic Components"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 139.7 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -3613,7 +3669,7 @@
 				)
 			)
 		)
-		(property "MFN" "ERJ-2GE0R00X"
+		(property "MFN" "0402WGF0000TCE"
 			(at 139.7 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -3624,7 +3680,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 139.7 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -3635,7 +3691,7 @@
 				)
 			)
 		)
-		(property "SPN" "P0.0JCT-ND"
+		(property "SPN" "C17168"
 			(at 139.7 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -3690,7 +3746,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERJ-2GE0R00X"
+		(property "MPN" "0402WGF0000TCE"
 			(at 139.7 122.682 90)
 			(hide yes)
 			(show_name no)
@@ -3699,6 +3755,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C17168" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -3760,7 +3824,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/272/mlcc02_e-1307760.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 44.45 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -3771,7 +3835,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 1UF 16V X5R 0402"
+		(property "Description" "1uF ±10% 25V Ceramic Capacitor X5R 0402"
 			(at 44.45 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -3782,7 +3846,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Taiyo Yudon"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 44.45 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -3793,7 +3857,7 @@
 				)
 			)
 		)
-		(property "MPN" "EMK105BJ105KV-F"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 44.45 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -3815,7 +3879,7 @@
 				)
 			)
 		)
-		(property "Voltage" "16V"
+		(property "Voltage" "25V"
 			(at 44.45 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -3848,7 +3912,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 44.45 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -3859,7 +3923,7 @@
 				)
 			)
 		)
-		(property "SPN" "587-2477-1-ND"
+		(property "SPN" "C52923"
 			(at 44.45 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -3868,6 +3932,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C52923" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -4012,7 +4084,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://bourns.com/docs/product-datasheets/cr.pdf?sfvrsn=574d41f6_14"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 222.25 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -4023,7 +4095,7 @@
 				)
 			)
 		)
-		(property "Description" "RES SMD 18 OHM 1% 1/16W 0402"
+		(property "Description" "18Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 222.25 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -4034,7 +4106,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Bourns Inc."
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 222.25 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -4045,7 +4117,7 @@
 				)
 			)
 		)
-		(property "MPN" "CR0402-FX-18R0GLF"
+		(property "MPN" "0402WGF180JTCE"
 			(at 222.25 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -4056,7 +4128,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 222.25 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -4067,7 +4139,7 @@
 				)
 			)
 		)
-		(property "SPN" "CR0402-FX-18R0GLFCT-ND"
+		(property "SPN" "C25084"
 			(at 222.25 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -4076,6 +4148,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C25084" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -4392,7 +4472,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/609/CL05B104KP5NNNC_Spec.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 35.56 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -4403,7 +4483,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 0.1UF 25V X7R 0402"
+		(property "Description" "100nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 35.56 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -4425,7 +4505,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KA5NNNC"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 35.56 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -4436,7 +4516,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 35.56 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -4447,7 +4527,7 @@
 				)
 			)
 		)
-		(property "SPN" "1276-6720-1-ND"
+		(property "SPN" "C307331"
 			(at 35.56 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -4469,7 +4549,7 @@
 				)
 			)
 		)
-		(property "Voltage" "25V"
+		(property "Voltage" "50V"
 			(at 35.56 39.37 0)
 			(hide yes)
 			(show_name no)
@@ -4500,6 +4580,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C307331" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -4752,6 +4840,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C408132" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -5056,7 +5152,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheets.kyocera-avx.com/KGM_X7R.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf"
 			(at 196.85 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -5067,7 +5163,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 100PF 50V X7R 0402"
+		(property "Description" "100pF ±5% 50V Ceramic Capacitor C0G 0402"
 			(at 196.85 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -5078,7 +5174,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "KYOCERA AVX"
+		(property "Manufacturer" "Fenghua (FH)"
 			(at 196.85 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -5089,7 +5185,7 @@
 				)
 			)
 		)
-		(property "MPN" "KGM05AR71H101KN"
+		(property "MPN" "0402CG101J500NT"
 			(at 196.85 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -5100,7 +5196,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 196.85 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -5111,7 +5207,7 @@
 				)
 			)
 		)
-		(property "SPN" "478-KGM05AR71H101KNCT-ND"
+		(property "SPN" "C1546"
 			(at 196.85 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -5131,6 +5227,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C1546" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "2"
@@ -5282,7 +5386,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheets.kyocera-avx.com/KGM_X7R.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf"
 			(at 133.35 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -5293,7 +5397,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 100PF 50V X7R 0402"
+		(property "Description" "100pF ±5% 50V Ceramic Capacitor C0G 0402"
 			(at 133.35 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -5304,7 +5408,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "KYOCERA AVX"
+		(property "Manufacturer" "Fenghua (FH)"
 			(at 133.35 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -5315,7 +5419,7 @@
 				)
 			)
 		)
-		(property "MPN" "KGM05AR71H101KN"
+		(property "MPN" "0402CG101J500NT"
 			(at 133.35 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -5326,7 +5430,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 133.35 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -5337,7 +5441,7 @@
 				)
 			)
 		)
-		(property "SPN" "478-KGM05AR71H101KNCT-ND"
+		(property "SPN" "C1546"
 			(at 133.35 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -5357,6 +5461,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C1546" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "2"
@@ -5728,6 +5840,22 @@
 				)
 			)
 		)
+		(property "BOM Comments" "JLCPCB pre-order part: order before the assembly order. No substitute, firmware expects this 100 MHz variant" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C1670559" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "a30f3a76-ffc5-4f99-b8b1-3fd1d1203ae2")
 		)
@@ -5884,6 +6012,14 @@
 				)
 			)
 		)
+		(property "LCSC" "C626276" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "d04ca535-cde2-49e1-9568-e35f5042e5a2")
 		)
@@ -5962,7 +6098,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 59.69 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -5973,7 +6109,7 @@
 				)
 			)
 		)
-		(property "Description" "RES 1.5 OHM 5% 1/16W 0402"
+		(property "Description" "1.5Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 59.69 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -5984,7 +6120,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402JR-071R5L"
+		(property "MPN" "0402WGF150KTCE"
 			(at 59.69 33.02 90)
 			(hide yes)
 			(show_name no)
@@ -5995,7 +6131,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 59.69 33.02 90)
 			(hide yes)
 			(show_name no)
@@ -6006,7 +6142,7 @@
 				)
 			)
 		)
-		(property "SPN" "YAG3288CT-ND"
+		(property "SPN" "C270642"
 			(at 59.69 33.02 90)
 			(hide yes)
 			(show_name no)
@@ -6017,7 +6153,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 59.69 33.02 90)
 			(hide yes)
 			(show_name no)
@@ -6026,6 +6162,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C270642" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "2"
@@ -6254,7 +6398,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://bourns.com/docs/product-datasheets/cr.pdf?sfvrsn=574d41f6_14"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 186.69 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -6265,7 +6409,7 @@
 				)
 			)
 		)
-		(property "Description" "RES SMD 18 OHM 1% 1/16W 0402"
+		(property "Description" "18Ω ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 186.69 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -6276,7 +6420,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Bourns Inc."
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 186.69 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -6287,7 +6431,7 @@
 				)
 			)
 		)
-		(property "MPN" "CR0402-FX-18R0GLF"
+		(property "MPN" "0402WGF180JTCE"
 			(at 186.69 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -6298,7 +6442,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 186.69 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -6309,7 +6453,7 @@
 				)
 			)
 		)
-		(property "SPN" "CR0402-FX-18R0GLFCT-ND"
+		(property "SPN" "C25084"
 			(at 186.69 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -6318,6 +6462,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C25084" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -6379,7 +6531,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 105.41 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -6390,7 +6542,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 0.1UF 25V X7R 0402"
+		(property "Description" "100nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 105.41 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -6412,7 +6564,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KA5NNNC"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 105.41 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -6423,7 +6575,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 105.41 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -6434,7 +6586,7 @@
 				)
 			)
 		)
-		(property "SPN" "581-04025C104JAT2A "
+		(property "SPN" "C307331"
 			(at 105.41 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -6454,6 +6606,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C307331" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "2"
@@ -6542,7 +6702,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Texus Instruments"
+		(property "Manufacturer" "Texas Instruments"
 			(at 123.19 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -6553,7 +6713,7 @@
 				)
 			)
 		)
-		(property "MPN" "SN74AUP1G04DCKR "
+		(property "MPN" "SN74AUP1G04DCKR"
 			(at 123.19 151.13 0)
 			(hide yes)
 			(show_name no)
@@ -6584,6 +6744,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C132032" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "3"
@@ -6657,7 +6825,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://datasheets.kyocera-avx.com/KGM_X7R.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/09fe2daf22580a99fa7fea93ccb20fb7.pdf"
 			(at 199.39 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -6668,7 +6836,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 100PF 50V X7R 0402"
+		(property "Description" "100pF ±5% 50V Ceramic Capacitor C0G 0402"
 			(at 199.39 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -6679,7 +6847,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "KYOCERA AVX"
+		(property "Manufacturer" "Fenghua (FH)"
 			(at 199.39 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -6690,7 +6858,7 @@
 				)
 			)
 		)
-		(property "MPN" "KGM05AR71H101KN"
+		(property "MPN" "0402CG101J500NT"
 			(at 199.39 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -6701,7 +6869,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 199.39 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -6712,7 +6880,7 @@
 				)
 			)
 		)
-		(property "SPN" "478-KGM05AR71H101KNCT-ND"
+		(property "SPN" "C1546"
 			(at 199.39 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -6732,6 +6900,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C1546" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "2"
@@ -6791,7 +6967,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageo.com/upload/media/product/products/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 93.98 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -6802,7 +6978,7 @@
 				)
 			)
 		)
-		(property "Description" "RES 10K OHM 5% 1/16W 0402"
+		(property "Description" "2.2kΩ ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 93.98 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -6813,7 +6989,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Panasonic Electronic Components"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 93.98 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -6824,7 +7000,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERA-2AED222X"
+		(property "MPN" "0402WGF2201TCE"
 			(at 93.98 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -6835,7 +7011,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 93.98 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -6846,7 +7022,7 @@
 				)
 			)
 		)
-		(property "SPN" "P2.2KDECT-ND"
+		(property "SPN" "C25879"
 			(at 93.98 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -6855,6 +7031,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C25879" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"

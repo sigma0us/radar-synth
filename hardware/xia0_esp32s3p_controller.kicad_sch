@@ -2484,7 +2484,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/AOA0000C307.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 66.04 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -2495,7 +2495,7 @@
 				)
 			)
 		)
-		(property "Description" "RES SMD 2.2K OHM 0.5% 1/16W 0402"
+		(property "Description" "2.2kΩ ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 66.04 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -2506,7 +2506,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Panasonic Electronic Components"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 66.04 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -2517,7 +2517,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERA-2AED222X"
+		(property "MPN" "0402WGF2201TCE"
 			(at 66.04 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -2528,7 +2528,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 66.04 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -2539,7 +2539,7 @@
 				)
 			)
 		)
-		(property "SPN" "P2.2KDECT-ND"
+		(property "SPN" "C25879"
 			(at 66.04 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -2559,6 +2559,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C25879" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "2"
@@ -2698,7 +2706,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/609/CL05B104KP5NNNC_Spec.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 199.39 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -2709,7 +2717,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 0.1UF 25V X7R 0402"
+		(property "Description" "100nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 199.39 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -2731,7 +2739,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KA5NNNC"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 199.39 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -2742,7 +2750,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 199.39 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -2753,7 +2761,7 @@
 				)
 			)
 		)
-		(property "SPN" "1276-6720-1-ND"
+		(property "SPN" "C307331"
 			(at 199.39 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -2775,7 +2783,7 @@
 				)
 			)
 		)
-		(property "Voltage" "25V"
+		(property "Voltage" "50V"
 			(at 199.39 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -2806,6 +2814,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C307331" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
@@ -2865,7 +2881,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/AOA0000C307.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
 			(at 59.69 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -2876,7 +2892,7 @@
 				)
 			)
 		)
-		(property "Description" "RES SMD 2.2K OHM 0.5% 1/16W 0402"
+		(property "Description" "2.2kΩ ±1% 62.5mW 0402 Thick Film Resistor"
 			(at 59.69 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -2887,7 +2903,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Panasonic Electronic Components"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 59.69 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -2898,7 +2914,7 @@
 				)
 			)
 		)
-		(property "MPN" "ERA-2AED222X"
+		(property "MPN" "0402WGF2201TCE"
 			(at 59.69 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -2909,7 +2925,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 59.69 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -2920,7 +2936,7 @@
 				)
 			)
 		)
-		(property "SPN" "P2.2KDECT-ND"
+		(property "SPN" "C25879"
 			(at 59.69 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -2940,6 +2956,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C25879" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "2"
@@ -3033,7 +3057,7 @@
 				)
 			)
 		)
-		(property "MPN" "113991114"
+		(property "MPN" "102010671"
 			(at 133.858 137.922 0)
 			(hide yes)
 			(show_name no)
@@ -3107,6 +3131,38 @@
 				(font
 					(size 1 1)
 				)
+			)
+		)
+		(property "BOM Comments" "Must be the Plus version. JLCPCB Standard assembly only" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "SPN" "102010671" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Supplier" "Seeed Studio" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C47997983" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "7"
@@ -3545,7 +3601,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/609/CL05B104KP5NNNC_Spec.pdf"
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/02336ea48ea44ca18c72517dd3cb7b47.pdf"
 			(at 199.39 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -3556,7 +3612,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP CER 0.1UF 25V X7R 0402"
+		(property "Description" "100nF ±10% 50V Ceramic Capacitor X7R 0402"
 			(at 199.39 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -3578,7 +3634,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05B104KA5NNNC"
+		(property "MPN" "CL05B104KB54PNC"
 			(at 199.39 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -3589,7 +3645,7 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
+		(property "Supplier" "LCSC"
 			(at 199.39 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -3600,7 +3656,7 @@
 				)
 			)
 		)
-		(property "SPN" "1276-6720-1-ND"
+		(property "SPN" "C307331"
 			(at 199.39 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -3622,7 +3678,7 @@
 				)
 			)
 		)
-		(property "Voltage" "25V"
+		(property "Voltage" "50V"
 			(at 199.39 58.42 0)
 			(hide yes)
 			(show_name no)
@@ -3653,6 +3709,14 @@
 				(font
 					(size 1.27 1.27)
 				)
+			)
+		)
+		(property "LCSC" "C307331" (at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
 			)
 		)
 		(pin "1"
