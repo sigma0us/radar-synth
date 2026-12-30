@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "LMX2572 RF SYNTHESIZER")
-		(date "2026-12-30")
+		(date "${DATE}")
 		(rev "${REVISION}")
 		(company "${COMPANY}")
 	)

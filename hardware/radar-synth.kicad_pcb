@@ -7,6 +7,9 @@
 		(legacy_teardrops no)
 	)
 	(paper "A4")
+	(title_block
+		(company "${COMPANY}")
+	)
 	(layers
 		(0 "F.Cu" signal)
 		(4 "In1.Cu" signal)
@@ -158,8 +161,8 @@
 			(outputdirectory "")
 		)
 	)
-	(property "COMPANY" "SIGMA0")
-	(property "DATE" "APRIL 2025")
+	(property "COMPANY" "RadarFlow Labs")
+	(property "DATE" "2026-12-30")
 	(property "ENGINEER" "AWL")
 	(property "PROJECT" "LMX2572EVM")
 	(property "REVISION" "1.0")
@@ -35566,7 +35569,7 @@
 			)
 		)
 	)
-	(gr_text "${CURRENT_DATE}"
+	(gr_text "${DATE}"
 		(at 89.2 193.7 0)
 		(layer "B.Fab")
 		(uuid "56e4ec85-c276-4cd4-8d43-6a4cc24561b8")
