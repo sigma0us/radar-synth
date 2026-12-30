@@ -88,7 +88,24 @@ While chirping:
   settled, at 2.4, 5.7 and 5.8 GHz, for sawtooth and triangle, from 100 us to 1.29 ms.
 - A sawtooth overshoots to as much as 1.1 MHz below its start after the jump back.
 
+## Added later: sweeps up to 200 MHz
+
+`--wide` lifts the 10 MHz limit to 200 MHz at the VCO, to see the effect. Without it nothing changes.
+
+The board was mapped in 12 MHz slices with the Pluto:
+
+- With calibration only at the start, a sweep from 5.79 GHz stayed straight for 86 MHz, then stuck there.
+  From 3.3 GHz it stopped before 40 MHz. The chip still reported lock while stuck.
+- So the reach is set for each VCO band, at about 1 V of tuning at the band's lowest gain (table 135)
+  and at most the 50 MHz that table 139 suggests: 30, 35, 45 or 50 MHz.
+- A wider sweep sets RAMP_THRESH to that reach, with a 50 us pause (table 139). It covered all 200 MHz,
+  as a sawtooth and a triangle, with the right rate between pauses, and 100 MHz from 3.21 GHz.
+- The chip resets its pause to about 350 us, so both pause registers are now written.
+
+Not built: calibrating at the middle of the sweep instead of its start, which may nearly double the
+smooth range, and a stitched view of wide sweeps on the page.
+
 ## Left out for now
 
-Sweeps wider than 10 MHz, sweeps longer than 1.31 ms, bursts, an external trigger, a sync output
+Sweeps longer than 1.31 ms, bursts, an external trigger, a sync output
 for a receiver, and chirp controls on the web page.

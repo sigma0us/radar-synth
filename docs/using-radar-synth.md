@@ -9,6 +9,7 @@ option, add `--help` to a command. For what the results mean and their limits, s
 - [Make a steady tone](#make-a-steady-tone)
 - [Watch it in a browser](#watch-it-in-a-browser)
 - [Make a chirp](#make-a-chirp)
+- [Sweep wider than 10 MHz](#sweep-wider-than-10-mhz)
 - [Read the Chirp page](#read-the-chirp-page)
 - [Check the synth](#check-the-synth)
 - [When something is wrong](#when-something-is-wrong)
@@ -100,12 +101,42 @@ The reply says what the chip really does:
 
 | Limit | Value |
 |---|---|
-| Bandwidth | 10 MHz from 3.2 GHz up, 5 MHz from 1.6 GHz, 2.5 MHz from 800 MHz, and so on |
+| Bandwidth, without `--wide` | 10 MHz from 3.2 GHz up, 5 MHz from 1.6 GHz, 2.5 MHz from 800 MHz, and so on |
 | Shortest sweep | 100 us |
 | Longest sweep | 1.31 ms at most. The chip climbs in whole steps, so it is 1.29 ms at 10 MHz and 1.12 ms at 1 MHz |
 
 After each jump back, a sawtooth dips below its start and takes about 15 to 25 us to settle. For a
 10 MHz sweep the dip is about 3 MHz, so keep that far from a band edge. A triangle does not dip.
+
+## Sweep wider than 10 MHz
+
+```bash
+radar-synth synth chirp 5.79G --bandwidth 200M --time 1.31ms --triangle --wide
+```
+
+`--wide` allows up to 200 MHz from 3.2 GHz up, and half that from 1.6 GHz, and so on. The oscillator
+can only follow so far before the chip must stop and recalibrate it:
+
+| Sweep starts at | Smooth up to | Beyond that |
+|---|---|---|
+| 3.2 to 3.65 GHz | 30 MHz | a pause every 30 MHz |
+| up to 4.2 GHz | 35 MHz | a pause every 35 MHz |
+| up to 4.65 GHz | 45 MHz | a pause every 45 MHz |
+| above that | 50 MHz | a pause every 50 MHz |
+
+The reply says `recalibrating every 50 MHz` if there will be pauses. Then:
+
+- **The sweep is a staircase.** Between pauses it runs at the rate you asked for.
+- **It takes longer than `--time`.** Each pause is at least 50 us. On this board, a 200 MHz triangle of
+  1.25 ms each way repeated every 2.83 ms instead of 2.50. At 100 us each way it is mostly pauses.
+- **The output wanders during each pause**, for some tens of microseconds, with RF on.
+
+The smooth range shrinks when the board is hot, so check it before relying on it. 200 MHz from 5.8 GHz
+runs well outside the 5.8 GHz ISM band. Use a cable and attenuator, not an antenna.
+
+The Pluto cannot see 200 MHz at once, and the Chirp page shows about 10 MHz. For a wider sweep, the page
+goes to CW mode, where **Wide sweep** shows the range the chirp covers, with small peaks where it
+pauses. It does not show the shape against time.
 
 ## Read the Chirp page
 
@@ -184,7 +215,7 @@ radar-synth radio selftest
 |---|---|---|
 | "No signal" in CW mode | the page is tuned away from the synth, RF is off, or it is chirping | run `synth status`, then `synth freq` with the frequency you want |
 | "No matching sweep found" | the page's chirp settings differ from the synth's, or RF is off | run the `synth chirp` command again; it sets the page |
-| A chirp shows as a flat block | the page is in CW mode | press **Chirp** |
+| A chirp shows as a flat block | the page is in CW mode | press **Chirp**; for a `--wide` sweep over 10 MHz this is normal |
 | "The live view may be using it" | `measure` and `radio` cannot share the radio with the page | `radar-synth view stop` |
 | The board is not found, or is busy | another program, such as Thonny, has its serial port | close it; with several boards, use `--board` |
 | `NOT locked` | the synth did not settle | run `synth freq` again, then `synth on` |

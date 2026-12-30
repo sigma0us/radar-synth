@@ -118,13 +118,14 @@ def test_rf_stays_off_and_nothing_ramps_without_lock(control, board):
     assert not board.synth.registers[0] & RAMP_EN
 
 
-def test_tuning_returns_to_a_steady_tone(control, board):
+@pytest.mark.parametrize("chirp", [request(), request(bandwidth_hz=200_000_000, wide=True)])
+def test_tuning_returns_to_a_steady_tone(control, board, chirp):
     before = dict(board.synth.registers)
-    control.chirp(request())
+    control.chirp(chirp)
     state = control.tune(5_800_000_000)
     assert (state.chirp, state.output_a) == (None, True)
     assert not board.synth.emissions
-    ramp_only = range(79, 105)  # these do nothing once the ramp is off
+    ramp_only = range(79, 107)  # these do nothing once the ramp is off
     after = {n: v for n, v in board.synth.registers.items() if n not in ramp_only}
     assert after == {n: v for n, v in before.items() if n not in ramp_only}
 
@@ -201,6 +202,69 @@ def test_faster_requests_give_faster_chirps():
     assert all(slow <= fast for slow, fast in pairwise(rates))
 
 
+# --- wide sweeps ---------------------------------------------------------------------------
+
+
+def threshold_hz(chip):
+    r = chip._latched
+    return ((r[78] >> 11 & 1) << 32 | r[79] << 16 | r[80]) * PFD_HZ / 2**24
+
+
+def pause_s(chip):
+    """Table 139, with the calibration clock at the 100 MHz reference."""
+    r = chip._latched
+    assert not r[1] & 7
+    return (r[105] >> 6) * 2 ** (r[106] & 7) / 100e6
+
+
+@pytest.mark.parametrize("triangle", [False, True])
+def test_a_wide_sweep_recalibrates_on_the_way(control, board, triangle):
+    state = control.chirp(request(bandwidth_hz=200_000_000, wide=True, triangle=triangle))
+    start, [(rise, time_s), *_], _ = ramps(board.synth)
+    assert start == pytest.approx(5.8e9, abs=6)
+    assert rise == pytest.approx(200e6, rel=1e-3)
+    assert time_s == pytest.approx(1e-3, rel=0.02)
+    assert threshold_hz(board.synth) == pytest.approx(50e6, abs=6)
+    assert 50e-6 <= pause_s(board.synth) < 60e-6
+    assert state.chirp.recalibrate_hz == pytest.approx(50e6, abs=6)
+    r = board.synth._latched
+    assert (r[81] << 32 | r[82] << 16 | r[83]) * PFD_HZ / 2**24 == pytest.approx(201e6, rel=1e-3)
+    assert not board.synth.emissions
+
+
+@pytest.mark.parametrize(("start_hz", "smooth_hz"), [
+    (3_200_000_000, 30_000_000), (3_700_000_000, 35_000_000),
+    (4_300_000_000, 45_000_000), (5_800_000_000, 50_000_000),
+])
+def test_a_wide_sweep_stays_smooth_as_far_as_the_oscillator_reaches(
+    control, board, start_hz, smooth_hz
+):
+    """The oscillator reaches less far in the lower bands: at 3.3 GHz the board stopped by 40."""
+    assert control.chirp(request(start_hz, smooth_hz, wide=True)).chirp.recalibrate_hz is None
+    assert threshold_hz(board.synth) > smooth_hz * 1.5
+    beyond = control.chirp(request(start_hz, smooth_hz + 1_000_000, wide=True)).chirp
+    assert beyond.recalibrate_hz == pytest.approx(smooth_hz, abs=6)
+
+
+def test_wide_limits_shrink_with_the_output_divider(control, board):
+    chirp = control.chirp(request(2_400_000_000, 100_000_000, wide=True)).chirp
+    assert chirp.stop_hz - chirp.start_hz == pytest.approx(100e6, rel=1e-3)
+    assert chirp.recalibrate_hz == pytest.approx(25e6, abs=6)
+    with pytest.raises(ValueError, match="100 MHz"):
+        control.chirp(request(2_400_000_000, 100_000_001, wide=True))
+
+
+def test_asking_for_wide_does_not_change_a_narrow_chirp():
+    assert plan_chirp(request(wide=True)) == plan_chirp(request())
+
+
+def test_a_wide_sweep_must_be_asked_for(control):
+    with pytest.raises(ValueError, match="--wide"):
+        control.chirp(request(bandwidth_hz=20_000_000))
+    with pytest.raises(ValueError, match="200 MHz"):
+        control.chirp(request(bandwidth_hz=200_000_001, wide=True))
+
+
 # --- command line --------------------------------------------------------------------------
 
 
@@ -238,6 +302,14 @@ def test_an_impossible_chirp_says_why(capsys):
     words = ["synth", "chirp", "5.8G", "--bandwidth", "20M", "--time", "1ms", "--sim"]
     assert cli.main(words) == 2
     assert "10 MHz" in capsys.readouterr().err
+
+
+def test_the_command_says_that_a_wide_sweep_pauses(capsys):
+    words = ["synth", "chirp", "5.8G", "--time", "1ms", "--sim", "--wide", "--bandwidth"]
+    assert cli.main([*words, "200M"]) == 0
+    assert "recalibrating every 50 MHz" in capsys.readouterr().out
+    assert cli.main([*words, "40M"]) == 0
+    assert "recalibrating" not in capsys.readouterr().out
 
 
 @pytest.mark.parametrize(("text", "seconds"), [("100us", 100e-6), ("1ms", 1e-3), ("0.1ms", 1e-4)])

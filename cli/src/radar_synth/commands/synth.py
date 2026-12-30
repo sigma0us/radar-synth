@@ -23,7 +23,7 @@ from radar_synth.synth.chirp import Chirp, ChirpRequest
 from radar_synth.synth.control import LAST_REGISTER, MAX_POWER, State, Synth
 from radar_synth.synth.sim import SimBoard
 from radar_synth.view import daemon
-from radar_synth.view.schema import ChirpSettings, SynthChirped, SynthTuned
+from radar_synth.view.schema import MAX_CHIRP_HZ, ChirpSettings, SynthChirped, SynthTuned
 
 NOT_LOCKED = 1  # the same exit code as a failed measurement
 
@@ -65,15 +65,19 @@ def _add_chirp(actions: Commands, board: argparse.ArgumentParser) -> None:
         actions, "chirp", "sweep repeatedly, until synth freq or synth off\n\n"
         "One sweep takes 100 us to 1.31 ms. The chip climbs in whole steps, so the time may move "
         "to fit the bandwidth; the command prints what the chip really does. A live view running "
-        "on this computer switches to Chirp mode.",
+        "on this computer switches to Chirp mode, if the sweep fits there.\n\n"
+        "With --wide, sweeps far beyond 10 MHz pause to recalibrate the oscillator, for at least "
+        "50 us each time, so they take longer than --time says.",
         "radar-synth synth chirp 5.8G --bandwidth 10M --rate 10M/ms\n"
         "radar-synth synth chirp 5.8G --bandwidth 10M --time 1.31ms --center\n"
         "radar-synth synth chirp 5.8G --bandwidth 1M --time 100us --triangle\n"
+        "radar-synth synth chirp 5.8G --bandwidth 200M --time 1ms --triangle --wide\n"
         f"radar-synth synth freq 5.8G    # back to a steady tone\n\n{LOCK_EXIT_CODES}", [board])
     p.add_argument("freq", type=synth_frequency,
                    help="where the sweep starts, or its middle with --center")
     p.add_argument("--bandwidth", type=bandwidth, required=True, metavar="HZ",
-                   help="up to 10M from 3.2 GHz up, half that from 1.6 GHz, and so on")
+                   help="up to 10M from 3.2 GHz up, or 200M with --wide; half that from "
+                        "1.6 GHz, and so on")
     pace = p.add_mutually_exclusive_group(required=True)
     pace.add_argument("--rate", type=sweep_rate, help="how fast to sweep, such as 10M/ms")
     pace.add_argument("--time", type=duration,
@@ -82,6 +86,8 @@ def _add_chirp(actions: Commands, board: argparse.ArgumentParser) -> None:
                    help="FREQ is the middle of the sweep, not the start")
     p.add_argument("--triangle", action="store_true",
                    help="sweep up then down, instead of jumping back to the start")
+    p.add_argument("--wide", action="store_true",
+                   help="allow up to 200M, which may pause on the way to recalibrate")
     _add_no_view(p)
 
 
@@ -139,7 +145,7 @@ def _apply(synth: Synth, args: argparse.Namespace) -> State:
         case "chirp":
             time_s = args.time or args.bandwidth / args.rate
             return synth.chirp(ChirpRequest(
-                args.freq, args.bandwidth, time_s, args.centred, args.triangle))
+                args.freq, args.bandwidth, time_s, args.centred, args.triangle, args.wide))
         case "power":
             return synth.set_power(args.power)
         case "on" | "off":
@@ -150,8 +156,10 @@ def _apply(synth: Synth, args: argparse.Namespace) -> State:
 
 def _describe_chirp(chirp: Chirp) -> str:
     shape = "triangle, each way" if chirp.triangle else "sawtooth,"
+    pauses = (f", recalibrating every {chirp.recalibrate_hz / 1e6:.4g} MHz"
+              if chirp.recalibrate_hz else "")
     return (f"Chirp {chirp.start_hz / 1e6:.6f} to {chirp.stop_hz / 1e6:.6f} MHz, {shape} "
-            f"{chirp.time_s * 1e6:.2f} us, {chirp.rate_hz_per_s / 1e9:.3f} MHz/ms")
+            f"{chirp.time_s * 1e6:.2f} us, {chirp.rate_hz_per_s / 1e9:.3f} MHz/ms{pauses}")
 
 
 def _describe(state: State) -> str:
@@ -165,20 +173,25 @@ def _describe(state: State) -> str:
 def _move_view(state: State) -> None:
     """Show the synth's output in a running live view. Trouble there does not fail the command."""
     chirp = state.chirp
+    width_hz = chirp.stop_hz - chirp.start_hz if chirp else 0.0
+    fits = width_hz <= MAX_CHIRP_HZ
+    freq_hz = state.freq_hz if fits else round(state.freq_hz + width_hz / 2)
     try:
-        if chirp:
+        if chirp and fits:
             expected = ChirpSettings(
-                start_hz=chirp.start_hz, bandwidth_hz=chirp.stop_hz - chirp.start_hz,
+                start_hz=chirp.start_hz, bandwidth_hz=width_hz,
                 time_s=chirp.time_s, triangle=chirp.triangle)
             moved = daemon.send(SynthChirped(action="synth_chirped", chirp=expected))
         else:
-            moved = daemon.send(SynthTuned(action="synth_tuned", freq_hz=state.freq_hz))
+            moved = daemon.send(SynthTuned(action="synth_tuned", freq_hz=freq_hz))
     except (RuntimeError, ValueError) as exc:
         print(f"Live view not moved: {exc}", file=sys.stderr)
         return
     if moved:
-        shown = "the chirp" if chirp else f"{state.freq_hz / 1e6:.6f} MHz"
-        print(f"Live view moved to {shown}", file=sys.stderr)
+        shown = "the chirp" if chirp and fits else f"{freq_hz / 1e6:.6f} MHz"
+        hint = "" if fits else (", in CW mode. This chirp is too wide for the Chirp page; the Wide "
+                                "sweep tab shows the range it covers")
+        print(f"Live view moved to {shown}{hint}", file=sys.stderr)
 
 
 def run(args: argparse.Namespace) -> int:

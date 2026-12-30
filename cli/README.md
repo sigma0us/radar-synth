@@ -102,6 +102,10 @@ With the board on USB and running this repository's firmware:
 
 - The chip repeats the sweep by itself until `freq`, `off` or a restart.
 - Bandwidth: up to 10 MHz from 3.2 GHz up, 5 MHz from 1.6 GHz, 2.5 MHz from 800 MHz, and so on.
+- `--wide` allows 20 times that: 200 MHz from 3.2 GHz up. Beyond what the oscillator can reach in one
+  go, the chip pauses to recalibrate, for at least 50 us each time, and the output wanders as it
+  does. The reply says how often. See
+  [Sweep wider than 10 MHz](../docs/using-radar-synth.md#sweep-wider-than-10-mhz).
 - One sweep takes 100 us to 1.31 ms. Give either that or the rate. The longest that fits depends on
   the bandwidth: 1.29 ms at 10 MHz, 1.12 ms at 1 MHz.
 - Rates come in steps of about 0.3 MHz/ms from 3.2 GHz up. The bandwidth is kept and the time
@@ -109,7 +113,7 @@ With the board on USB and running this repository's firmware:
 - A sawtooth needs about 25 us to settle after each jump back, and dips below its start for a few
   microseconds: by up to 3 MHz for a 10 MHz sweep. Keep that far from a band edge. A triangle does
   neither.
-- The live view switches to Chirp mode, and back to CW after `synth freq`. The `measure` commands
+- The live view switches to Chirp mode, or to CW mode if the sweep is too wide to show there, and back to CW after `synth freq`. The `measure` commands
   need a steady tone.
 
 ## Live view in a browser
