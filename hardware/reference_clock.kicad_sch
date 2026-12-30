@@ -2577,12 +2577,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C307331" (at 0 0 0)
+		(property "LCSC" "C307331"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -2709,12 +2712,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C25084" (at 0 0 0)
+		(property "LCSC" "C25084"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -2886,12 +2892,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C307331" (at 0 0 0)
+		(property "LCSC" "C307331"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -3146,12 +3155,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C307331" (at 0 0 0)
+		(property "LCSC" "C307331"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -3278,12 +3290,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C25084" (at 0 0 0)
+		(property "LCSC" "C25084"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -3418,12 +3433,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C626276" (at 0 0 0)
+		(property "LCSC" "C626276"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "2"
@@ -3571,12 +3589,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C25084" (at 0 0 0)
+		(property "LCSC" "C25084"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -3757,12 +3778,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C17168" (at 0 0 0)
+		(property "LCSC" "C17168"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -3934,12 +3958,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C52923" (at 0 0 0)
+		(property "LCSC" "C52923"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -4150,12 +4177,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C25084" (at 0 0 0)
+		(property "LCSC" "C25084"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -4582,12 +4612,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C307331" (at 0 0 0)
+		(property "LCSC" "C307331"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -4842,12 +4875,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C408132" (at 0 0 0)
+		(property "LCSC" "C408132"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -5229,12 +5265,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C1546" (at 0 0 0)
+		(property "LCSC" "C1546"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "2"
@@ -5463,12 +5502,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C1546" (at 0 0 0)
+		(property "LCSC" "C1546"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "2"
@@ -5840,20 +5882,26 @@
 				)
 			)
 		)
-		(property "BOM Comments" "JLCPCB pre-order part: order before the assembly order. No substitute, firmware expects this 100 MHz variant" (at 0 0 0)
+		(property "BOM Comments" "JLCPCB pre-order part: order before the assembly order. No substitute, firmware expects this 100 MHz variant"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "LCSC" "C1670559" (at 0 0 0)
+		(property "LCSC" "C1670559"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -6012,12 +6060,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C626276" (at 0 0 0)
+		(property "LCSC" "C626276"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "2"
@@ -6164,12 +6215,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C270642" (at 0 0 0)
+		(property "LCSC" "C270642"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "2"
@@ -6464,12 +6518,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C25084" (at 0 0 0)
+		(property "LCSC" "C25084"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -6608,12 +6665,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C307331" (at 0 0 0)
+		(property "LCSC" "C307331"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "2"
@@ -6746,12 +6806,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C132032" (at 0 0 0)
+		(property "LCSC" "C132032"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "3"
@@ -6902,12 +6965,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C1546" (at 0 0 0)
+		(property "LCSC" "C1546"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "2"
@@ -7033,12 +7099,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C25879" (at 0 0 0)
+		(property "LCSC" "C25879"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
