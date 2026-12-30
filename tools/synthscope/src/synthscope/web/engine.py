@@ -12,12 +12,14 @@ from numpy.typing import NDArray
 from synthscope import measure
 from synthscope.radio import Capture, Receiver, ReceiverSpec, check_tunable
 from synthscope.web import frames
+from synthscope.web.live import Follower, NoiseAverage, Reading, read_carrier
 from synthscope.web.schema import (
     Cancel,
     Command,
     Configure,
     Job,
     NextStep,
+    RestartNoise,
     RunCheck,
     RunSteps,
     RunSweep,
@@ -31,6 +33,7 @@ RETRY_S = 2.0
 STOP_TIMEOUT_S = 10.0
 # Automatic gain is chosen again when the level falls this far below its target.
 REGAIN_DB = 15
+SEARCH_RATE_HZ = measure.RATE_HZ  # wide enough for any allowed frequency error
 
 logger = structlog.get_logger(__name__)
 
@@ -95,6 +98,9 @@ class Engine:
         self._tune = tune
         self._retry_s = retry_s
         self._auto_gain: float | None = None
+        self._follower: Follower | None = None
+        self._noise = NoiseAverage()
+        self._restart_noise = threading.Event()
         self._error: str | None = None
         self._job: Job | None = None
         self._lock = threading.Lock()
@@ -136,6 +142,8 @@ class Engine:
                 self._next_step.set()
             case NextStep():
                 self._next_step.set()
+            case RestartNoise():
+                self._restart_noise.set()
             case Configure(settings=settings):
                 self._check_view(settings)
                 self._configure(settings)
@@ -238,7 +246,9 @@ class Engine:
         settings = self._settings
         gain = self._gain(receiver, settings)
         rate = frames.rate_for(settings.span_hz)
-        cap = receiver.capture(settings.centre_hz, rate, LIVE_SECONDS, gain)
+        follower = self._following(receiver, settings, gain)
+        tuned = follower.tuned_hz if follower else settings.centre_hz
+        cap = receiver.capture(tuned, rate, LIVE_SECONDS, gain)
         peak = measure.peak_dbfs(cap)
         too_high = peak > measure.CLIP_DBFS and gain > 0
         too_low = (
@@ -247,7 +257,53 @@ class Engine:
         if settings.gain_db is None and (too_high or too_low):
             self._auto_gain = None
         if settings is self._settings:
-            self._hub.publish("frame", {"time": time.time(), **frames.live_frame(cap, settings)})
+            frame = self._measure(cap, settings, follower)
+            self._hub.publish("frame", {"time": time.time(), **frame})
+
+    def _following(
+        self, receiver: Receiver, settings: ViewSettings, gain: float
+    ) -> Follower | None:
+        """The follower for this view, after looking for the signal if it is out of sight."""
+        if not settings.follow:
+            self._follower = None
+            return None
+        follower = self._follower
+        if follower is None or follower.expected_hz != settings.centre_hz:
+            tolerance = receiver.spec.tolerance_ppm
+            follower = self._follower = Follower(settings.centre_hz, tolerance)
+        in_sight = follower.tuned_hz == settings.centre_hz and (
+            frames.rate_for(settings.span_hz) >= SEARCH_RATE_HZ
+        )
+        if follower.lost and not in_sight:
+            cap = receiver.capture(settings.centre_hz, SEARCH_RATE_HZ, LIVE_SECONDS, gain)
+            reading = read_carrier(cap, settings.centre_hz)
+            follower.update(reading, frames.rate_for(settings.span_hz), settings.span_hz)
+        return follower
+
+    def _measure(
+        self, cap: Capture, settings: ViewSettings, follower: Follower | None
+    ) -> dict[str, Any]:
+        reading = read_carrier(cap, settings.centre_hz)
+        display = settings.centre_hz
+        if follower:
+            follower.update(reading, cap.rate, settings.span_hz)
+            display = follower.display_hz
+        frame = frames.live_frame(cap, settings, reading, display)
+        if follower:
+            frame["following"] = "lost" if follower.lost else "on"
+        frame["phase_noise"] = self._average_noise(cap, reading, frame["clipped"])
+        return frame
+
+    def _average_noise(
+        self, cap: Capture, reading: Reading | None, clipped: bool
+    ) -> dict[str, Any] | None:
+        if self._restart_noise.is_set():
+            self._restart_noise.clear()
+            self._noise.restart()
+        if reading is None or clipped or reading.band_snr_db < measure.MIN_BAND_SNR_DB:
+            self._noise.restart()
+            return None
+        return frames.phase_noise(self._noise.add(cap, reading))
 
     def _raise_if_cancelled(self) -> None:
         if self._cancelled.is_set() or self._stopping.is_set():

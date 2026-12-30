@@ -8,6 +8,7 @@ from numpy.typing import NDArray
 from synthscope import dsp, measure
 from synthscope.measure import CheckReport, Signal, StepReport
 from synthscope.radio import PLUTO, Capture
+from synthscope.web.live import PhaseNoise, Reading
 from synthscope.web.schema import ViewSettings
 
 RATES_HZ = (0.5e6, 2e6, 4e6, 8e6)
@@ -51,15 +52,18 @@ def _rounded(values: NDArray[np.float64], digits: int = 1) -> list[float]:
     return [round(float(value), digits) for value in values]
 
 
-def _trace(cap: Capture, settings: ViewSettings) -> Payload:
-    freqs, level = dsp.spectrum(cap.iq, cap.rate, settings.rbw_hz / dsp.WINDOW_ENBW_BINS)
+def _trace(cap: Capture, settings: ViewSettings, display_hz: float) -> Payload:
+    shift = (cap.freq_hz - display_hz) / cap.rate
+    iq = cap.iq * np.exp(2j * np.pi * shift * np.arange(len(cap.iq))) if shift else cap.iq
+    freqs, level = dsp.spectrum(iq, cap.rate, settings.rbw_hz / dsp.WINDOW_ENBW_BINS)
     shown = np.abs(freqs) <= settings.span_hz / 2
     start, step, reduced = reduce_peaks(freqs[shown], level[shown], MAX_TRACE_POINTS)
     return {"start_hz": start, "step_hz": step, "db": _rounded(reduced)}
 
 
-def _phase_noise(cap: Capture) -> Payload:
-    offsets, density = dsp.phase_noise(cap.iq, cap.rate)
+def phase_noise(noise: PhaseNoise) -> Payload:
+    """An averaged phase noise curve, thinned evenly on a logarithmic axis."""
+    offsets, density = noise.offsets_hz, noise.density_db
     edges = np.geomspace(offsets[0], offsets[-1], PHASE_NOISE_POINTS + 1)
     group = np.clip(np.searchsorted(edges, offsets, side="right") - 1, 0, PHASE_NOISE_POINTS - 1)
     count = np.bincount(group, minlength=PHASE_NOISE_POINTS)
@@ -82,6 +86,8 @@ def _phase_noise(cap: Capture) -> Payload:
         "offset_hz": _rounded(centre),
         "dbc_hz": _rounded(10 * np.log10(power)),
         "spots": spots,
+        "snapshots": noise.snapshots,
+        "uncertainty_db": round(noise.uncertainty_db, 2),
         "jitter_deg": round(dsp.phase_jitter_deg(offsets, density, *measure.JITTER_BAND_HZ), 2),
     }
 
@@ -93,45 +99,45 @@ def _spurs(cap: Capture) -> list[Payload]:
     ]
 
 
-def live_frame(cap: Capture, settings: ViewSettings) -> Payload:
-    """Everything the live view shows for one capture.
+def live_frame(
+    cap: Capture, settings: ViewSettings, reading: Reading | None, display_hz: float
+) -> Payload:
+    """What one capture shows, apart from the phase noise average.
 
     Args:
-        cap: The capture, centred on the frequency the synth should produce.
+        cap: The capture.
         settings: The view it was taken for.
+        reading: The signal in it, if any.
+        display_hz: The frequency to put at the middle of the trace.
 
     Returns:
-        The message. Its carrier and phase noise are None when no signal is good enough.
+        The message. Its carrier is None when there is no signal.
     """
     peak = measure.peak_dbfs(cap)
-    frame: Payload = {
+    clipped = peak > measure.CLIP_DBFS
+    return {
         **settings.model_dump(include={"centre_hz", "span_hz", "rbw_hz"}),
+        "display_hz": round(display_hz, 1),
+        "following": "off",
         "gain_db": cap.gain_db,
         "peak_dbfs": round(peak, 1),
-        "clipped": peak > measure.CLIP_DBFS,
-        "trace": _trace(cap, settings),
-        "carrier": None,
+        "clipped": clipped,
+        "trace": _trace(cap, settings, display_hz),
+        "carrier": _carrier(reading, settings.centre_hz) if reading else None,
         "phase_noise": None,
-        "spurs": [],
+        "spurs": _spurs(cap) if reading and not clipped else [],
     }
-    carrier = dsp.find_carrier(cap.iq, cap.rate)
-    if carrier.snr_db < measure.MIN_SNR_DB:
-        return frame
-    offset = float(np.mean(dsp.frequency_track(cap.iq, cap.rate)[1]))
-    freq = cap.freq_hz + offset
-    frame["carrier"] = {
-        "freq_hz": round(freq, 1),
-        "offset_hz": round(offset, 1),
-        "ppm": round((freq - settings.centre_hz) / settings.centre_hz * 1e6, 3),
-        "level_dbfs": round(carrier.level_dbfs, 1),
-        "snr_db": round(carrier.snr_db, 1),
-        "own_clock": measure.is_own_clock(cap, freq, carrier.level_dbfs),
+
+
+def _carrier(reading: Reading, expected_hz: float) -> Payload:
+    return {
+        "freq_hz": round(reading.freq_hz, 1),
+        "offset_hz": round(reading.freq_hz - expected_hz, 1),
+        "ppm": round(reading.ppm, 3),
+        "level_dbfs": round(reading.level_dbfs, 1),
+        "snr_db": round(reading.snr_db, 1),
+        "own_clock": reading.own_clock,
     }
-    if not frame["clipped"]:
-        frame["spurs"] = _spurs(cap)
-        if carrier.band_snr_db >= measure.MIN_BAND_SNR_DB:
-            frame["phase_noise"] = _phase_noise(cap)
-    return frame
 
 
 def check_result(report: CheckReport) -> Payload:

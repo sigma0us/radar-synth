@@ -34,6 +34,7 @@ to judge the synth. The page and the command line must give the same verdicts, s
 |---|---|
 | `schema.py` | Validated settings and commands from the browser |
 | `frames.py` | Pure functions from captures and reports to messages |
+| `live.py` | What carries over between captures: signal following and the phase noise average |
 | `engine.py` | The one thread that owns the receiver: live captures and jobs |
 | `hub.py` | Hands the newest message of each kind to each viewer; a slow viewer skips frames |
 | `app.py` | HTTP, WebSocket and access rules |

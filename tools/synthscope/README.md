@@ -85,13 +85,18 @@ pixi run synthscope serve stop
 |---|---|
 | Spectrum | the carrier, the allowed frequency error, spurs, a marker, average and max hold |
 | Run lock check | the same checks and limits as `check` |
-| Phase noise, Frequency over time, Waterfall | updated with every capture |
+| Phase noise | averaged over up to 100 captures; it restarts if the signal jumps |
+| Frequency over time, Waterfall | updated with every capture |
 | Wide sweep | signals up to 1 GHz apart, including spurs at multiples of the 100 MHz reference |
 | Step test | the same test as `steps`; the page says when to tune the board |
 
 - With `--external`, other computers can watch but not change anything. There is no login and no
   encryption, so use it only on a network you trust. Open the 127.0.0.1 address to keep control.
 - The server holds the radio while it runs. Stop it before using other commands.
+- **Follow signal** centres the spectrum on the synth and retunes the radio as needed. The error,
+  lock check and step test still use the frequency you entered. It holds its place if the signal
+  goes, and ignores lines outside the allowed error.
+- Averaging steadies the phase noise curve but cannot remove the receiver's own noise.
 - It rests while no page is open. The log is in `~/.local/state/synthscope`.
 - In a wide sweep, the Pluto adds lines of its own: harmonics of its clock, and faint
   copies of the synth about 30 dB down. Both are labelled. The saw-tooth noise floor is also the Pluto's.

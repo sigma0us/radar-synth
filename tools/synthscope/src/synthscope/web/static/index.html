@@ -28,6 +28,7 @@
     </select>
   </label>
   <div class="buttons">
+    <button type="button" id="follow" class="control" aria-pressed="false">Follow signal</button>
     <button type="button" id="maxhold" aria-pressed="false">Max hold</button>
     <button type="button" id="freeze" aria-pressed="false">Freeze</button>
     <button type="button" id="check" class="control primary">Run lock check</button>
@@ -40,6 +41,7 @@
     <div class="plot-head">
       <h2>Spectrum</h2>
       <p id="spectrum-legend" class="legend"></p>
+      <p id="follow-text" class="quiet"></p>
       <p id="marker-text" class="quiet"></p>
       <button type="button" id="clear-marker" hidden>Clear marker</button>
     </div>
@@ -73,7 +75,10 @@
       <button role="tab" id="tab-steps" aria-controls="view-steps" aria-selected="false" tabindex="-1">Step test</button>
     </div>
     <div role="tabpanel" id="view-noise" aria-labelledby="tab-noise">
-      <p id="noise-text" class="summary"></p>
+      <div class="plot-head">
+        <p id="noise-text" class="summary"></p>
+        <button type="button" id="noise-restart" class="control">Restart average</button>
+      </div>
       <canvas id="noise" role="img" aria-label="Phase noise against offset from the carrier"></canvas>
     </div>
     <div role="tabpanel" id="view-track" aria-labelledby="tab-track" hidden>

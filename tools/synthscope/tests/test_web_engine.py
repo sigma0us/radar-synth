@@ -12,6 +12,7 @@ from synthscope.radio import RadioError
 from synthscope.sim import SimReceiver
 from synthscope.web import frames
 from synthscope.web.engine import Engine
+from synthscope.web.live import read_carrier
 from synthscope.web.schema import ViewSettings, parse_command
 
 FREQ = 5.8e9
@@ -68,6 +69,11 @@ def capture(mode="locked", rate=2e6, **options):
     return rx.capture(FREQ, rate, 0.05, 20)
 
 
+def live_frame(cap, settings):
+    reading = read_carrier(cap, settings.centre_hz)
+    return frames.live_frame(cap, settings, reading, settings.centre_hz)
+
+
 @given(st.integers(1, 5000), st.integers(1, 2000))
 def test_reducing_a_trace_never_hides_its_peak(count, limit):
     level = np.random.default_rng(count).normal(size=count)
@@ -81,7 +87,7 @@ def test_reducing_a_trace_never_hides_its_peak(count, limit):
 @pytest.mark.parametrize("span", [100e3, 400e3, 1.6e6, 3.2e6, 6.4e6])
 def test_live_frame_measures_the_carrier(span):
     settings = ViewSettings(centre_hz=FREQ, span_hz=span)
-    frame = frames.live_frame(capture(rate=frames.rate_for(span), ppm=5), settings)
+    frame = live_frame(capture(rate=frames.rate_for(span), ppm=5), settings)
     assert frame["carrier"]["ppm"] == pytest.approx(5, abs=0.01)
     assert frame["carrier"]["level_dbfs"] == pytest.approx(-15, abs=0.5)
     trace = frame["trace"]
@@ -91,7 +97,7 @@ def test_live_frame_measures_the_carrier(span):
 
 
 def test_live_frame_without_a_signal_has_no_carrier_or_phase_noise():
-    frame = frames.live_frame(capture("absent"), ViewSettings(centre_hz=FREQ))
+    frame = live_frame(capture("absent"), ViewSettings(centre_hz=FREQ))
     assert frame["carrier"] is None
     assert frame["phase_noise"] is None
     assert frame["spurs"] == []
@@ -248,3 +254,54 @@ def test_only_true_multiples_of_the_reference_are_labelled():
     signals = [measure.Signal(f, level, 30, clipped=False) for f, level in lines]
     labels = [s["reference_spur"] for s in frames.sweep_signals(signals)]
     assert labels == [False, True, False]
+
+
+def peak_position(frame):
+    trace = frame["trace"]
+    return trace["start_hz"] + trace["step_hz"] * int(np.argmax(trace["db"]))
+
+
+@pytest.mark.parametrize("span", [100e3, 1.6e6])
+def test_following_centres_the_signal_and_keeps_its_true_error(running, span):
+    rx = SimReceiver("locked", ppm=60)  # 348 kHz off: outside the 100 kHz view and its capture
+    engine, hub = running(rx)
+    settings = {"centre_hz": FREQ, "span_hz": span, "follow": True}
+    engine.submit(command(action="configure", settings=settings))
+    frame = hub.wait("frame", lambda f: f["following"] == "on")
+    assert abs(peak_position(frame)) <= frame["trace"]["step_hz"]
+    assert frame["carrier"]["ppm"] == pytest.approx(60, abs=0.01)
+    assert frame["carrier"]["offset_hz"] == pytest.approx(348e3, abs=5)
+    assert frame["centre_hz"] == FREQ
+    rx.ppm = -70
+    frame = hub.wait("frame", lambda f: f["carrier"] and f["carrier"]["ppm"] < -69)
+    assert abs(peak_position(frame)) <= frame["trace"]["step_hz"]
+
+
+def test_following_holds_its_place_when_the_signal_goes(running):
+    rx = SimReceiver("locked", ppm=20)
+    engine, hub = running(rx)
+    engine.submit(command(action="configure", settings={"centre_hz": FREQ, "follow": True}))
+    shown = hub.wait("frame", lambda f: f["following"] == "on")["display_hz"]
+    rx.mode = "absent"
+    assert hub.wait("frame", lambda f: f["following"] == "lost")["display_hz"] == shown
+    rx.mode = "locked"
+    hub.wait("frame", lambda f: f["following"] == "on")
+
+
+def test_the_lock_check_still_judges_the_expected_frequency(running):
+    engine, hub = running(SimReceiver("locked", ppm=60))
+    engine.submit(command(action="configure", settings={"centre_hz": FREQ, "follow": True}))
+    hub.wait("frame", lambda f: f["following"] == "on")
+    engine.submit(command(action="check"))
+    result = hub.wait("check", lambda c: c["status"] == "done")
+    assert result["commanded_hz"] == FREQ
+    assert result["measured_hz"] - FREQ == pytest.approx(348e3, abs=5)
+
+
+def test_phase_noise_builds_up_and_restarts(running):
+    engine, hub = running()
+    frame = hub.wait("frame", lambda f: f["phase_noise"] and f["phase_noise"]["snapshots"] >= 5)
+    assert frame["phase_noise"]["uncertainty_db"] < 1
+    engine.submit(command(action="restart_noise"))
+    hub.messages.clear()
+    assert hub.wait("frame", lambda f: f["phase_noise"])["phase_noise"]["snapshots"] <= 2

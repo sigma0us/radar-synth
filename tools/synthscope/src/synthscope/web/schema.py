@@ -28,6 +28,7 @@ class ViewSettings(_Message):
     gain_db: float | None = Field(
         default=None, ge=0, le=max(spec.max_gain_db for spec in SPECS.values())
     )
+    follow: bool = False  # centre the view on the signal instead of the expected frequency
 
     @field_validator("span_hz")
     @classmethod
@@ -90,6 +91,12 @@ class NextStep(_Message):
     action: Literal["next_step"]
 
 
+class RestartNoise(_Message):
+    """Begin the phase noise average again."""
+
+    action: Literal["restart_noise"]
+
+
 class Cancel(_Message):
     """Abandon the job in progress."""
 
@@ -97,11 +104,11 @@ class Cancel(_Message):
 
 
 type Job = RunCheck | RunSweep | RunSteps
-type Command = Configure | Job | NextStep | Cancel
+type Command = Configure | Job | NextStep | RestartNoise | Cancel
 
 _COMMAND: TypeAdapter[Command] = TypeAdapter(
     Annotated[
-        Configure | RunCheck | RunSweep | RunSteps | NextStep | Cancel,
+        Configure | RunCheck | RunSweep | RunSteps | NextStep | RestartNoise | Cancel,
         Field(discriminator="action"),
     ]
 )

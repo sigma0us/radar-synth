@@ -36,8 +36,13 @@ function bandText(hz) {
   return hz >= 1e6 ? `${hz / 1e6} MHz` : hz >= 1e3 ? `${hz / 1e3} kHz` : `${hz} Hz`;
 }
 
+const OFFSET_LABELS = {
+  off: "Offset from the expected frequency (kHz)", on: "Offset from the signal (kHz)",
+  lost: "Offset from the last signal (kHz)",
+};
+
 const spectrumPlot = new Plot($("spectrum"), {
-  xLabel: "Offset from the expected frequency (kHz)", yLabel: "Level (dBFS)",
+  xLabel: OFFSET_LABELS.off, yLabel: "Level (dBFS)",
   xFormat: (v) => minus(Math.round(v / 1e3)), yFormat: minus, onClick: placeMarker,
 });
 const noisePlot = new Plot($("noise"), {
@@ -48,7 +53,7 @@ const trackPlot = new Plot($("track"), {
   xLabel: "Seconds ago", yLabel: "Change (Hz)", xFormat: (v) => Math.abs(v), yFormat: (v) => minus(Number(v.toPrecision(6))),
 });
 const waterfall = new Waterfall($("waterfall"), {
-  xLabel: "Offset from the expected frequency (kHz)", xFormat: (v) => minus(Math.round(v / 1e3)),
+  xLabel: OFFSET_LABELS.off, xFormat: (v) => minus(Math.round(v / 1e3)),
 });
 const sweepPlot = new Plot($("sweep"), {
   xLabel: "Frequency (MHz)", yLabel: "Level (dBFS)", xFormat: (v) => Math.round(v / MHZ), yFormat: minus,
@@ -134,6 +139,7 @@ function showSettings(settings, force = false) {
   for (const [id, value] of Object.entries(values)) {
     if (force || document.activeElement !== $(id)) $(id).value = value;
   }
+  toggle($("follow"), settings.follow);
 }
 
 function suggestRanges({ settings, rf_min_hz: low, rf_max_hz: high }) {
@@ -158,7 +164,7 @@ function readFrequency(id) {
   return hz;
 }
 
-function configure() {
+function configure({ follow = model.state?.settings.follow ?? false } = {}) {
   const centre = readFrequency("centre");
   if (centre === null) return;
   const gain = $("gain").value;
@@ -166,7 +172,7 @@ function configure() {
     action: "configure",
     settings: {
       centre_hz: centre, span_hz: Number($("span").value), rbw_hz: Number($("rbw").value),
-      gain_db: gain === "" ? null : Number(gain),
+      gain_db: gain === "" ? null : Number(gain), follow,
     },
   });
 }
@@ -220,7 +226,7 @@ function updateAverage(db) {
 }
 
 function showFrame(frame) {
-  const key = [frame.centre_hz, frame.span_hz, frame.rbw_hz, frame.gain_db].join();
+  const key = [frame.centre_hz, frame.span_hz, frame.rbw_hz, frame.gain_db, frame.following !== "off"].join();
   if (key !== model.viewKey) resetTraces(key);
   model.frame = frame;
   const { db } = frame.trace;
@@ -247,19 +253,21 @@ function drawSpectrum() {
   const { frame, shown, hold } = model;
   if (!frame) return;
   const { trace, carrier, spurs } = frame;
+  const signalAt = carrier ? carrier.freq_hz - frame.display_hz : null;
+  spectrumPlot.options.xLabel = waterfall.plot.options.xLabel = OFFSET_LABELS[frame.following];
   const at = (i) => trace.start_hz + i * trace.step_hz;
   spectrumPlot.show([-frame.span_hz / 2, frame.span_hz / 2], LEVEL_RANGE, (plot) => {
-    drawTolerance(plot, frame.centre_hz);
+    drawTolerance(plot, frame);
     if (hold) plot.line(hold, at, "second", 1.25);
     plot.line(shown, at, "trace");
     if (carrier) {
       plot.ticks(spurs.map((s) => {
-        const x = carrier.offset_hz + s.offset_hz;
+        const x = signalAt + s.offset_hz;
         return { x, y: carrier.level_dbfs + s.dbc, label: minus(s.dbc.toFixed(0)) };
       }).filter((s) => Math.abs(s.x) < frame.span_hz / 2));
       const level = `${minus(carrier.level_dbfs.toFixed(1))} dBFS`;
       const roomy = plot.area.right - plot.area.left > NARROW_PX;
-      plot.marker(carrier.offset_hz, carrier.level_dbfs, roomy ? `${mhz(carrier.freq_hz)} MHz, ${level}` : level);
+      plot.marker(signalAt, carrier.level_dbfs, roomy ? `${mhz(carrier.freq_hz)} MHz, ${level}` : level);
     }
     if (model.marker !== null) {
       const { x, y } = levelAt(model.marker);
@@ -272,19 +280,29 @@ function drawSpectrum() {
   });
   const keys = [element("span", "Now", "key")];
   if (hold) keys.push(element("span", "Highest", "key second"));
-  if (allowedError(frame.centre_hz) < frame.span_hz / 2) keys.push(element("span", "Allowed error", "key limit"));
+  if (toleranceEdges(frame).some((x) => Math.abs(x) < frame.span_hz / 2)) keys.push(element("span", "Allowed error", "key limit"));
   $("spectrum-legend").replaceChildren(...keys);
+  showFollowing(frame);
   showMarker();
 }
 
 // How far off a healthy synth may be, given both references.
-function allowedError(centre) {
-  return (centre * model.state.tolerance_ppm) / 1e6;
+function toleranceEdges(frame) {
+  const allowed = (frame.centre_hz * model.state.tolerance_ppm) / 1e6;
+  return [-allowed, allowed].map((edge) => frame.centre_hz + edge - frame.display_hz);
 }
 
-function drawTolerance(plot, centre) {
-  const allowed = allowedError(centre);
-  for (const edge of [-allowed, allowed]) plot.dashed(edge, LEVEL_RANGE[0], edge, LEVEL_RANGE[1]);
+function showFollowing(frame) {
+  const offset = offsetText(frame.display_hz - frame.centre_hz);
+  const messages = {
+    off: "", on: `Following, ${offset} from expected`, lost: `Signal lost, holding at ${offset} from expected`,
+  };
+  const text = messages[frame.following];
+  if ($("follow-text").textContent !== text) $("follow-text").textContent = text;
+}
+
+function drawTolerance(plot, frame) {
+  for (const edge of toleranceEdges(frame)) plot.dashed(edge, LEVEL_RANGE[0], edge, LEVEL_RANGE[1]);
 }
 
 function placeMarker(offset) {
@@ -302,7 +320,7 @@ function showMarker() {
   const { x, y } = levelAt(marker);
   const parts = [`Marker ${minus(y.toFixed(1))} dBFS`];
   if (frame.carrier) {
-    parts.push(`${offsetText(x - frame.carrier.offset_hz)} and ${minus((y - frame.carrier.level_dbfs).toFixed(1))} dB from the peak`);
+    parts.push(`${offsetText(x + frame.display_hz - frame.carrier.freq_hz)} and ${minus((y - frame.carrier.level_dbfs).toFixed(1))} dB from the peak`);
   }
   $("marker-text").textContent = parts.join(", ");
 }
@@ -315,7 +333,8 @@ function drawNoise() {
     return;
   }
   const spots = noise.spots.map((s) => `${minus(s.dbc_hz)} at ${bandText(s.offset_hz)}`).join(", ");
-  $("noise-text").textContent = `${spots} (dBc/Hz). Includes the receiver's own noise, so the synth is at least this good.`;
+  const count = noise.snapshots === 1 ? "1 snapshot" : `${noise.snapshots} snapshots`;
+  $("noise-text").textContent = `${spots} (dBc/Hz, ±${noise.uncertainty_db.toFixed(1)} dB from ${count}). Includes the receiver's own noise, so the synth is at least this good.`;
   const last = noise.offset_hz.length - 1;
   noisePlot.show([noise.offset_hz[0], noise.offset_hz[last]], NOISE_RANGE, (plot) => {
     const { close_in_band_hz: band, close_in_pass_dbc: pass } = model.state.limits;
@@ -484,8 +503,10 @@ function toggle(button, on) {
 
 function wireControls() {
   $("controls").addEventListener("submit", (e) => { e.preventDefault(); configure(); });
-  for (const id of ["centre", "span", "rbw", "gain"]) $(id).addEventListener("change", configure);
+  for (const id of ["centre", "span", "rbw", "gain"]) $(id).addEventListener("change", () => configure());
   $("check").addEventListener("click", () => runOrCancel("check", () => ({})));
+  $("follow").addEventListener("click", () => configure({ follow: !model.state.settings.follow }));
+  $("noise-restart").addEventListener("click", () => send({ action: "restart_noise" }));
   $("maxhold").addEventListener("click", (e) => {
     model.maxHold = toggle(e.target, !model.maxHold);
     model.hold = null;
