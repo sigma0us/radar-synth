@@ -7,6 +7,7 @@ from numpy.typing import NDArray
 from scipy import fft, ndimage, signal
 
 RBW_HZ = 100
+WINDOW_ENBW_BINS = 2.0044  # Blackman-Harris: noise bandwidth of one spectrum bin
 USABLE_FRACTION = 0.8  # The outer band is shaped by the receiver's decimation filters.
 SPUR_GUARD_HZ = 5e3
 SPUR_OVER_FLOOR_DB = 12
@@ -35,13 +36,15 @@ def peak_dbfs(iq: NDArray) -> float:
     return float(20 * np.log10(max(np.abs(iq).max(), 1e-15)))
 
 
-def spectrum(iq: NDArray, rate: float) -> tuple[NDArray, NDArray]:
+def spectrum(
+    iq: NDArray, rate: float, bin_hz: float = RBW_HZ
+) -> tuple[NDArray, NDArray]:
     """Averaged spectrum over the usable band: offsets in Hz, tone power in dBFS."""
     freqs, power = signal.welch(
         iq,
         rate,
         window="blackmanharris",
-        nperseg=min(len(iq), int(rate / RBW_HZ)),
+        nperseg=min(len(iq), int(rate / bin_hz)),
         detrend=False,
         return_onesided=False,
         scaling="spectrum",

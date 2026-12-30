@@ -5,7 +5,7 @@ source before relying on a marginal result.
 """
 
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from enum import StrEnum
 
 import numpy as np
@@ -23,6 +23,8 @@ SAME_SIGNAL_HZ = 1e3
 # about -112 dBFS at zero gain on a Pluto, against roughly -30 through 40 dB of attenuation.
 OWN_CLOCK_HZ = 100
 OWN_CLOCK_MAX_DBFS = -80
+COPY_HZ = 1e3
+COPY_MIN_REJECTION_DB = 15
 
 MIN_SNR_DB = 20
 MIN_BAND_SNR_DB = 20  # Below this, noise breaks the phase measurement.
@@ -42,11 +44,30 @@ MIN_STEP_SPAN_HZ = 100e3
 STEP_RESIDUAL_HZ = 3e3  # allows for the receiver crystal drifting between steps
 
 
+LIMITS = {
+    "level": f"below {CLIP_DBFS} dBFS, so not clipping",
+    "carrier": f"{MIN_SNR_DB} dB above the noise",
+    "frequency": "within the reference limits",
+    "drift": f"at most {DRIFT_PASS_HZ / 1e3:g} kHz peak to peak",
+    "close-in noise": f"at most {CLOSE_IN_PASS_DBC} dBc/Hz",
+    "phase jitter": f"at most {JITTER_PASS_DEG} degrees rms",
+    "retune": "stays put when the receiver retunes",
+}
+
+
 class Verdict(StrEnum):
     PASS = "PASS"
     WARN = "WARN"
     INCONCLUSIVE = "INCONCLUSIVE"
     FAIL = "FAIL"
+
+
+MEANINGS = {
+    Verdict.PASS: "consistent with a locked synth; confirm with a step test",
+    Verdict.WARN: "marginal",
+    Verdict.INCONCLUSIVE: "not enough evidence either way",
+    Verdict.FAIL: "does not look locked at the commanded frequency",
+}
 
 
 @dataclass(frozen=True)
@@ -88,6 +109,9 @@ class Signal:
     snr_db: float
     clipped: bool
     own_clock: bool = False  # made by the receiver
+    own_copy: bool = False  # a stronger signal, mirrored or folded by the receiver
+    lo_hz: float | None = None  # where the receiver was tuned, and its raw sample rate
+    raw_rate: float | None = None
 
 
 def worst(verdicts) -> Verdict:
@@ -112,6 +136,30 @@ def is_own_clock(cap: Capture, freq: float, level_dbfs: float) -> bool:
     return abs(freq - round(freq / cap.clock_hz) * cap.clock_hz) < OWN_CLOCK_HZ
 
 
+def is_own_copy(line: Signal, signals: Sequence[Signal]) -> bool:
+    """Whether a line is a copy of a stronger signal, made inside the receiver.
+
+    The receiver mirrors signals about its LO and folds those outside its raw band back by
+    the raw sample rate. A slice of a scan is clear of copies of what it contains, but not of
+    what lies just outside it.
+    """
+    if line.lo_hz is None or line.raw_rate is None:
+        return False
+    offset = line.freq_hz - line.lo_hz
+    sources = [
+        line.lo_hz + side * offset + fold * line.raw_rate
+        for side in (1, -1)
+        for fold in (-1, 0, 1)
+        if (side, fold) != (1, 0)  # the line itself
+    ]
+    return any(
+        abs(other.freq_hz - source) < COPY_HZ
+        and other.level_dbfs - line.level_dbfs >= COPY_MIN_REJECTION_DB
+        for other in signals
+        for source in sources
+    )
+
+
 def auto_gain(rx: Receiver, freq: float, rate: float = RATE_HZ) -> float:
     """Raise the gain from zero until the signal is well above the converter's noise."""
     for gain in range(0, AUTO_GAIN_MAX_DB, 10):
@@ -120,8 +168,17 @@ def auto_gain(rx: Receiver, freq: float, rate: float = RATE_HZ) -> float:
     return float(AUTO_GAIN_MAX_DB)
 
 
-def scan(rx: Receiver, start: float, stop: float, gain: float = SCAN_GAIN_DB) -> list[Signal]:
-    """Strongest signal in each slice of a frequency range, strongest first."""
+def scan(
+    rx: Receiver,
+    start: float,
+    stop: float,
+    gain: float = SCAN_GAIN_DB,
+    on_slice: Callable[[Capture, float], None] | None = None,
+) -> list[Signal]:
+    """Strongest signal in each slice of a frequency range, strongest first.
+
+    on_slice receives each capture and the fraction of the range covered so far.
+    """
     spec = rx.spec
     start, stop = max(start, spec.rf_min_hz), min(stop, spec.rf_max_hz)
     if stop <= start:
@@ -132,23 +189,30 @@ def scan(rx: Receiver, start: float, stop: float, gain: float = SCAN_GAIN_DB) ->
     step = spec.scan_rate_hz * dsp.USABLE_FRACTION
     centres = start + step * (np.arange(np.ceil((stop - start) / step)) + 0.5)
     found: list[Signal] = []
-    for centre in np.minimum(centres, spec.rf_max_hz):
+    for index, centre in enumerate(np.minimum(centres, spec.rf_max_hz)):
         cap = rx.capture(float(centre), spec.scan_rate_hz, SCAN_SECONDS, gain)
+        if on_slice:
+            on_slice(cap, (index + 1) / len(centres))
         carrier = dsp.find_carrier(cap.iq, cap.rate)
         freq = cap.freq_hz + carrier.freq_hz
         if carrier.snr_db < MIN_SNR_DB or not start <= freq <= stop:
             continue
         exact = cap.freq_hz + float(np.mean(dsp.frequency_track(cap.iq, cap.rate)[1]))
+        if abs(exact - freq) > dsp.RBW_HZ:
+            exact = freq  # Too weak to track; the averaged spectrum is more reliable.
         signal = Signal(
             freq,
             carrier.level_dbfs,
             carrier.snr_db,
             clipped=peak_dbfs(cap) > CLIP_DBFS,
             own_clock=is_own_clock(cap, exact, carrier.level_dbfs),
+            lo_hz=cap.freq_hz + cap.lo_offset_hz,
+            raw_rate=cap.raw_rate,
         )
         if found and abs(found[-1].freq_hz - freq) < SAME_SIGNAL_HZ:
             signal = max(found.pop(), signal, key=lambda s: s.level_dbfs)
         found.append(signal)
+    found = [replace(s, own_copy=is_own_copy(s, found)) for s in found]
     return sorted(found, key=lambda s: -s.level_dbfs)
 
 
@@ -229,7 +293,9 @@ def check(
     if report.measured_hz is None:
         if report.verdict is Verdict.FAIL:
             elsewhere = scan(rx, freq - scan_span / 2, freq + scan_span / 2)
-            report.found_hz = next((s.freq_hz for s in elsewhere if not s.own_clock), None)
+            report.found_hz = next(
+                (s.freq_hz for s in elsewhere if not s.own_clock and not s.own_copy), None
+            )
         return report
     moved = rx.capture(freq, RATE_HZ, 0.1, gain, RETUNE_SHIFT_HZ)
     carrier = dsp.find_carrier(moved.iq, moved.rate)

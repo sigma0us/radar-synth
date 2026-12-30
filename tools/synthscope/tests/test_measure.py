@@ -1,9 +1,10 @@
+import numpy as np
 import pytest
 
 from synthscope import measure
 from synthscope.b200 import B200, lo_offset_for
 from synthscope.measure import Verdict
-from synthscope.radio import TuneError
+from synthscope.radio import Capture, TuneError
 from synthscope.sim import SimReceiver
 
 F0 = 5.8e9
@@ -81,3 +82,36 @@ def test_lo_stays_in_tuning_range_and_out_of_band(freq):
 def test_out_of_range_frequency_is_refused(freq):
     with pytest.raises(TuneError):
         lo_offset_for(B200, freq, 2e6)
+
+
+# Seen on a real Pluto with the synth at 5800.0155 MHz: a mirror image, a copy folded by the
+# 16 MS/s sample rate, and the mirror image of a folded copy.
+@pytest.mark.parametrize(
+    ("start", "copy"), [(5.6e9, 5_798_384_500), (5.77e9, 5_784_015_500), (5.77e9, 5_802_384_500)]
+)
+def test_scan_recognises_the_receivers_copies_of_the_synth(start, copy):
+    carrier = 5.8e9 + 15.5e3
+
+    class CopyingReceiver(SimReceiver):
+        def capture(self, freq, rate, seconds, gain, lo_shift=0):
+            t = np.arange(int(seconds * rate)) / rate
+            rng = np.random.default_rng(0)
+            iq = 1e-5 * (rng.standard_normal(len(t)) + 1j * rng.standard_normal(len(t)))
+            for line, amplitude in ((carrier, 0.1), (copy, 0.0035)):
+                if abs(line - freq) < 0.4 * rate:
+                    iq = iq + amplitude * np.exp(2j * np.pi * (line - freq) * t)
+            return Capture(
+                iq.astype(np.complex64), rate, freq, 4e6, gain, "pluto", raw_rate=16e6
+            )
+
+    found = measure.scan(CopyingReceiver(), start, start + 60e6 if start > 5.7e9 else 6e9)
+    assert {round(s.freq_hz, -3): s.own_copy for s in found} == {
+        round(carrier, -3): False,
+        round(copy, -3): True,
+    }
+
+
+def test_a_real_spur_is_not_mistaken_for_a_copy():
+    synth = measure.Signal(5.8e9, -20, 80, False, lo_hz=5.8024e9, raw_rate=16e6)
+    spur = measure.Signal(5.79e9, -50, 50, False, lo_hz=5.7992e9, raw_rate=16e6)
+    assert not measure.is_own_copy(spur, [synth, spur])

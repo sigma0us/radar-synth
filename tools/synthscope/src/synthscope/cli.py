@@ -10,12 +10,14 @@ from pathlib import Path
 
 from synthscope import dsp, measure, recording
 from synthscope.measure import CheckReport, Verdict
-from synthscope.radio import SPECS, Receiver, check_tunable
+from synthscope.radio import SPECS, RadioError, Receiver, check_tunable
 from synthscope.sim import SimReceiver
 
 RECOMMENDED_ATTEN_DB = 40
 EXIT_CODES = {Verdict.PASS: 0, Verdict.FAIL: 1, Verdict.WARN: 3, Verdict.INCONCLUSIVE: 3}
 USAGE_ERROR = 2
+DEFAULT_FREQ_HZ = 5.8e9  # what the firmware tunes at power-on
+DEFAULT_PORT = 8765
 
 
 def frequency(text: str) -> float:
@@ -106,19 +108,43 @@ def build_parser() -> argparse.ArgumentParser:
     p = commands.add_parser("analyze", help="measure a recording")
     p.add_argument("recording", type=Path)
     p.add_argument("--plot", type=Path, metavar="PNG")
+    add_serve_parser(commands, rf)
     return parser
+
+
+def add_serve_parser(commands, rf: argparse.ArgumentParser) -> None:
+    serve = commands.add_parser("serve", help="live spectrum analyzer in a web browser")
+    actions = serve.add_subparsers(dest="serve_action", required=True,
+                                   metavar="{start,stop,status}")
+    p = actions.add_parser("start", parents=[rf], help="start the server in the background")
+    p.add_argument("freq", type=frequency, nargs="?", default=DEFAULT_FREQ_HZ,
+                   help="frequency the synth should produce (default: 5.8G)")
+    p.add_argument("--port", type=int, default=DEFAULT_PORT)
+    p.add_argument("--external", action="store_true",
+                   help="let other computers on the local network watch; there is no login")
+    actions.add_parser("stop", help="stop the server and release the radio")
+    actions.add_parser("status", help="show whether the server is running")
+    p = actions.add_parser("run")  # used by start; left out of the help
+    p.add_argument("options")
+
+
+def require_attenuation(args) -> None:
+    spec = SPECS[args.radio]
+    if args.sim or "atten" not in args:
+        return
+    if args.atten is None or args.atten < spec.min_atten_db:
+        raise ValueError(
+            f"state the fitted attenuation with --atten; at least {spec.min_atten_db} dB is needed "
+            f"to protect the {spec.title} (damage limit {spec.max_input_dbm:+g} dBm), and "
+            f"{RECOMMENDED_ATTEN_DB} dB is recommended"
+        )
 
 
 def open_receiver(args) -> Receiver:
     spec = SPECS[args.radio]
     if args.sim:
         return SimReceiver(args.sim, spec=spec)
-    if "atten" in args and (args.atten is None or args.atten < spec.min_atten_db):
-        raise ValueError(
-            f"state the fitted attenuation with --atten; at least {spec.min_atten_db} dB is needed "
-            f"to protect the {spec.title} (damage limit {spec.max_input_dbm:+g} dBm), and "
-            f"{RECOMMENDED_ATTEN_DB} dB is recommended"
-        )
+    require_attenuation(args)
     if args.radio == "pluto":
         if args.serial or args.ref:
             raise ValueError("--serial and --ref apply only to --radio b200")
@@ -139,13 +165,7 @@ def print_report(report: CheckReport) -> None:
         print(f"Measured {report.measured_hz / 1e6:.6f} MHz")
     if report.found_hz is not None:
         print(f"Strongest signal nearby: {report.found_hz / 1e6:.3f} MHz (may not be the synth)")
-    meaning = {
-        Verdict.PASS: "consistent with a locked synth; confirm with 'steps'",
-        Verdict.WARN: "marginal",
-        Verdict.INCONCLUSIVE: "not enough evidence either way",
-        Verdict.FAIL: "does not look locked at the commanded frequency",
-    }
-    print(f"{report.verdict}: {meaning[report.verdict]}")
+    print(f"{report.verdict}: {measure.MEANINGS[report.verdict]}")
 
 
 def print_analysis(report: CheckReport) -> None:
@@ -232,7 +252,8 @@ def cmd_scan(args) -> int:
     for s in signals:
         clipped = "  (near clipping)" if s.clipped else ""
         own = "  (receiver's own clock)" if s.own_clock else ""
-        print(f"  {s.freq_hz / 1e6:>12.4f} MHz  {s.level_dbfs:6.1f} dBFS{clipped}{own}")
+        copy = "  (receiver's copy of a stronger signal)" if s.own_copy else ""
+        print(f"  {s.freq_hz / 1e6:>12.4f} MHz  {s.level_dbfs:6.1f} dBFS{clipped}{own}{copy}")
     if not signals:
         print("No signals found")
     return 0
@@ -280,11 +301,33 @@ def cmd_analyze(args) -> int:
     return EXIT_CODES[report.verdict]
 
 
+def cmd_serve(args) -> int:
+    from synthscope.web import command  # The web libraries are slow to import.
+
+    if args.serve_action == "start":
+        require_attenuation(args)
+        return command.start(args)
+    if args.serve_action == "run":
+        return command.run(args.options, open_receiver)
+    return command.stop() if args.serve_action == "stop" else command.status()
+
+
+def server_hint(args) -> str:
+    """Why the radio may be unavailable, if the web server is running."""
+    from synthscope.web import daemon  # The web libraries are slow to import.
+
+    if args.command == "serve" or not daemon.running():
+        return ""
+    return ". The web server may be using it; release it with 'synthscope serve stop'"
+
+
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         return globals()[f"cmd_{args.command}"](args)
     except (RuntimeError, ValueError, OSError, EOFError, subprocess.CalledProcessError) as exc:
+        if isinstance(exc, RadioError):
+            exc = RadioError(f"{exc}{server_hint(args)}")
         # Exit code 1 means the synth failed, so no other problem may use it.
         print(f"synthscope: {exc or type(exc).__name__}", file=sys.stderr)
         return USAGE_ERROR

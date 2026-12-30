@@ -78,6 +78,7 @@ class Capture:
     receiver: str
     raw_peak_dbfs: float = -math.inf  # before any filtering in software
     clock_hz: float | None = None  # receiver reference, whose harmonics it can hear itself
+    raw_rate: float | None = None  # before decimation in software
 
 
 class Receiver(Protocol):

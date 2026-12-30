@@ -69,6 +69,34 @@ any command without hardware.
 
 Exit codes: 0 pass, 1 fail, 2 could not run, 3 marginal or inconclusive.
 
+## Live view in a browser
+
+```bash
+pixi run synthscope serve start --atten 40              # opens at 5.8 GHz, this computer only
+pixi run synthscope serve start --atten 40 --external   # the local network can watch too
+pixi run synthscope serve status
+pixi run synthscope serve stop
+```
+
+`start` prints the address to open. Add a frequency (`serve start 5.7G`), `--port`, or
+`--sim locked` to try it without a radio.
+
+| Part | Shows |
+|---|---|
+| Spectrum | the carrier, the allowed frequency error, spurs, a marker, average and max hold |
+| Run lock check | the same checks and limits as `check` |
+| Phase noise, Frequency over time, Waterfall | updated with every capture |
+| Wide sweep | signals up to 1 GHz apart, including spurs at multiples of the 100 MHz reference |
+| Step test | the same test as `steps`; the page says when to tune the board |
+
+- With `--external`, other computers can watch but not change anything. There is no login and no
+  encryption, so use it only on a network you trust. Open the 127.0.0.1 address to keep control.
+- The server holds the radio while it runs. Stop it before using other commands.
+- It rests while no page is open. The log is in `~/.local/state/synthscope`.
+- In a wide sweep, the Pluto adds lines of its own: harmonics of its clock, and faint
+  copies of the synth about 30 dB down. Both are labelled. The saw-tooth noise floor is also the Pluto's.
+- Live readings come from 30 ms captures. Use the lock check, which records 2 s, for a verdict.
+
 ## What the results mean
 
 | Check | Passes when |

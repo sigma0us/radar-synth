@@ -94,9 +94,17 @@ class PlutoReceiver:
         self._device = device
         low, high = device.rf_range
         self.spec = replace(PLUTO, rf_min_hz=low, rf_max_hz=high)
+        self._configured: tuple | None = None  # the last request and what it gave
 
     def info(self) -> dict[str, str]:
         return self._device.info()
+
+    def _configure(self, *request: float) -> tuple:
+        """Leave the radio alone when nothing changed, since it takes time to settle."""
+        if self._configured is None or self._configured[0] != request:
+            self._configured = None  # A failure part-way leaves the settings unknown.
+            self._configured = request, self._device.configure(*request)
+        return self._configured[1]
 
     def capture(
         self, freq: float, rate: float, seconds: float, gain: float, lo_shift: float = 0
@@ -109,7 +117,7 @@ class PlutoReceiver:
                 f"above {self.spec.max_raw_rate_hz / 2e6:g} MS/s the Pluto can capture at most "
                 f"{1e3 * BURST_SAMPLES / plan.raw_rate:.0f} ms"
             )
-        lo, raw_rate, actual_gain = self._device.configure(plan.lo_hz, plan.raw_rate, gain)
+        lo, raw_rate, actual_gain = self._configure(plan.lo_hz, plan.raw_rate, gain)
         for _ in range(CAPTURE_ATTEMPTS):
             counts, lost = self._device.read(count)
             if not lost:
@@ -128,6 +136,7 @@ class PlutoReceiver:
             "pluto",
             peak_dbfs(np.array([component_peak])),
             self._device.clock_hz,
+            raw_rate,
         )
 
 

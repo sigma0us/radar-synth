@@ -82,6 +82,17 @@ def test_capture_reports_absolute_frequency_and_level():
     assert cap.receiver == "pluto"
 
 
+def test_the_radio_settles_again_only_after_a_change():
+    device = FakePluto()
+    calls = []
+    configure = device.configure
+    device.configure = lambda *args: calls.append(args) or configure(*args)
+    rx = PlutoReceiver(device)
+    for gain in (20, 20, 30, 20):
+        assert rx.capture(5.8e9, 2e6, 0.05, gain).gain_db == gain
+    assert [args[2] for args in calls] == [20, 30, 20]
+
+
 def test_raw_clipping_is_carried_through():
     cap = PlutoReceiver(FakePluto(counts=2047)).capture(5.8e9, 2e6, 0.05, 20)
     assert cap.raw_peak_dbfs > -0.1
