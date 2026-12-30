@@ -1,6 +1,7 @@
 # synthscope web spectrum analyzer
 
-Approved 2026-12-30.
+Approved 2026-12-30. Since renamed: `synthscope serve` is now `radar-synth view`, in `cli/src/radar_synth/view/`.
+See [the common CLI design](2026-12-30-common-cli-design.md).
 
 ## Intent
 

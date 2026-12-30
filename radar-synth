@@ -1,0 +1,8 @@
+#!/bin/sh
+# Runs the command line in cli/ from any folder.
+root=$(dirname "$(realpath "$0")")
+if ! command -v pixi >/dev/null; then
+    echo "radar-synth: pixi is needed; install it with 'brew install pixi'" >&2
+    exit 2
+fi
+exec pixi run --quiet --manifest-path "$root/cli/pixi.toml" python -m radar_synth "$@"

@@ -1,0 +1,170 @@
+import json
+import os
+import signal
+import socket
+import subprocess
+import sys
+
+import httpx
+import pytest
+from starlette.testclient import TestClient
+from starlette.websockets import WebSocketDisconnect
+
+from radar_synth.cli import main
+from radar_synth.radio.base import RadioError
+from radar_synth.radio.sim import SimReceiver
+from radar_synth.view import daemon
+from radar_synth.view.app import create_app
+from radar_synth.view.engine import Engine
+from radar_synth.view.hub import Hub
+from radar_synth.view.schema import ViewSettings
+
+LOCAL = ("127.0.0.1", 50000)
+REMOTE = ("192.0.2.7", 50000)
+
+
+def client(address=LOCAL, host="127.0.0.1:8765"):
+    rx = SimReceiver("locked")
+    hub = Hub()
+    engine = Engine(lambda: rx, hub, ViewSettings(centre_hz=5.8e9), tune=rx.command)
+    app = create_app(engine, hub, "test-instance")
+    return TestClient(app, base_url=f"http://{host}", client=address)
+
+
+def connect(c, **options):
+    return c.websocket_connect(f"ws://{c.base_url.netloc.decode()}/ws", **options)
+
+
+def receive(ws, kind, wanted=lambda p: True):
+    for _ in range(300):
+        message = json.loads(ws.receive_text())
+        if message["kind"] == kind and wanted(message["data"]):
+            return message["data"]
+    raise AssertionError(f"no {kind} message")
+
+
+def test_page_and_status():
+    with client() as c:
+        page = c.get("/")
+        assert page.status_code == 200
+        assert "text/html" in page.headers["content-type"]
+        for asset in ("app.js", "plots.js", "style.css"):
+            assert c.get(f"/static/{asset}").status_code == 200
+        assert c.get("/api/status").json() == {"instance": "test-instance"}
+
+
+def test_this_computer_can_control():
+    with client() as c, connect(c) as ws:
+        assert receive(ws, "welcome")["can_control"] is True
+        ws.send_text(json.dumps(
+            {"action": "configure", "settings": {"centre_hz": 5.9e9, "span_hz": 400e3}}))
+        assert receive(ws, "frame", lambda f: f["centre_hz"] == 5.9e9)
+
+
+def test_other_computers_only_watch():
+    with client(REMOTE, "192.0.2.1:8765") as c, connect(c) as ws:
+        assert receive(ws, "welcome")["can_control"] is False
+        assert receive(ws, "frame")
+        ws.send_text(json.dumps({"action": "configure", "settings": {"centre_hz": 5.9e9}}))
+        assert "view" in receive(ws, "refused")["message"].lower()
+        assert receive(ws, "frame")["centre_hz"] == 5.8e9
+
+
+def test_a_bad_command_is_explained_and_the_connection_survives():
+    with client() as c, connect(c) as ws:
+        ws.send_text("not json")
+        assert receive(ws, "refused")["message"]
+        assert receive(ws, "frame")
+
+
+def test_foreign_host_names_are_refused():
+    """A page on another site could otherwise point its own name at this computer."""
+    with client(host="evil.example") as c:
+        assert c.get("/").status_code == 400
+        with pytest.raises(WebSocketDisconnect), connect(c):
+            pass
+
+
+def test_other_sites_cannot_open_the_socket():
+    with client() as c:
+        headers = {"origin": "http://evil.example"}
+        with pytest.raises(WebSocketDisconnect), connect(c, headers=headers):
+            pass
+
+
+@pytest.fixture
+def state_dir(tmp_path, monkeypatch):
+    monkeypatch.setenv("RADAR_SYNTH_STATE_DIR", str(tmp_path))
+    yield tmp_path
+    main(["view", "stop"])
+
+
+def free_port():
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return str(s.getsockname()[1])
+
+
+def test_start_status_stop(state_dir, capsys):
+    port = free_port()
+    assert main(["view", "start", "--sim", "locked", "--port", port]) == 0
+    assert f"http://127.0.0.1:{port}" in capsys.readouterr().out
+    assert httpx.get(f"http://127.0.0.1:{port}/").status_code == 200
+    assert main(["view", "start", "--sim", "locked", "--port", free_port()]) == 2
+    assert "already running" in capsys.readouterr().err
+    assert main(["view", "status"]) == 0
+    assert port in capsys.readouterr().out
+    assert main(["view", "stop"]) == 0
+    with pytest.raises(httpx.ConnectError):
+        httpx.get(f"http://127.0.0.1:{port}/")
+    assert main(["view", "status"]) == 1
+    assert main(["view", "stop"]) == 0
+
+
+def test_only_external_listens_beyond_this_computer(state_dir):
+    assert main(["view", "start", "--sim", "locked", "--port", free_port()]) == 0
+    assert daemon.read_record().host == "127.0.0.1"
+    main(["view", "stop"])
+    assert main(["view", "start", "--sim", "locked", "--port", free_port(), "--external"]) == 0
+    assert daemon.read_record().host == "0.0.0.0"
+
+
+def test_a_failed_start_says_why_and_leaves_nothing_behind(state_dir, capsys):
+    with socket.socket() as taken:
+        taken.bind(("127.0.0.1", 0))
+        taken.listen()
+        port = str(taken.getsockname()[1])
+        assert main(["view", "start", "--sim", "locked", "--port", port]) == 2
+    assert "in use" in capsys.readouterr().err
+    assert daemon.read_record() is None
+
+
+def test_other_commands_say_the_server_has_the_radio(state_dir, monkeypatch, capsys):
+    def busy(_uri):
+        raise RadioError("cannot open a Pluto")
+
+    monkeypatch.setattr("radar_synth.radio.pluto.LibiioDevice", busy)
+    assert main(["radio", "info"]) == 2
+    assert "view stop" not in capsys.readouterr().err
+    assert main(["view", "start", "--sim", "locked", "--port", free_port()]) == 0
+    assert main(["radio", "info"]) == 2
+    assert "view stop" in capsys.readouterr().err
+
+
+def test_start_needs_enough_stated_attenuation(state_dir, capsys):
+    assert main(["view", "start"]) == 2
+    assert "atten" in capsys.readouterr().err
+
+
+def test_stop_never_signals_a_process_that_is_not_the_server(state_dir):
+    """The record may outlive the server, and its process number may be reused."""
+    other = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"])
+    try:
+        daemon.write_record(daemon.ServerRecord(
+            pid=other.pid, instance="gone", host="127.0.0.1", port=1, urls=["http://x"]))
+        assert main(["view", "stop"]) == 0
+        assert other.poll() is None
+        assert daemon.read_record() is None
+    finally:
+        os.kill(other.pid, signal.SIGKILL)
+        other.wait()

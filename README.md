@@ -1,6 +1,23 @@
 # radar-synth
 Dual PLL radar transmitter, design for prototyping
 
+| Folder | Holds |
+|---|---|
+| `hardware/` | KiCad design, enclosure and fabrication files |
+| `firmware/` | MicroPython for the board |
+| `cli/` | the `radar-synth` command: control the board, watch its spectrum, measure its output |
+| `tests/` | firmware tests |
+
+## Command line
+
+```bash
+brew install pixi
+./radar-synth synth status
+./radar-synth view start --atten 40
+```
+
+See [cli/README.md](cli/README.md). Fit the attenuator it describes before connecting a radio.
+
 ## Firmware
 
 `firmware/` runs on MicroPython on the XIAO ESP32-S3 Plus. Copy its files to the board to install it.

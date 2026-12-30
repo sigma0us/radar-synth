@@ -1,0 +1,176 @@
+# radar-synth command line
+
+One tool to control the radar-synth board, watch its spectrum and measure its output. It uses an
+ADALM-PLUTO (default) or an Ettus USRP B200 to listen.
+
+| Group | Commands | Needs |
+|---|---|---|
+| `synth` | `status`, `freq`, `power`, `on`, `off`, `registers` | the board on USB |
+| `view` | `start`, `stop`, `status` | a radio |
+| `measure` | `check`, `steps`, `scan`, `capture`, `analyze` | a radio; `steps` also needs the board, `analyze` neither |
+| `radio` | `info`, `selftest` | a radio |
+
+Run `./radar-synth` from the top of the repository, or by its path from any other folder. Add
+`--help` to any command.
+
+```bash
+brew install pixi                               # once
+./radar-synth synth freq 5.8G                   # control
+./radar-synth view start --atten 40             # watch, in a browser
+./radar-synth view stop                         # release the radio
+./radar-synth measure steps 5.7G 5.8G 5.87G --atten 40  # judge
+```
+
+## Before connecting
+
+**Fit 40 dB of attenuation (for example 30 dB + 10 dB, DC to 6 GHz) between the synth and the
+radio's receive port** (RX on the Pluto, RX2 on the B200). The LMX2572 can deliver about +9 dBm.
+The Pluto is damaged above +2.5 dBm and the B200 above -15 dBm. The tool refuses to run with
+less than 25 dB stated, but it cannot check what is fitted. Leave the radio's transmit port
+unconnected except during `radio selftest`.
+
+Output A is J4. Its unused half is already terminated on the board. If output B is enabled,
+put a 50 ohm load on whichever of J4 and J5 is not in use.
+
+## Set up the radio
+
+```bash
+./radar-synth radio info                 # Pluto
+(cd cli && pixi run images)              # B200 only, once: firmware and FPGA image
+./radar-synth radio info --radio b200
+```
+
+The Pluto is reached over USB, not its network address, so a LAN on 192.168.2.x does not matter.
+It must be set to tune to 6 GHz; `radio info` shows its range. Stock units stop at 3.8 GHz. The tool
+turns the Pluto's transmitter off (except during `radio selftest`), and it stays off until the Pluto restarts or another
+program turns it on.
+
+UHD comes from conda-forge because the Homebrew build has no Python API.
+
+## Check the Pluto first
+
+```bash
+./radar-synth radio selftest
+```
+
+**Disconnect the synth**, then cable the Pluto's TX to its RX through 20 to 30 dB of attenuation.
+The Pluto sends low-power tones, clean and deliberately faulty, and the command confirms that
+each gets the right verdict. It takes about 25 seconds and always turns the transmitter off.
+TX and RX share a crystal, so it does not test absolute frequency accuracy, and phase noise
+looks better than it will with the synth.
+
+**Refit 40 dB before connecting the synth.** The self-test attenuation is not enough.
+
+## Control the synth
+
+With the board on USB and running this repository's firmware:
+
+```bash
+./radar-synth synth status            # lock, frequency, power code and outputs
+./radar-synth synth freq 5.8G         # 12.5 MHz to 6.4 GHz, in whole Hz
+./radar-synth synth power 20          # output A's power code, 0 to 63
+./radar-synth synth off               # output A; "on" needs lock
+./radar-synth synth registers 36-46   # read from the chip
+```
+
+- `freq` turns RF off, tunes, and restores the outputs only once the PLL locks. If it does not
+  lock, RF stays off: run `freq` again, then `on`.
+- The power code is not in dBm, and has little effect above 35. Keep the attenuation fitted.
+- Settings last until the board restarts. It then returns to 5.8 GHz with output A on.
+- `registers` interrupts lock and RF for a moment. The other commands, except `freq`, do not.
+- `--board` chooses between several boards, `--json` suits scripts, and `--sim` needs no board.
+- Close anything else that uses the board's serial port, such as Thonny. The command interrupts
+  any program running on the board, but does not restart it.
+- Exit codes: 0 locked, 1 not locked, 2 could not run.
+
+## Live view in a browser
+
+```bash
+./radar-synth view start --atten 40              # opens at 5.8 GHz, this computer only
+./radar-synth view start --atten 40 --external   # the local network can watch too
+./radar-synth view status
+./radar-synth view stop
+```
+
+`start` prints the address to open. Add a frequency (`view start 5.7G`), `--port`, or
+`--sim locked` to try it without a radio.
+
+| Part | Shows |
+|---|---|
+| Spectrum | the carrier, the allowed frequency error, spurs, a marker, average and max hold |
+| Run lock check | the same checks and limits as `measure check` |
+| Phase noise | averaged over up to 100 captures; it restarts if the signal jumps or relocks |
+| Frequency over time, Waterfall | updated with every capture |
+| Wide sweep | signals up to 1 GHz apart, including spurs at multiples of the 100 MHz reference |
+| Step test | the same test as `measure steps`; the page says when to tune the board |
+
+- With `--external`, other computers can watch but not change anything. There is no login and no
+  encryption, so use it only on a network you trust. Open the 127.0.0.1 address to keep control.
+- The server holds the radio while it runs. Stop it before using `measure` or `radio`. `synth` works alongside it.
+- **Follow signal** centres the spectrum on the synth and retunes the radio as needed. The error,
+  lock check and step test still use the frequency you entered. It holds its place if the signal
+  goes, and ignores lines outside the allowed error.
+- Averaging steadies the phase noise curve but cannot remove the receiver's own noise.
+- It rests while no page is open. The log is in `~/.local/state/radar-synth`.
+- In a wide sweep, the Pluto adds lines of its own: harmonics of its clock, and faint
+  copies of the synth about 30 dB down. Both are labelled. The saw-tooth noise floor is also the Pluto's.
+- Live readings come from 30 ms captures. Use the lock check, which records 2 s, for a verdict.
+
+## Measure
+
+```bash
+./radar-synth measure check 5.8G --atten 40 --plot lock.png
+./radar-synth measure steps 5.79G 5.8G 5.81G --atten 40
+./radar-synth measure scan 5.5G 6G --atten 40
+./radar-synth measure capture 5.8G --atten 40 --seconds 5 -o captures/run1
+./radar-synth measure analyze captures/run1 --plot run1.png
+```
+
+- `steps` tunes the board over USB, then returns it to its earlier frequency. Output A must be on.
+  Use `--by-hand` to tune it yourself.
+- Steps must not all be multiples of 100 MHz apart. The synth leaks faint spurs at that
+  spacing, so a stuck synth would seem to follow. The tool refuses such a set.
+- Let the Pluto warm up for 20 minutes before trusting drift or small frequency differences.
+- Add `--sim locked` (or `unlocked`, `wrong`, `absent`, `sdr-spur`) in place of `--atten` to try a
+  command without hardware.
+- Exit codes: 0 pass, 1 fail, 2 could not run, 3 marginal or inconclusive.
+
+## What the results mean
+
+| Check | Passes when |
+|---|---|
+| carrier | a line stands 20 dB above the noise |
+| frequency | within the reference limits: 61.5 ppm for the Si570 plus 25 for the Pluto or 2 for the B200 |
+| drift | at most 1 kHz peak to peak; above 20 kHz fails |
+| close-in noise | below -70 dBc/Hz at 1 to 3 kHz; above -64 fails |
+| phase jitter | at most 5 degrees rms from 1 to 500 kHz; above 15 fails |
+| retune | the line stays put when the receiver's own LO moves |
+| steps | one ppm error explains every step to within 3 kHz |
+
+- A carrier alone does not show lock: an unlocked VCO can still radiate. `measure steps` is the
+  strongest evidence.
+- The Pluto hears its own 40 MHz crystal at 5.8 GHz (145 x 40 MHz), about 80 dB below a synth
+  connected through 40 dB. The tool recognises such harmonics and does not count them.
+- `measure analyze` never passes a recording outright, because it cannot repeat the retune check.
+- The limits are estimates. Check them against a known-good source before trusting a
+  marginal result.
+- Phase noise and spurs include the receiver's own. Treat them as upper bounds on the synth.
+- Levels are in dBFS, not dBm.
+- Harmonics above 6 GHz, and spurs outside the 2 MHz capture such as the 100 MHz reference
+  spurs, need `measure scan` or are out of reach.
+- Spurs are listed but do not change the verdict unless they add up to a phase jitter failure.
+
+## Development
+
+Run these in `cli/`: `pixi run test` and `pixi run lint`. Tests need no hardware.
+
+| Folder in `src/radar_synth/` | Holds |
+|---|---|
+| `commands/` | the command line, one module for each group |
+| `synth/` | control of the LMX2572 through the board's MicroPython prompt |
+| `radio/` | the Pluto, the B200 and a simulated receiver |
+| `analysis/` | signal processing, verdicts, recordings and plots |
+| `view/` | the web server and its page |
+
+The Pluto path has been run on a real Pluto (Rev.B, firmware v0.39); the B200 path has not been
+run on a real B200.
