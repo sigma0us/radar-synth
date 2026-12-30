@@ -1,7 +1,7 @@
 # synthscope
 
 Checks the radar-synth board with an ADALM-PLUTO (default) or an Ettus USRP B200: is the output
-present, on frequency, stable and clean?
+present, on frequency, stable and clean? It also [controls the synth](#control-the-synth) over USB.
 
 ## Before connecting
 
@@ -54,12 +54,11 @@ pixi run synthscope capture 5.8G --atten 40 --seconds 5 -o captures/run1
 pixi run synthscope analyze captures/run1 --plot run1.png
 ```
 
-`steps` asks you to tune the board by hand, or runs a command for you. With the board on USB
-(not yet tried on the board):
+`steps` asks you to tune the board by hand, or runs a command for you. With the board on USB:
 
 ```bash
 pixi run synthscope steps 5.79G 5.8G 5.81G --atten 40 \
-  --tune-cmd "uvx mpremote resume exec pll.set_freq({hz})"
+  --tune-cmd "python -m synthscope synth freq {hz}"
 ```
 
 Let the Pluto warm up for 20 minutes before trusting drift or small frequency differences.
@@ -68,6 +67,28 @@ Add `--sim locked` (or `unlocked`, `wrong`, `absent`, `sdr-spur`) in place of `-
 any command without hardware.
 
 Exit codes: 0 pass, 1 fail, 2 could not run, 3 marginal or inconclusive.
+
+## Control the synth
+
+With the board on USB and running this repository's firmware:
+
+```bash
+pixi run synthscope synth status            # lock, frequency, power code and outputs
+pixi run synthscope synth freq 5.8G         # 12.5 MHz to 6.4 GHz, in whole Hz
+pixi run synthscope synth power 20          # output A's power code, 0 to 63
+pixi run synthscope synth off               # output A; "on" needs lock
+pixi run synthscope synth registers 36-46   # read from the chip
+```
+
+- `freq` turns RF off, tunes, and restores the outputs only once the PLL locks. If it does not
+  lock, RF stays off: run `freq` again, then `on`.
+- The power code is not in dBm, and has little effect above 35. Keep the attenuation fitted.
+- Settings last until the board restarts. It then returns to 5.8 GHz with output A on.
+- `registers` interrupts lock and RF for a moment. The other commands, except `freq`, do not.
+- `--port` chooses between several boards, `--json` suits scripts, and `--sim` needs no board.
+- Close anything else that uses the board's serial port, such as Thonny. The command interrupts
+  any program running on the board, but does not restart it.
+- Exit codes: 0 locked, 1 not locked, 2 could not run.
 
 ## Live view in a browser
 
@@ -85,7 +106,7 @@ pixi run synthscope serve stop
 |---|---|
 | Spectrum | the carrier, the allowed frequency error, spurs, a marker, average and max hold |
 | Run lock check | the same checks and limits as `check` |
-| Phase noise | averaged over up to 100 captures; it restarts if the signal jumps |
+| Phase noise | averaged over up to 100 captures; it restarts if the signal jumps or relocks |
 | Frequency over time, Waterfall | updated with every capture |
 | Wide sweep | signals up to 1 GHz apart, including spurs at multiples of the 100 MHz reference |
 | Step test | the same test as `steps`; the page says when to tune the board |

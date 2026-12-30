@@ -1,4 +1,4 @@
-"""Command line for checking the radar-synth board with an ADALM-PLUTO or USRP B200."""
+"""Command line for controlling the radar-synth board and checking it with an SDR."""
 
 import argparse
 import json
@@ -8,7 +8,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from synthscope import dsp, measure, recording
+from synthscope import dsp, measure, recording, synth_command
 from synthscope.measure import CheckReport, Verdict
 from synthscope.radio import SPECS, RadioError, Receiver, check_tunable
 from synthscope.sim import SimReceiver
@@ -109,6 +109,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("recording", type=Path)
     p.add_argument("--plot", type=Path, metavar="PNG")
     add_serve_parser(commands, rf)
+    synth_command.add_parser(commands)
     return parser
 
 
@@ -312,11 +313,15 @@ def cmd_serve(args) -> int:
     return command.stop() if args.serve_action == "stop" else command.status()
 
 
+def cmd_synth(args) -> int:
+    return synth_command.run(args)
+
+
 def server_hint(args) -> str:
     """Why the radio may be unavailable, if the web server is running."""
     from synthscope.web import daemon  # The web libraries are slow to import.
 
-    if args.command == "serve" or not daemon.running():
+    if args.command in ("serve", "synth") or not daemon.running():
         return ""
     return ". The web server may be using it; release it with 'synthscope serve stop'"
 

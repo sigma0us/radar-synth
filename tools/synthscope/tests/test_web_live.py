@@ -88,3 +88,17 @@ def test_a_full_average_keeps_tracking():
     for _ in range(MAX_SNAPSHOTS + 3):
         result = average.add(*snapshot(rx))
     assert result.snapshots == MAX_SNAPSHOTS
+
+
+@pytest.mark.parametrize("before", [0, 20])
+def test_a_snapshot_taken_while_the_synth_relocks_does_not_linger(before):
+    rx, average = SimReceiver("locked"), NoiseAverage()
+    for _ in range(before):
+        average.add(*snapshot(rx))
+    cap, _ = snapshot(rx)
+    cap.iq[20_000:26_000] *= 1e-3  # muted for 3 ms
+    cap.iq[26_000:] *= 1j  # back in lock at a new phase
+    average.add(cap, read_carrier(cap, EXPECTED))
+    result = average.add(*snapshot(rx))
+    assert result.snapshots == 1
+    assert np.mean(result.density_db[1000:5000]) == pytest.approx(-122, abs=1)

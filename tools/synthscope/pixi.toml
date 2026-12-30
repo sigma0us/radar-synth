@@ -28,6 +28,7 @@ hypothesis = "*"
 pytest = ">=8"
 pytest-xdist = "*"
 ruff = "*"
+pyserial = "3.5.*"
 
 [tasks]
 images = "uhd_images_downloader -i .uhd-images -t 'b2xx_(b200_fpga|common_fw)_default'"

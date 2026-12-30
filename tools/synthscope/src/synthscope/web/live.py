@@ -14,6 +14,8 @@ from synthscope.radio import Capture
 SLACK = 0.02
 MAX_SNAPSHOTS = 100
 JUMP_HZ = 1e3  # Ordinary drift between snapshots is far less.
+# Total noise power changes this much only if the synth relocked during one of the snapshots.
+POWER_CHANGE = 4
 # Standard deviation, in dB, of one unaveraged noise estimate.
 SINGLE_ESTIMATE_DB = 10 / math.log(10)
 
@@ -111,7 +113,7 @@ class NoiseAverage:
         self._conditions: tuple[float, float] | None = None
 
     def add(self, cap: Capture, reading: Reading) -> PhaseNoise:
-        """Include a snapshot, starting again if the signal jumped or the receiver changed.
+        """Include a snapshot, starting again if the signal or the receiver changed.
 
         Args:
             cap: The snapshot, holding a clean signal.
@@ -125,6 +127,10 @@ class NoiseAverage:
             self.restart()
         offsets, density = dsp.phase_noise(cap.iq, cap.rate)
         power = 10 ** (density / 10)
+        if self._power is not None:
+            change = float(np.sum(power) / np.sum(self._power))
+            if not 1 / POWER_CHANGE < change < POWER_CHANGE:
+                self.restart()
         self._count = min(self._count + 1, MAX_SNAPSHOTS)
         if self._power is None:
             self._power = power
