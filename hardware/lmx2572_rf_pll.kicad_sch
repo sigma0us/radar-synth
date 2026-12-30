@@ -3946,12 +3946,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C52923" (at 0 0 0)
+		(property "LCSC" "C52923"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -4357,12 +4360,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C408132" (at 0 0 0)
+		(property "LCSC" "C408132"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -4534,20 +4540,26 @@
 				)
 			)
 		)
-		(property "LCSC" "C15195" (at 0 0 0)
+		(property "LCSC" "C15195"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "BOM Comments" "RF output coupling. Same-size RF alternative: Kyocera AVX 520L103KT16T" (at 0 0 0)
+		(property "BOM Comments" "RF output coupling. Same-size RF alternative: Kyocera AVX 520L103KT16T"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -5027,20 +5039,26 @@
 				)
 			)
 		)
-		(property "LCSC" "C15195" (at 0 0 0)
+		(property "LCSC" "C15195"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "BOM Comments" "RF output coupling. Same-size RF alternative: Kyocera AVX 520L103KT16T" (at 0 0 0)
+		(property "BOM Comments" "RF output coupling. Same-size RF alternative: Kyocera AVX 520L103KT16T"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -5212,12 +5230,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C52923" (at 0 0 0)
+		(property "LCSC" "C52923"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -5398,12 +5419,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C17168" (at 0 0 0)
+		(property "LCSC" "C17168"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -5575,20 +5599,26 @@
 				)
 			)
 		)
-		(property "LCSC" "C15195" (at 0 0 0)
+		(property "LCSC" "C15195"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "BOM Comments" "RF output coupling. Same-size RF alternative: Kyocera AVX 520L103KT16T" (at 0 0 0)
+		(property "BOM Comments" "RF output coupling. Same-size RF alternative: Kyocera AVX 520L103KT16T"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -5714,12 +5744,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C270642" (at 0 0 0)
+		(property "LCSC" "C270642"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "2"
@@ -5892,12 +5925,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C307331" (at 0 0 0)
+		(property "LCSC" "C307331"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -6069,12 +6105,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C52923" (at 0 0 0)
+		(property "LCSC" "C52923"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -6313,12 +6352,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C162095" (at 0 0 0)
+		(property "LCSC" "C162095"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "2"
@@ -6490,12 +6532,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C408132" (at 0 0 0)
+		(property "LCSC" "C408132"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -6621,12 +6666,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C17168" (at 0 0 0)
+		(property "LCSC" "C17168"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -6932,12 +6980,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C1623" (at 0 0 0)
+		(property "LCSC" "C1623"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -7109,12 +7160,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C408132" (at 0 0 0)
+		(property "LCSC" "C408132"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -7442,12 +7496,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C307331" (at 0 0 0)
+		(property "LCSC" "C307331"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -7573,12 +7630,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C17168" (at 0 0 0)
+		(property "LCSC" "C17168"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -7972,12 +8032,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C76967" (at 0 0 0)
+		(property "LCSC" "C76967"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "2"
@@ -8149,12 +8212,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C52923" (at 0 0 0)
+		(property "LCSC" "C52923"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -8559,12 +8625,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C52923" (at 0 0 0)
+		(property "LCSC" "C52923"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -8892,12 +8961,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C307331" (at 0 0 0)
+		(property "LCSC" "C307331"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -9025,12 +9097,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C527002" (at 0 0 0)
+		(property "LCSC" "C527002"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "2"
@@ -9202,12 +9277,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C52923" (at 0 0 0)
+		(property "LCSC" "C52923"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -9380,12 +9458,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C52923" (at 0 0 0)
+		(property "LCSC" "C52923"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -9557,12 +9638,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C408132" (at 0 0 0)
+		(property "LCSC" "C408132"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -9812,12 +9896,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C15195" (at 0 0 0)
+		(property "LCSC" "C15195"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -9943,12 +10030,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C270642" (at 0 0 0)
+		(property "LCSC" "C270642"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "2"
@@ -10197,12 +10287,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C52923" (at 0 0 0)
+		(property "LCSC" "C52923"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -10383,12 +10476,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C17168" (at 0 0 0)
+		(property "LCSC" "C17168"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -10560,12 +10656,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C307331" (at 0 0 0)
+		(property "LCSC" "C307331"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -10737,20 +10836,26 @@
 				)
 			)
 		)
-		(property "LCSC" "C15195" (at 0 0 0)
+		(property "LCSC" "C15195"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
-		(property "BOM Comments" "RF output coupling. Same-size RF alternative: Kyocera AVX 520L103KT16T" (at 0 0 0)
+		(property "BOM Comments" "RF output coupling. Same-size RF alternative: Kyocera AVX 520L103KT16T"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -11033,12 +11138,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C2665711" (at 0 0 0)
+		(property "LCSC" "C2665711"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "21"
@@ -11358,12 +11466,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C25744" (at 0 0 0)
+		(property "LCSC" "C25744"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -11491,12 +11602,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C25104" (at 0 0 0)
+		(property "LCSC" "C25104"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "2"
@@ -11668,12 +11782,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C307331" (at 0 0 0)
+		(property "LCSC" "C307331"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
@@ -11959,12 +12076,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C2987940" (at 0 0 0)
+		(property "LCSC" "C2987940"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "2"
@@ -12213,12 +12333,15 @@
 				)
 			)
 		)
-		(property "LCSC" "C307331" (at 0 0 0)
+		(property "LCSC" "C307331"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(pin "1"
