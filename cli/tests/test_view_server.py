@@ -240,3 +240,11 @@ def test_tuning_without_a_view_says_nothing_about_it(state_dir, attached, capsys
     captured = capsys.readouterr()
     assert captured.err == ""
     assert json.loads(captured.out)["freq_hz"] == 5_700_000_000
+
+
+def test_a_chirp_moves_a_running_view_to_its_middle(viewer, attached):
+    chirp = ["synth", "chirp", "5.7G", "--bandwidth", "10M", "--time", "1ms"]
+    assert main([*chirp, "--no-view"]) == 0
+    assert shown_frequency(viewer) == 5.8e9
+    assert main(chirp) == 0
+    assert shown_frequency(viewer) == 5.705e9

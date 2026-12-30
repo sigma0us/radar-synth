@@ -9,7 +9,15 @@ from collections.abc import Generator
 from dataclasses import asdict
 
 from radar_synth.commands.devices import open_synth
-from radar_synth.commands.options import Commands, board_options, synth_frequency
+from radar_synth.commands.options import (
+    Commands,
+    bandwidth,
+    board_options,
+    duration,
+    sweep_rate,
+    synth_frequency,
+)
+from radar_synth.synth.chirp import Chirp, ChirpRequest
 from radar_synth.synth.control import LAST_REGISTER, MAX_POWER, State, Synth
 from radar_synth.synth.sim import SimBoard
 from radar_synth.view import daemon
@@ -35,6 +43,19 @@ def register_range(text: str) -> range:
     raise argparse.ArgumentTypeError(f"give a register or range within 0-{LAST_REGISTER}")
 
 
+def _add_chirp(p: argparse.ArgumentParser) -> None:
+    p.add_argument("freq", type=synth_frequency, help="where the sweep starts")
+    p.add_argument("--bandwidth", type=bandwidth, required=True, metavar="HZ",
+                   help="up to 10M from 3.2 GHz up, half that from 1.6 GHz, and so on")
+    pace = p.add_mutually_exclusive_group(required=True)
+    pace.add_argument("--rate", type=sweep_rate, help="how fast to sweep, such as 10M/ms")
+    pace.add_argument("--time", type=duration, help="or how long one sweep takes, such as 1ms")
+    p.add_argument("--center", "--centre", dest="centred", action="store_true",
+                   help="FREQ is the middle of the sweep, not the start")
+    p.add_argument("--triangle", action="store_true",
+                   help="sweep up then down, instead of jumping back to the start")
+
+
 def add_parser(commands: Commands) -> None:
     """Add the ``synth`` commands.
 
@@ -53,8 +74,12 @@ def add_parser(commands: Commands) -> None:
     actions.add_parser("status", parents=[board], help="show lock, frequency, power and outputs")
     p = actions.add_parser("freq", parents=[board], help="tune, with RF off until locked")
     p.add_argument("freq", type=synth_frequency, help="12.5M to 6.4G")
-    p.add_argument("--no-view", action="store_true",
-                   help="leave a running live view where it is, instead of moving it to FREQ")
+    chirp = actions.add_parser("chirp", parents=[board],
+                               help="sweep repeatedly, until synth freq or synth off")
+    _add_chirp(chirp)
+    for moves in (p, chirp):
+        moves.add_argument("--no-view", action="store_true",
+                           help="leave a running live view where it is, instead of moving it")
     p = actions.add_parser("power", parents=[board], help="set output A's power code")
     p.add_argument("power", type=power_code,
                    help=f"0 to {MAX_POWER}; not dBm, and it has little effect above 35")
@@ -79,6 +104,10 @@ def _apply(synth: Synth, args: argparse.Namespace) -> State:
     match args.action:
         case "freq":
             return synth.tune(args.freq)
+        case "chirp":
+            time_s = args.time or args.bandwidth / args.rate
+            return synth.chirp(ChirpRequest(
+                args.freq, args.bandwidth, time_s, args.centred, args.triangle))
         case "power":
             return synth.set_power(args.power)
         case "on" | "off":
@@ -87,15 +116,25 @@ def _apply(synth: Synth, args: argparse.Namespace) -> State:
             return synth.status()
 
 
+def _describe_chirp(chirp: Chirp) -> str:
+    shape = "triangle, each way" if chirp.triangle else "sawtooth,"
+    return (f"Chirp {chirp.start_hz / 1e6:.6f} to {chirp.stop_hz / 1e6:.6f} MHz, {shape} "
+            f"{chirp.time_s * 1e6:.2f} us, {chirp.rate_hz_per_s / 1e9:.3f} MHz/ms")
+
+
 def _describe(state: State) -> str:
     lock = "locked" if state.locked else "NOT locked"
-    text = (f"{state.freq_hz / 1e6:.6f} MHz, {lock}, power code {state.power}, "
+    signal = _describe_chirp(state.chirp) if state.chirp else f"{state.freq_hz / 1e6:.6f} MHz"
+    text = (f"{signal}, {lock}, power code {state.power}, "
             f"output A {'on' if state.output_a else 'off'}")
     return f"{text}, output B on" if state.output_b else text
 
 
-def _move_view(freq_hz: int) -> None:
+def _move_view(state: State) -> None:
     """Centre a running live view on the synth. Trouble there does not fail the command."""
+    chirp = state.chirp
+    # A chirp's middle is not a whole number of Hz, so give the page a tidy one.
+    freq_hz = round((chirp.start_hz + chirp.stop_hz) / 2, -3) if chirp else state.freq_hz
     try:
         moved = daemon.send(SynthTuned(action="synth_tuned", freq_hz=freq_hz))
     except RuntimeError as exc:
@@ -117,8 +156,9 @@ def run(args: argparse.Namespace) -> int:
     values: dict[int, int] = {}
     with _open(args) as synth:
         if args.action == "registers":
-            print("Reading registers interrupts lock and RF briefly", file=sys.stderr)
             values, state = synth.registers(args.registers)
+            if not state.chirp:
+                print("Reading registers interrupted lock and RF briefly", file=sys.stderr)
         else:
             state = _apply(synth, args)
     if args.json:
@@ -128,6 +168,6 @@ def run(args: argparse.Namespace) -> int:
         for number, value in values.items():
             print(f"R{number} 0x{value:04X}")
         print(_describe(state))
-    if args.action == "freq" and not (args.sim or args.no_view):
-        _move_view(args.freq)
+    if args.action in ("freq", "chirp") and not (args.sim or args.no_view):
+        _move_view(state)
     return 0 if state.locked else NOT_LOCKED

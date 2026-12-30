@@ -173,7 +173,9 @@ class FakeLmx2572:
         )
 
     def muxout(self):
-        return int(bool(self.field(0, 2, 2)) and self.locked())
+        """Lock detect. The real chip holds it low while ramping, though the datasheet is silent."""
+        ramping = self.field(0, 15, 15)
+        return int(bool(self.field(0, 2, 2)) and self.locked() and not ramping)
 
     def rf_out_hz(self, port):
         """Frequency leaving a port, or None when its buffer is off or the loop is unlocked."""

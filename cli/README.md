@@ -5,7 +5,7 @@ ADALM-PLUTO (default) or an Ettus USRP B200 to listen.
 
 | Group | Commands | Needs |
 |---|---|---|
-| `synth` | `status`, `freq`, `power`, `on`, `off`, `registers` | the board on USB |
+| `synth` | `status`, `freq`, `chirp`, `power`, `on`, `off`, `registers` | the board on USB |
 | `view` | `start`, `stop`, `status` | a radio |
 | `measure` | `check`, `steps`, `scan`, `capture`, `analyze` | a radio; `steps` also needs the board, `analyze` neither |
 | `radio` | `info`, `selftest` | a radio |
@@ -80,11 +80,31 @@ With the board on USB and running this repository's firmware:
   frequency beyond the radio's range, leaves the view where it is and says so.
 - The power code is not in dBm, and has little effect above 35. Keep the attenuation fitted.
 - Settings last until the board restarts. It then returns to 5.8 GHz with output A on.
-- `registers` interrupts lock and RF for a moment. The other commands, except `freq`, do not.
+- `registers` interrupts lock and RF for a moment, except during a chirp. The other commands,
+  except `freq` and `chirp`, do not.
 - `--board` chooses between several boards, `--json` suits scripts, and `--sim` needs no board.
 - Close anything else that uses the board's serial port, such as Thonny. The command interrupts
   any program running on the board, but does not restart it.
 - Exit codes: 0 locked, 1 not locked, 2 could not run.
+
+### Chirps
+
+```bash
+./radar-synth synth chirp 5.8G --bandwidth 10M --rate 10M/ms            # starts at 5.8 GHz
+./radar-synth synth chirp 5.8G --bandwidth 10M --time 1ms --center      # centred on 5.8 GHz
+./radar-synth synth chirp 5.8G --bandwidth 10M --time 1ms --triangle    # up, then down
+./radar-synth synth freq 5.8G                                           # back to a steady tone
+```
+
+- The chip repeats the sweep by itself until `freq`, `off` or a restart.
+- Bandwidth: up to 10 MHz from 3.2 GHz up, 5 MHz from 1.6 GHz, 2.5 MHz from 800 MHz, and so on.
+- One sweep takes 100 us to 1.31 ms. Give either that or the rate.
+- Rates come in steps of about 0.3 MHz/ms from 3.2 GHz up. The bandwidth is kept and the time
+  moves, so 10 MHz in 1 ms takes 986.90 us. The command prints what the chip really does.
+- A sawtooth needs about 25 us to settle after each jump back, and overshoots by up to about
+  1 MHz below its start for a few microseconds. A triangle does neither.
+- The live view moves to the middle of the sweep. It shows 6.4 MHz at most, and its error, lock
+  check and phase noise mean nothing during a chirp. Nor do the `measure` commands.
 
 ## Live view in a browser
 

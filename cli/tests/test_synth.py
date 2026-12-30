@@ -138,7 +138,8 @@ def test_commands_drive_the_board(attached, board, capsys):
 def test_status_as_json(attached, capsys):
     assert cli.main(["synth", "status", "--json"]) == 0
     assert json.loads(capsys.readouterr().out) == {
-        "locked": True, "freq_hz": BOOT_HZ, "power": 50, "output_a": True, "output_b": False
+        "locked": True, "freq_hz": BOOT_HZ, "power": 50, "output_a": True, "output_b": False,
+        "chirp": None,
     }
 
 
@@ -152,7 +153,7 @@ def test_registers_print_in_hex(attached, board, capsys):
     assert cli.main(["synth", "registers", "44"]) == 0
     captured = capsys.readouterr()
     assert f"R44 0x{board.synth.registers[44]:04X}" in captured.out.splitlines()
-    assert "interrupts lock" in captured.err
+    assert "interrupted lock" in captured.err
 
 
 def test_simulation_needs_no_board(capsys):
