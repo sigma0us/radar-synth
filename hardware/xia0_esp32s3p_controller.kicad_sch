@@ -6,7 +6,7 @@
 	(paper "A4")
 	(title_block
 		(title "ESP32S3 PLUS MICROCONTROLLER")
-		(date "2025-03-28")
+		(date "2026-12-30")
 		(rev "${REVISION}")
 		(company "${COMPANY}")
 	)
