@@ -26,3 +26,11 @@ The tests run on a computer against a mock of the board:
 ```bash
 uv run pytest
 ```
+
+The same firmware runs on boards with and without the switched RF supply (U8, on GPIO13). It turns
+RF on at start-up. At the board's prompt:
+
+- `rf_off()` stops the RF output and the reference, and cuts their power on boards that have U8.
+- `rf_on()` starts them again as at power-up: 5.8 GHz on output A.
+
+A board with U8 needs this firmware. Earlier versions leave its RF section without power.

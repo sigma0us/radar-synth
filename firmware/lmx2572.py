@@ -297,15 +297,21 @@ class LMX2572:
 
     # --- register access -------------------------------------------------------------------
 
+    def _require_enabled(self) -> None:
+        """Keep the bus quiet while the chip is off, because it may have no power."""
+        if not self.is_enabled:
+            raise RuntimeError("the synthesizer is off")
+
     def _transfer(self, register: int, value: int) -> None:
+        self._require_enabled()
         self.cs.value(0)
         self.spi.write(bytes((register & 0x7F, value >> 8 & 0xFF, value & 0xFF)))
         self.cs.value(1)
 
     def write_register(self, register: int, value: int) -> None:
         """Write a 16-bit register and remember its value."""
-        self.registers[register] = value
         self._transfer(register, value)
+        self.registers[register] = value
 
     def _update_register(self, register: int, mask: int, bits: int) -> None:
         """Change the bits under ``mask``, starting from the last value written."""
@@ -316,6 +322,7 @@ class LMX2572:
 
     def _read_raw(self, register: int) -> int:
         """Read a register. MUXout must already be in readback mode."""
+        self._require_enabled()
         received = bytearray(3)
         self.cs.value(0)
         self.spi.write_readinto(bytes((register | 0x80, 0, 0)), received)

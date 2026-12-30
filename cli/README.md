@@ -80,6 +80,8 @@ With the board on USB and running this repository's firmware:
   frequency beyond the radio's range, leaves the view where it is and says so.
 - The power code is not in dBm, and has little effect above 35. Keep the attenuation fitted.
 - Settings last until the board restarts. It then returns to 5.8 GHz with output A on.
+- `off` switches only output A off. To cut the RF supply on boards that can, run `rf_off()` at the
+  board's own prompt. `freq` and `on` then need `rf_on()` first.
 - `registers` interrupts lock and RF for a moment, except during a chirp. The other commands,
   except `freq` and `chirp`, do not.
 - `--board` chooses between several boards, `--json` suits scripts, and `--sim` needs no board.

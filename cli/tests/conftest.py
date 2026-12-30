@@ -65,12 +65,12 @@ class FakeRepl:
         self.closed = True
 
 
-@pytest.fixture
-def board(monkeypatch):
-    """The simulated board after the firmware's own main.py has started it."""
+@pytest.fixture(params=[False, True], ids=["older_board", "switched_supply"])
+def board(monkeypatch, request):
+    """Each kind of simulated board after the firmware's own main.py has started it."""
     monkeypatch.syspath_prepend(str(ROOT / "tests"))
     monkeypatch.syspath_prepend(str(ROOT / "firmware"))
-    fake = importlib.import_module("fake_board").FakeBoard()
+    fake = importlib.import_module("fake_board").FakeBoard(request.param)
     monkeypatch.setitem(sys.modules, "machine", fake.machine)
     for name in ("sleep_ms", "sleep", "ticks_ms", "ticks_diff"):
         monkeypatch.setattr(time, name, getattr(fake.clock, name), raising=False)

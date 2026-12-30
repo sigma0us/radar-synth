@@ -1,4 +1,7 @@
-"""Start the synthesizer at 5.8 GHz on output A, using the on-board 100 MHz reference."""
+"""Start the synthesizer at 5.8 GHz on output A, using the on-board 100 MHz reference.
+
+Afterwards the board's prompt offers ``rf_off()`` and ``rf_on()``.
+"""
 
 import board as pins
 from lmx2572 import LMX2572
@@ -29,6 +32,29 @@ def start_synthesizer() -> LMX2572:
     else:
         print("LMX2572 NOT locked: check the 100 MHz reference at TP1. RF is off.")  # noqa: T201
     return synth
+
+
+def rf_off() -> None:
+    """Stop the RF output and the reference, and cut their power on boards that can."""
+    if pll.is_enabled:
+        pll.set_output(enable_a=False, enable_b=False)
+        pll.disable()
+        pll.spi.deinit()
+    pins.turn_off_rf_supply()
+
+
+def rf_on() -> bool:
+    """Start again as at power-up, or do nothing if RF is already on.
+
+    Returns:
+        True if the PLL is locked. If it is not, the output is off.
+    """
+    if pll.is_enabled:
+        return pll.is_locked()
+    pins.enable_internal_reference()
+    pll.spi = pins.create_lmx2572_spi()
+    pll.enable()
+    return pll.setup(port="A", freq=OUTPUT_FREQ_HZ)
 
 
 if __name__ == "__main__":

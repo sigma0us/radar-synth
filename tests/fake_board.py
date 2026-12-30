@@ -9,11 +9,17 @@ import types
 
 # ESP32-S3 GPIO numbers, from hardware/radar-synth.kicad_sch.
 PIN_CE, PIN_CSB, PIN_MUXOUT = 3, 5, 42
+PIN_SCK, PIN_SDI = 10, 6
 PIN_REF_EN, PIN_REF_SEL = 7, 8
+PIN_RF_SUPPLY = 13
+# Every output wired to a chip on the switched RF supply.
+RF_CONTROL_PINS = (PIN_CE, PIN_CSB, PIN_SCK, PIN_SDI, 39, 4, 40, 41, PIN_REF_EN, PIN_REF_SEL)
 
 INTERNAL_REF_HZ = 100_000_000
 LOCK_TIME_MS = 1
 SI570_STARTUP_MS = 10
+# LT3045 output within 1%: 4.6 x 33k x 1.1 uF, with the SET capacitor at its upper tolerance.
+RF_SUPPLY_STARTUP_MS = 167
 SI570_NEWFREQ_TIMEOUT_MS = 10
 SI570_ADDRESS = 0x55
 # 100 MHz start-up: HS_DIV = 5, N1 = 10, with a crystal 150 ppm above its 114.285 MHz nominal.
@@ -99,6 +105,10 @@ class FakeLmx2572:
         self.corrupt_reads = False
         self._latched = None
         self._calibrated_at_ms = 0
+
+    def lose_power(self):
+        self.registers = {}
+        self._latched = None
 
     def field(self, register, high, low, source=None):
         registers = self.registers if source is None else source
@@ -210,6 +220,10 @@ class FakeSi570:
         hs_div, n1, rfreq = self._decode(registers)
         self._crystal_hz = output_hz * hs_div * n1 / rfreq
 
+    def lose_power(self):
+        self.registers = dict(self._nvm)
+        self._active = dict(self._nvm)
+
     @staticmethod
     def _decode(r):
         hs_div = (r[7] >> 5) + 4
@@ -248,9 +262,16 @@ class FakeSi570:
 
 
 class FakeBoard:
-    """Pins, clocks and buses wired as on the schematic."""
+    """Pins, clocks and buses wired as on the schematic.
 
-    def __init__(self):
+    Boards made before the LT3045 have nothing on GPIO13, and their RF supply is always on.
+    """
+
+    def __init__(self, switched_supply=True):
+        self.switched_supply = switched_supply
+        self.backfed = set()
+        self.spi_pins = {}
+        self._supply_enabled_at_ms = None
         self.clock = FakeClock()
         self.levels = {}
         self.configured = {}
@@ -262,15 +283,35 @@ class FakeBoard:
     def level(self, pin):
         return self.levels.get(pin, 0)
 
+    def rf_powered(self):
+        """Whether the synthesizer and the reference have their 3.3 V."""
+        if not self.switched_supply:
+            return True
+        if not self.level(PIN_RF_SUPPLY):
+            return False
+        return self.clock.now_ms - self._supply_enabled_at_ms >= RF_SUPPLY_STARTUP_MS
+
+    def _switch_supply(self, value):
+        if value and not self.level(PIN_RF_SUPPLY):
+            self._supply_enabled_at_ms = self.clock.now_ms
+        if self.switched_supply and not value:
+            self.synth.lose_power()
+            self.si570.lose_power()
+            self.backfed.update(pin for pin in RF_CONTROL_PINS if self.level(pin))
+
     def drive(self, pin, value):
         value = int(bool(value))
+        if pin == PIN_RF_SUPPLY:
+            self._switch_supply(value)
+        if pin in RF_CONTROL_PINS and value and not self.rf_powered():
+            self.backfed.add(pin)
         if pin == PIN_REF_EN and value and not self.level(pin):
             self._ref_enabled_at_ms = self.clock.now_ms
         self.levels[pin] = value
 
     def reference_hz(self):
         """Clock at OSCin: needs OE high (570C option), buffer selected, and start-up time."""
-        if not (self.level(PIN_REF_EN) and self.level(PIN_REF_SEL)):
+        if not (self.rf_powered() and self.level(PIN_REF_EN) and self.level(PIN_REF_SEL)):
             return 0
         if self.clock.now_ms - self._ref_enabled_at_ms < SI570_STARTUP_MS:
             return 0
@@ -288,11 +329,17 @@ def _make_machine(board):  # noqa: C901 - one small class per peripheral
             if mode is not None:
                 board.configured[number] = mode
             if value is not None:
-                board.drive(number, value)
+                self.value(value)
+
+        def init(self, mode, value):
+            board.configured[self.number] = mode
+            self.value(value)
 
         def value(self, level=None):
             if level is not None:
-                board.drive(self.number, level)
+                # A pin that the SPI peripheral owns ignores the GPIO level.
+                if self.number not in board.spi_pins:
+                    board.drive(self.number, level)
                 return None
             return board.synth.muxout() if self.number == PIN_MUXOUT else board.level(self.number)
 
@@ -303,14 +350,22 @@ def _make_machine(board):  # noqa: C901 - one small class per peripheral
             board.drive(self.number, 0)
 
     class SPI:
-        def __init__(self, *_args, **_kwargs):
-            pass
+        def __init__(self, *_args, polarity=0, sck=None, mosi=None, **_kwargs):
+            idle = ((sck, polarity), (mosi, 0))
+            self._pins = {pin.number: level for pin, level in idle if pin}
+            board.spi_pins.update(self._pins)
+            for number, level in self._pins.items():
+                board.drive(number, level)
+
+        def deinit(self):
+            for number in self._pins:
+                board.spi_pins.pop(number, None)
 
         def write(self, data):
             assert board.level(PIN_CSB) == 0, "SPI write without chip select"
             assert len(data) == 3
             assert not data[0] & 0x80
-            if board.level(PIN_CE):
+            if board.level(PIN_CE) and board.rf_powered():
                 board.synth.write(data[0], data[1] << 8 | data[2])
 
         def write_readinto(self, tx, rx):

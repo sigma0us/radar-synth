@@ -100,6 +100,21 @@ def test_registers_leave_rf_off_if_lock_does_not_return(control, board):
     assert not control.registers([0])[1].output_a
 
 
+def test_rf_off_shows_in_the_status(control, board):
+    board.globals["rf_off"]()
+    state = control.status()
+    assert (state.locked, state.output_a, state.output_b) == (False, False, False)
+
+
+def test_tuning_after_rf_off_is_refused_until_rf_on(control, board):
+    board.globals["rf_off"]()
+    with pytest.raises(BoardError, match="the synthesizer is off"):
+        control.tune(5_700_000_000)
+    assert board.backfed == set()
+    assert board.globals["rf_on"]()
+    assert control.tune(5_700_000_000).locked
+
+
 def test_a_board_without_the_firmware_is_refused(board):
     with MicroPython(FakeRepl({})) as python, pytest.raises(BoardError, match="firmware"):
         synth.Synth(python).status()
