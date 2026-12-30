@@ -15,6 +15,7 @@ class Loop:
 
     rf_range = (70e6, 6e9)
     clock_hz = 39_999_890
+    max_bandwidth_hz = 56e6
 
     def __init__(self, amplitude=0.1, spur_error=1.0, ignore_side=False):
         self.amplitude, self.spur_error, self.ignore_side = amplitude, spur_error, ignore_side

@@ -11,7 +11,9 @@ from radar_synth.analysis import dsp, measure, recording
 from radar_synth.analysis.measure import CheckReport, Verdict
 from radar_synth.commands.devices import open_receiver, open_synth
 from radar_synth.commands.options import (
+    VERDICT_EXIT_CODES,
     Commands,
+    add_command,
     board_options,
     frequency,
     positive,
@@ -34,45 +36,79 @@ def add_parser(commands: Commands) -> None:
     Args:
         commands: The program's subcommands.
     """
-    group = commands.add_parser("measure", help="judge the output with a Pluto or B200")
+    group = commands.add_parser(
+        "measure", help="judge the output with a Pluto or B200",
+        description="Judge the output with a Pluto or B200. These need a steady tone, not a chirp.")
     actions = group.add_subparsers(dest="action", required=True)
     receive = receive_options()
-
     tolerance = argparse.ArgumentParser(add_help=False)
-    tolerance.add_argument("--tolerance-ppm", type=positive,
+    tolerance.add_argument("--tolerance-ppm", type=positive, metavar="PPM",
                            help="allowed error (default: synth plus radio reference limits)")
+    _add_check(actions, [receive, tolerance])
+    _add_steps(actions, [receive, tolerance, board_options()])
+    _add_scan(actions, receive)
+    _add_capture(actions, receive)
+    _add_analyze(actions)
 
-    p = actions.add_parser("check", parents=[receive, tolerance],
-                           help="does the synth look locked at FREQ?")
-    p.add_argument("freq", type=frequency)
-    p.add_argument("--seconds", type=positive, default=2)
-    p.add_argument("--plot", type=Path, metavar="PNG")
+
+def _add_check(actions: Commands, parents: list[argparse.ArgumentParser]) -> None:
+    p = add_command(
+        actions, "check", "does the synth look locked at FREQ?",
+        "radar-synth measure check 5.8G --atten 40\n"
+        "radar-synth measure check 5.8G --atten 40 --plot lock.png\n"
+        f"radar-synth measure check 5.8G --sim unlocked\n\n{VERDICT_EXIT_CODES}", parents)
+    p.add_argument("freq", type=frequency, help="the frequency the synth should produce")
+    p.add_argument("--seconds", type=positive, default=2, help="how long to record (default: 2)")
+    p.add_argument("--plot", type=Path, metavar="PNG", help="also draw the result to this file")
     p.add_argument("--save", type=Path, metavar="BASE", help="also keep the IQ as SigMF")
-    p.add_argument("--json", action="store_true")
+    p.add_argument("--json", action="store_true", help="print the result as JSON, for scripts")
     p.set_defaults(run=check, uses_radio=True)
 
-    p = actions.add_parser("steps", parents=[receive, tolerance, board_options()],
-                           help="tune the synth to each FREQ: does the output follow?")
-    p.add_argument("freqs", type=synth_frequency, nargs="+", metavar="FREQ")
+
+def _add_steps(actions: Commands, parents: list[argparse.ArgumentParser]) -> None:
+    p = add_command(
+        actions, "steps", "tune the synth to each FREQ: does the output follow?\n\n"
+        "This is the strongest evidence of lock. The board returns to its earlier frequency.",
+        "radar-synth measure steps 5.79G 5.8G 5.81G --atten 40\n"
+        f"radar-synth measure steps 5.7G 5.8G 5.87G --atten 40 --by-hand\n\n{VERDICT_EXIT_CODES}",
+        parents)
+    p.add_argument("freqs", type=synth_frequency, nargs="+", metavar="FREQ",
+                   help="two or more, not all multiples of 100 MHz apart")
     p.add_argument("--by-hand", action="store_true",
                    help="ask you to tune, instead of tuning the board over USB")
     p.set_defaults(run=steps, uses_radio=True)
 
-    p = actions.add_parser("scan", parents=[receive], help="find signals between two frequencies")
-    p.add_argument("start", type=frequency)
-    p.add_argument("stop", type=frequency)
+
+def _add_scan(actions: Commands, receive: argparse.ArgumentParser) -> None:
+    p = add_command(actions, "scan", "find signals between two frequencies",
+                    "radar-synth measure scan 5.5G 6G --atten 40", [receive])
+    p.add_argument("start", type=frequency, help="the lowest frequency to search")
+    p.add_argument("stop", type=frequency, help="the highest")
     p.set_defaults(run=scan, uses_radio=True)
 
-    p = actions.add_parser("capture", parents=[receive], help="record IQ as SigMF")
-    p.add_argument("freq", type=frequency)
-    p.add_argument("--rate", type=frequency, default=measure.RATE_HZ)
-    p.add_argument("--seconds", type=positive, default=1)
-    p.add_argument("-o", "--output", type=Path, required=True, metavar="BASE")
+
+def _add_capture(actions: Commands, receive: argparse.ArgumentParser) -> None:
+    p = add_command(
+        actions, "capture", "record IQ as SigMF",
+        "radar-synth measure capture 5.8G --atten 40 -o captures/run1\n"
+        "radar-synth measure capture 5.8G --atten 40 --seconds 5 -o captures/run2", [receive])
+    p.add_argument("freq", type=frequency, help="the frequency to record")
+    p.add_argument("--rate", type=frequency, default=measure.RATE_HZ,
+                   help="samples per second (default: 2M)")
+    p.add_argument("--seconds", type=positive, default=1, help="how long to record (default: 1)")
+    p.add_argument("-o", "--output", type=Path, required=True, metavar="BASE",
+                   help="where to save, without an extension")
     p.set_defaults(run=capture, uses_radio=True)
 
-    p = actions.add_parser("analyze", help="measure a recording")
-    p.add_argument("recording", type=Path)
-    p.add_argument("--plot", type=Path, metavar="PNG")
+
+def _add_analyze(actions: Commands) -> None:
+    p = add_command(
+        actions, "analyze", "measure a recording\n\n"
+        "A recording never passes outright, because the retune check needs the radio.",
+        "radar-synth measure analyze captures/run1\n"
+        f"radar-synth measure analyze captures/run1 --plot run1.png\n\n{VERDICT_EXIT_CODES}")
+    p.add_argument("recording", type=Path, help="what 'measure capture' or --save wrote")
+    p.add_argument("--plot", type=Path, metavar="PNG", help="also draw the result to this file")
     p.set_defaults(run=analyze)
 
 

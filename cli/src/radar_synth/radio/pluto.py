@@ -22,6 +22,7 @@ from radar_synth.radio.base import (
     RadioError,
     ReceiverSpec,
     TuneError,
+    check_burst,
     check_tunable,
 )
 
@@ -33,6 +34,8 @@ BLOCKS = 8
 BURST_RAW_RATE_HZ = 16e6
 BURST_SAMPLES = 1 << 20
 BURST_BLOCKS = 2
+MIN_BURST_SAMPLES = 1 << 14
+WIDE_DECIMATION = 2  # leaves room to keep DC and the image out of the band
 TIMEOUT_MS = 5000
 ADC_STATUS_REGISTER = 0x80000088
 ADC_OVERFLOW = 0x4
@@ -54,6 +57,7 @@ class Plan:
 class Device(Protocol):
     rf_range: tuple[float, float]
     clock_hz: float
+    max_bandwidth_hz: float
 
     def configure(self, lo_hz: float, raw_rate: float, gain_db: float) -> tuple:
         """Apply settings and return the LO, rate and gain actually in use."""
@@ -93,7 +97,8 @@ class PlutoReceiver:
     def __init__(self, device: Device):
         self._device = device
         low, high = device.rf_range
-        self.spec = replace(PLUTO, rf_min_hz=low, rf_max_hz=high)
+        widest = min(PLUTO.max_burst_rate_hz, device.max_bandwidth_hz / WIDE_DECIMATION)
+        self.spec = replace(PLUTO, rf_min_hz=low, rf_max_hz=high, max_burst_rate_hz=widest)
         self._configured: tuple | None = None  # the last request and what it gave
 
     def info(self) -> dict[str, str]:
@@ -124,19 +129,45 @@ class PlutoReceiver:
                 break
         else:
             raise RadioError("the Pluto lost samples; try another USB port or close other programs")
+        cap = self._finish(counts, Plan(lo, raw_rate, plan.decimation), freq, actual_gain)
+        return replace(cap, iq=cap.iq[:wanted])
+
+    def burst(self, freq: float, rate: float, seconds: float, gain: float) -> Capture:
+        """Record at least this long in one block, held in the Pluto's own memory.
+
+        The lost-samples flag is ignored: at these rates it is raised by gaps between blocks,
+        and samples within a block are always continuous.
+        """
+        check_burst(self.spec, freq, rate)
+        raw_rate = rate * WIDE_DECIMATION
+        count = (round(seconds * rate) + FILTER_TAPS_PER_DECIMATION) * WIDE_DECIMATION
+        if count > BURST_SAMPLES:
+            raise TuneError(
+                f"at {rate / 1e6:g} MS/s the Pluto can capture at most "
+                f"{1e3 * BURST_SAMPLES / raw_rate:.0f} ms"
+            )
+        offset = raw_rate / 4 if freq + raw_rate / 4 <= self.spec.rf_max_hz else -raw_rate / 4
+        lo, _, actual_gain = self._configure(freq + offset, raw_rate, gain)
+        counts, _ = self._device.read(max(count, MIN_BURST_SAMPLES))
+        return self._finish(counts, Plan(lo, raw_rate, WIDE_DECIMATION), freq, actual_gain)
+
+    def _finish(
+        self, counts: NDArray[np.int16], actual: Plan, freq: float, gain: float
+    ) -> Capture:
+        """Turn raw samples into a capture of the wanted band."""
         raw = counts.astype(np.float32).view(np.complex64)[:, 0] / FULL_SCALE
-        iq = downconvert(raw, raw_rate, freq - lo, plan.decimation)[:wanted]
+        iq = downconvert(raw, actual.raw_rate, freq - actual.lo_hz, actual.decimation)
         component_peak = np.abs(counts.astype(np.int32)).max() / FULL_SCALE
         return Capture(
             iq,
-            raw_rate / plan.decimation,
+            actual.raw_rate / actual.decimation,
             freq,
-            lo - freq,
-            actual_gain,
+            actual.lo_hz - freq,
+            gain,
             "pluto",
             peak_dbfs(np.array([component_peak])),
             self._device.clock_hz,
-            raw_rate,
+            actual.raw_rate,
         )
 
 
@@ -212,6 +243,10 @@ class LibiioDevice:
         self.rf_range = float(low), float(high)
         # The crystal frequency the Pluto was calibrated to, not the nominal 40 MHz.
         self.clock_hz = float(phy.attrs["xo_correction"].value)
+        # An unmodified Pluto passes 20 MHz.
+        self.max_bandwidth_hz = float(
+            self._rx.attrs["rf_bandwidth_available"].value.strip("[]").split()[-1]
+        )
         self._mask = iio.ChannelsMask(self._adc)
         self._mask.channels = [
             self._adc.find_channel(name, False) for name in ("voltage0", "voltage1")

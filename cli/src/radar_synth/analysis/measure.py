@@ -33,6 +33,7 @@ DEAD_DBFS = -100
 CLIP_DBFS = -3
 AUTO_GAIN_TARGET_DBFS = -20
 AUTO_GAIN_MAX_DB = 60
+REGAIN_DB = 15  # below its target, the level shows that the gain should be chosen again
 DRIFT_PASS_HZ, DRIFT_FAIL_HZ = 1e3, 20e3
 # A free-running LMX2572 VCO is about -64 dBc/Hz at 1 kHz.
 CLOSE_IN_BAND_HZ = (1e3, 3e3)
@@ -168,6 +169,12 @@ def auto_gain(rx: Receiver, freq: float, rate: float = RATE_HZ) -> float:
         if peak_dbfs(rx.capture(freq, rate, 0.02, gain)) >= AUTO_GAIN_TARGET_DBFS:
             return float(gain)
     return float(AUTO_GAIN_MAX_DB)
+
+
+def gain_is_off(peak: float, gain: float) -> bool:
+    """Whether the level has moved so far that automatic gain should be chosen again."""
+    too_high = peak > CLIP_DBFS and gain > 0
+    return too_high or (peak < AUTO_GAIN_TARGET_DBFS - REGAIN_DB and gain < AUTO_GAIN_MAX_DB)
 
 
 def scan(

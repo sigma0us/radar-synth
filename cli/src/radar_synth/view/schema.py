@@ -6,17 +6,46 @@ from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, field_validator,
 
 from radar_synth.analysis.measure import check_steps
 from radar_synth.radio.base import PLUTO, SPECS
+from radar_synth.synth.chirp import Chirp
 
 SPANS_HZ = (100e3, 400e3, 1.6e6, 3.2e6, 6.4e6)
 RBWS_HZ = (200.0, 1000.0, 5000.0)
 MAX_SWEEP_HZ = 1e9
 MIN_STEPS, MAX_STEPS = 2, 10
+# Wider than the synth allows today, but within what a capture can hold.
+MIN_CHIRP_HZ, MAX_CHIRP_HZ = 100e3, 10.6e6
+MIN_CHIRP_S, MAX_CHIRP_S = 20e-6, 4e-3
 
 Frequency = Annotated[float, Field(ge=PLUTO.rf_min_hz, le=PLUTO.rf_max_hz)]
 
 
 class _Message(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid", allow_inf_nan=False)
+
+
+class ChirpSettings(_Message):
+    """The chirp the synth should produce."""
+
+    start_hz: Frequency
+    bandwidth_hz: float = Field(ge=MIN_CHIRP_HZ, le=MAX_CHIRP_HZ)
+    time_s: float = Field(ge=MIN_CHIRP_S, le=MAX_CHIRP_S)  # one way, for a triangle
+    triangle: bool = False
+
+    @model_validator(mode="after")
+    def _stops_in_range(self) -> Self:
+        if self.start_hz + self.bandwidth_hz > PLUTO.rf_max_hz:
+            raise ValueError("the chirp ends above the receiver's range")
+        return self
+
+    @property
+    def middle_hz(self) -> float:
+        """Halfway up the sweep, to the nearest kHz."""
+        return round(self.start_hz + self.bandwidth_hz / 2, -3)
+
+    def expected(self) -> Chirp:
+        """The chirp to look for."""
+        stop = self.start_hz + self.bandwidth_hz
+        return Chirp(self.start_hz, stop, self.time_s, self.triangle)
 
 
 class ViewSettings(_Message):
@@ -29,6 +58,16 @@ class ViewSettings(_Message):
         default=None, ge=0, le=max(spec.max_gain_db for spec in SPECS.values())
     )
     follow: bool = False  # centre the view on the signal instead of the expected frequency
+    mode: Literal["cw", "chirp"] = "cw"
+    chirp: ChirpSettings | None = None  # kept while in CW mode, for the next time
+    sweeps: Literal[1, 4, 16, 64] = 1  # how many to average in chirp mode
+    detail: Literal[1, 2, 4] = 1  # how much finer than usual to resolve time in a sweep
+
+    @model_validator(mode="after")
+    def _chirp_mode_has_a_chirp(self) -> Self:
+        if self.mode == "chirp" and self.chirp is None:
+            raise ValueError("chirp mode needs a chirp to look for")
+        return self
 
     @field_validator("span_hz")
     @classmethod
@@ -57,6 +96,13 @@ class SynthTuned(_Message):
 
     action: Literal["synth_tuned"]
     freq_hz: float
+
+
+class SynthChirped(_Message):
+    """The synth now chirps, so show its sweeps."""
+
+    action: Literal["synth_chirped"]
+    chirp: ChirpSettings
 
 
 class RunCheck(_Message):
@@ -110,12 +156,13 @@ class Cancel(_Message):
 
 
 type Job = RunCheck | RunSweep | RunSteps
-type Command = Configure | SynthTuned | Job | NextStep | RestartNoise | Cancel
+type Command = Configure | SynthTuned | SynthChirped | Job | NextStep | RestartNoise | Cancel
 
 _COMMAND: TypeAdapter[Command] = TypeAdapter(
     Annotated[
         Configure
         | SynthTuned
+        | SynthChirped
         | RunCheck
         | RunSweep
         | RunSteps

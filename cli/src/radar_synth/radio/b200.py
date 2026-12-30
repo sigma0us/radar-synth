@@ -12,6 +12,7 @@ from radar_synth.radio.base import (
     Capture,
     RadioError,
     ReceiverSpec,
+    check_burst,
     check_tunable,
 )
 
@@ -95,6 +96,11 @@ class B200Receiver:
                     raise
         return Capture(iq, actual_rate, usrp.get_rx_freq(0), lo_offset, usrp.get_rx_gain(0), "b200",
                        clock_hz=MASTER_CLOCK_HZ)
+
+    def burst(self, freq: float, rate: float, seconds: float, gain: float) -> Capture:
+        """Record at least this long without a gap. USB limits this radio's rate either way."""
+        check_burst(self.spec, freq, rate)
+        return self.capture(freq, rate, seconds, gain)
 
     def _receive(self, count: int) -> NDArray[np.complex64]:
         """Receive exactly count samples. Any gap is an error: it would look like a phase step."""

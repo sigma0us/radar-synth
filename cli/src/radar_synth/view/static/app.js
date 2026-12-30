@@ -1,7 +1,8 @@
+import { ChirpView, chirpFormValues, readChirpForm } from "./chirp.js";
+import { wireColourMenu } from "./colours.js";
+import { $, MHZ, bandText, element, fillReadings, mhz, minus, offsetText, parseFrequency, plainMhz, signed } from "./format.js";
 import { Plot, Waterfall } from "./plots.js";
 
-const $ = (id) => document.getElementById(id);
-const MHZ = 1e6;
 const LEVEL_RANGE = [-130, 0];
 const NOISE_RANGE = [-140, -40];
 const WATERFALL_RANGE = [-120, -20];
@@ -21,20 +22,6 @@ const model = {
   average: null, hold: null, viewKey: "", track: [], marker: null,
   frozen: false, maxHold: false, lastFrameAt: 0, refusedUntil: 0, refused: "",
 };
-
-const signed = (value, digits) => (value < 0 ? "−" : "+") + Math.abs(value).toFixed(digits);
-const minus = (text) => String(text).replace("-", "−");
-const mhz = (hz, digits = 3) => (hz / MHZ).toLocaleString("en", { minimumFractionDigits: digits, maximumFractionDigits: digits });
-const plainMhz = (hz) => String(Number((hz / MHZ).toFixed(6)));
-
-function offsetText(hz) {
-  const size = Math.abs(hz);
-  if (size >= 1e6) return `${signed(hz / 1e6, 3)} MHz`;
-  return size >= 1e3 ? `${signed(hz / 1e3, 2)} kHz` : `${signed(hz, 0)} Hz`;
-}
-function bandText(hz) {
-  return hz >= 1e6 ? `${hz / 1e6} MHz` : hz >= 1e3 ? `${hz / 1e3} kHz` : `${hz} Hz`;
-}
 
 const OFFSET_LABELS = {
   off: "Offset from the expected frequency (kHz)", on: "Offset from the signal (kHz)",
@@ -58,6 +45,9 @@ const waterfall = new Waterfall($("waterfall"), {
 const sweepPlot = new Plot($("sweep"), {
   xLabel: "Frequency (MHz)", yLabel: "Level (dBFS)", xFormat: (v) => Math.round(v / MHZ), yFormat: minus,
 });
+
+const chirpView = new ChirpView();
+const inChirpMode = () => model.state?.settings.mode === "chirp";
 
 /* Connection */
 
@@ -93,6 +83,8 @@ const handlers = {
   },
   state(data) {
     model.state = data;
+    document.body.dataset.mode = data.settings.mode;
+    if (inChirpMode()) chirpView.expect(data.settings);
     suggestRanges(data);
     showSettings(data.settings);
     $("source").textContent = data.simulated ? `Simulated synth and ${data.radio}` : data.radio;
@@ -100,7 +92,15 @@ const handlers = {
     showLink();
     showNotice();
   },
+  chirp(data) {
+    if (!inChirpMode()) return;
+    model.lastFrameAt = Date.now();
+    showLink();
+    chirpView.receive(data);
+    showNotice();
+  },
   frame(data) {
+    if (inChirpMode()) return;
     model.lastFrameAt = Date.now();
     showLink();
     if (!model.frozen) showFrame(data);
@@ -145,11 +145,13 @@ function isUntouched(id) {
 
 function showSettings(settings, force = false) {
   const values = { centre: plainMhz(settings.centre_hz), span: settings.span_hz, rbw: settings.rbw_hz, gain: settings.gain_db ?? "" };
+  Object.assign(values, chirpFormValues(settings));
   for (const [id, value] of Object.entries(values)) {
     // Typing is kept, but a box that merely has focus must not hold on to an old value.
     if (force || document.activeElement !== $(id) || isUntouched(id)) fill(id, value);
   }
   toggle($("follow"), settings.follow);
+  for (const mode of ["cw", "chirp"]) toggle($(`mode-${mode}`), settings.mode === mode);
 }
 
 function suggestRanges({ settings, rf_min_hz: low, rf_max_hz: high }) {
@@ -162,32 +164,27 @@ function suggestRanges({ settings, rf_min_hz: low, rf_max_hz: high }) {
   for (const [id, value] of Object.entries(ranges)) if (isUntouched(id)) fill(id, value);
 }
 
-// Accepts MHz, or a number followed by G, M or k.
-function parseFrequency(text) {
-  const match = /^([\d.,]+)\s*([gmk]?)(hz)?$/i.exec(text.trim());
-  if (!match) return null;
-  const value = Number(match[1].replaceAll(",", ""));
-  const scale = { g: 1e9, m: 1e6, k: 1e3, "": MHZ }[match[2].toLowerCase()];
-  return Number.isFinite(value) ? Math.round(value * scale) : null;
-}
-
 function readFrequency(id) {
   const hz = parseFrequency($(id).value);
   if (hz === null) handlers.refused({ message: `"${$(id).value}" is not a frequency. Enter MHz, for example 5800.` });
   return hz;
 }
 
-function configure({ follow = model.state?.settings.follow ?? false } = {}) {
-  const centre = readFrequency("centre");
-  if (centre === null) return;
-  const gain = $("gain").value;
-  send({
-    action: "configure",
-    settings: {
-      centre_hz: centre, span_hz: Number($("span").value), rbw_hz: Number($("rbw").value),
-      gain_db: gain === "" ? null : Number(gain), follow,
-    },
+function configure({ follow, mode } = {}) {
+  const { settings } = model.state;
+  const next = { ...settings, follow: follow ?? settings.follow, mode: mode ?? settings.mode };
+  if (next.mode === "chirp") {
+    const { chirp, sweeps, detail, problem } = readChirpForm();
+    if (problem) return handlers.refused({ message: problem });
+    Object.assign(next, { chirp, sweeps, detail, centre_hz: Math.round(chirp.start_hz + chirp.bandwidth_hz / 2) });
+  } else {
+    next.centre_hz = readFrequency("centre");
+    if (next.centre_hz === null) return;
+  }
+  Object.assign(next, {
+    span_hz: Number($("span").value), rbw_hz: Number($("rbw").value), gain_db: $("gain").value === "" ? null : Number($("gain").value),
   });
+  send({ action: "configure", settings: next });
 }
 
 const isConnected = () => model.socket?.readyState === WebSocket.OPEN;
@@ -213,11 +210,13 @@ function runOrCancel(job, command) {
 }
 
 function showNotice() {
-  const { frame, state } = model;
+  const { state } = model;
+  const frame = inChirpMode() ? chirpView.latest : model.frame;
   let text = "";
   if (Date.now() < model.refusedUntil) text = model.refused;
   else if (state?.error) text = `The radio reported a problem: ${state.error}. Trying again.`;
   else if (frame?.clipped) text = "The signal is clipping, so readings are wrong. Lower the gain or add attenuation.";
+  else if (frame?.found === false) text = frame.message;
   else if (frame?.carrier?.own_clock) text = "This line is the receiver's own clock, not the synth. Check that the synth is connected and on.";
   $("notice").textContent = text;
   $("notice").hidden = !text;
@@ -399,17 +398,10 @@ function showReadings() {
   } else {
     rows.unshift(["Looked within", `${bandText(span)} span`]);
   }
-  $("readings").replaceChildren(...rows.flatMap(([name, value]) => [element("dt", name), element("dd", value)]));
+  fillReadings($("readings"), rows);
 }
 
 /* Tables */
-
-function element(tag, text, className = "") {
-  const node = document.createElement(tag);
-  node.textContent = text;
-  node.className = className;
-  return node;
-}
 
 // The first column is text or a frequency; the rest are numbers unless the heading is "Note".
 function fillTable(table, headings, rows, caption = "") {
@@ -500,13 +492,14 @@ function showSteps(result) {
 /* Page controls */
 
 function selectTab(tab) {
-  for (const other of document.querySelectorAll('[role="tab"]')) {
+  for (const other of tab.parentElement.querySelectorAll('[role="tab"]')) {
     const chosen = other === tab;
     other.setAttribute("aria-selected", chosen);
     other.tabIndex = chosen ? 0 : -1;
     $(other.getAttribute("aria-controls")).hidden = !chosen;
   }
   if (tab.id === "tab-waterfall") waterfall.repaint();
+  if (tab.id === "tab-past") chirpView.past.repaint();
 }
 
 function toggle(button, on) {
@@ -515,8 +508,11 @@ function toggle(button, on) {
 }
 
 function wireControls() {
+  wireColourMenu($("colours"));
   $("controls").addEventListener("submit", (e) => { e.preventDefault(); configure(); });
-  for (const id of ["centre", "span", "rbw", "gain"]) $(id).addEventListener("change", () => configure());
+  const settings = ["centre", "span", "rbw", "gain", "chirp-start", "chirp-bandwidth", "chirp-time", "chirp-shape", "chirp-average", "chirp-detail"];
+  for (const id of settings) $(id).addEventListener("change", () => configure());
+  for (const mode of ["cw", "chirp"]) $(`mode-${mode}`).addEventListener("click", () => configure({ mode }));
   $("check").addEventListener("click", () => runOrCancel("check", () => ({})));
   $("follow").addEventListener("click", () => configure({ follow: !model.state.settings.follow }));
   $("noise-restart").addEventListener("click", () => send({ action: "restart_noise" }));
@@ -546,8 +542,8 @@ function wireControls() {
   });
 }
 
-function wireTabs() {
-  const tabs = [...document.querySelectorAll('[role="tab"]')];
+function wireTabs(list) {
+  const tabs = [...list.querySelectorAll('[role="tab"]')];
   tabs.forEach((tab, i) => {
     tab.addEventListener("click", () => selectTab(tab));
     tab.addEventListener("keydown", (e) => {
@@ -561,7 +557,7 @@ function wireTabs() {
 }
 
 wireControls();
-wireTabs();
+document.querySelectorAll('[role="tablist"]').forEach(wireTabs);
 showControls();
 connect();
 setInterval(showLink, 1000);

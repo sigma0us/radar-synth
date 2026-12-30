@@ -1,13 +1,11 @@
 // Canvas plots. Each one is drawn whole from the data it is given.
 
+import { colourTable, onColoursChange } from "./colours.js";
+
 const MARGIN = { left: 58, right: 14, top: 10, bottom: 40 };
 const FONT = '12px "Avenir Next", "Segoe UI", Roboto, system-ui, sans-serif';
 const TICK_SPACING_PX = { x: 72, y: 34 };
 const LABEL_CLEARANCE_PX = 26;
-
-// The dataviz blue ramp; the end nearest the page colour means no signal.
-const RAMP = ["#ffffff", "#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"];
-const RAMP_DARK = ["#191919", "#0e3d7e", "#1757ac", "#2370cd", "#338ced", "#6aabf1", "#9dc8f7", "#cce3fd"];
 
 const darkMode = window.matchMedia("(prefers-color-scheme: dark)");
 
@@ -96,7 +94,7 @@ export class Plot {
   drawAxes() {
     const { ctx, area, options } = this;
     const xTicks = options.logX ? logTicks(...this.x) : niceTicks(...this.x, (area.right - area.left) / TICK_SPACING_PX.x);
-    const yTicks = options.yLabel ? niceTicks(...this.y, (area.bottom - area.top) / TICK_SPACING_PX.y) : [];
+    const yTicks = options.yLabel ? niceTicks(Math.min(...this.y), Math.max(...this.y), (area.bottom - area.top) / TICK_SPACING_PX.y) : [];
     ctx.strokeStyle = colour("grid");
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -233,14 +231,64 @@ export class Plot {
   }
 }
 
-function rampTable(stops) {
-  const parse = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  const colours = stops.map(parse);
-  return Array.from({ length: 256 }, (_, i) => {
-    const at = (i / 255) * (colours.length - 1);
-    const k = Math.min(colours.length - 2, Math.floor(at));
-    return colours[k].map((c, j) => c + (at - k) * (colours[k + 1][j] - c));
-  });
+// Colours a grid of levels. levelAt(row, column) is in the units of range, which is [lowest, highest].
+function shade(image, width, rows, levelAt, [low, high]) {
+  [image.width, image.height] = [width, rows];
+  const ctx = image.getContext("2d");
+  const pixels = ctx.createImageData(width, rows);
+  const table = colourTable();
+  for (let row = 0; row < rows; row++) {
+    for (let i = 0; i < width; i++) {
+      const level = levelAt(row, i);
+      if (level === undefined) continue;
+      const step = Math.max(0, Math.min(255, Math.round((255 * (level - low)) / (high - low))));
+      const at = 4 * (row * width + i);
+      pixels.data.set(table[step], at);
+      pixels.data[at + 3] = 255;
+    }
+  }
+  ctx.putImageData(pixels, 0, 0);
+}
+
+function placeImage(image, { ctx, area }) {
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(image, area.left, area.top, area.right - area.left, area.bottom - area.top);
+}
+
+// Frequency across, time down, starting from zero at the top.
+export class TimeFrequencyMap {
+  constructor(canvas, options) {
+    this.plot = new Plot(canvas, options);
+    this.image = document.createElement("canvas");
+    this.map = null;
+    onColoursChange(() => this.repaint());
+  }
+
+  // map: rows, columns, levels, range, x and duration. describe(x) labels the crosshair.
+  show(map, describe) {
+    [this.map, this.describe] = [map, describe];
+    this.repaint();
+  }
+
+  setRange(range) {
+    if (this.map) this.map.range = range;
+    this.repaint();
+  }
+
+  clear(x, duration) {
+    this.map = null;
+    this.plot.show(x, [duration, 0], () => {});
+  }
+
+  repaint() {
+    const { map } = this;
+    if (!map) return;
+    shade(this.image, map.columns, map.rows, (row, i) => map.levels[row * map.columns + i], map.range);
+    this.plot.show(map.x, [map.duration, 0], (plot) => {
+      placeImage(this.image, plot);
+      plot.crosshair(this.describe);
+    });
+  }
 }
 
 export class Waterfall {
@@ -248,9 +296,8 @@ export class Waterfall {
     this.plot = new Plot(canvas, options);
     this.rows = rows;
     this.image = document.createElement("canvas");
-    this.tables = { light: rampTable(RAMP), dark: rampTable(RAMP_DARK) };
     this.clear();
-    darkMode.addEventListener("change", () => this.repaint());
+    onColoursChange(() => this.repaint());
   }
 
   clear() {
@@ -268,24 +315,12 @@ export class Waterfall {
 
   repaint() {
     if (!this.history.length) return;
-    const width = this.history[0].length;
-    [this.image.width, this.image.height] = [width, this.rows];
-    const ctx = this.image.getContext("2d");
-    const pixels = ctx.createImageData(width, this.rows);
-    const table = darkMode.matches ? this.tables.dark : this.tables.light;
-    const [low, high] = this.range;
-    this.history.forEach((levels, row) => {
-      for (let i = 0; i < width; i++) {
-        const shade = Math.max(0, Math.min(255, Math.round((255 * (levels[i] - low)) / (high - low))));
-        const at = 4 * (row * width + i);
-        pixels.data.set(table[shade], at);
-        pixels.data[at + 3] = 255;
-      }
-    });
-    ctx.putImageData(pixels, 0, 0);
-    this.plot.show(this.x, [0, 1], ({ ctx: target, area }) => {
-      target.imageSmoothingEnabled = false;
-      target.drawImage(this.image, area.left, area.top, area.right - area.left, area.bottom - area.top);
-    });
+    shade(this.image, this.history[0].length, this.rows, (row, i) => this.history[row]?.[i], this.range);
+    this.plot.show(this.x, [0, 1], (plot) => placeImage(this.image, plot));
   }
+}
+
+// A strip of the colours in use, weakest first.
+export function drawColourScale(canvas) {
+  shade(canvas, 256, 1, (_row, i) => i, [0, 255]);
 }

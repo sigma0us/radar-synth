@@ -48,7 +48,7 @@ def test_page_and_status():
         page = c.get("/")
         assert page.status_code == 200
         assert "text/html" in page.headers["content-type"]
-        for asset in ("app.js", "plots.js", "style.css"):
+        for asset in ("app.js", "chirp.js", "colours.js", "format.js", "plots.js", "style.css"):
             assert c.get(f"/static/{asset}").status_code == 200
         assert c.get("/api/status").json() == {"instance": "test-instance"}
 
@@ -93,9 +93,9 @@ def test_other_sites_cannot_open_the_socket():
 
 
 @pytest.fixture
-def state_dir(tmp_path, monkeypatch):
-    monkeypatch.setenv("RADAR_SYNTH_STATE_DIR", str(tmp_path))
-    yield tmp_path
+def state_dir(state_dir):
+    """The same folder, with any view started in it stopped afterwards."""
+    yield state_dir
     main(["view", "stop"])
 
 
@@ -208,14 +208,18 @@ def viewer(state_dir):
     return port
 
 
-def shown_frequency(port):
+def shown_settings(port):
     from websockets.sync.client import connect as open_socket
 
     with open_socket(f"ws://127.0.0.1:{port}/ws") as ws:
         while True:
             message = json.loads(ws.recv(timeout=5))
             if message["kind"] == "state":
-                return message["data"]["settings"]["centre_hz"]
+                return message["data"]["settings"]
+
+
+def shown_frequency(port):
+    return shown_settings(port)["centre_hz"]
 
 
 def test_tuning_the_synth_moves_a_running_view(viewer, attached, capsys):
@@ -242,9 +246,17 @@ def test_tuning_without_a_view_says_nothing_about_it(state_dir, attached, capsys
     assert json.loads(captured.out)["freq_hz"] == 5_700_000_000
 
 
-def test_a_chirp_moves_a_running_view_to_its_middle(viewer, attached):
+def test_a_chirp_switches_a_running_view_to_chirp_mode_and_a_tone_back(viewer, attached):
     chirp = ["synth", "chirp", "5.7G", "--bandwidth", "10M", "--time", "1ms"]
     assert main([*chirp, "--no-view"]) == 0
     assert shown_frequency(viewer) == 5.8e9
     assert main(chirp) == 0
-    assert shown_frequency(viewer) == 5.705e9
+    settings = shown_settings(viewer)
+    assert settings["mode"] == "chirp"
+    assert settings["centre_hz"] == 5.705e9
+    assert settings["chirp"]["start_hz"] == 5.7e9
+    assert settings["chirp"]["bandwidth_hz"] == pytest.approx(10e6, abs=1e3)
+    assert settings["chirp"]["time_s"] == pytest.approx(986.9e-6, abs=1e-7)
+    assert main(["synth", "freq", "5.7G"]) == 0
+    assert shown_settings(viewer)["mode"] == "cw"
+

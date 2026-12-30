@@ -56,6 +56,7 @@ class FakePluto:
         self.tone_hz, self.lost, self.rf_range, self.counts = tone_hz, lost, rf_range, counts
         self.reads = 0
         self.clock_hz = 39_999_890
+        self.max_bandwidth_hz = 56e6
 
     def configure(self, lo_hz, raw_rate, gain_db):
         self.lo, self.rate = round(lo_hz), raw_rate
@@ -130,3 +131,54 @@ def test_a_strong_signal_on_that_harmonic_is_still_the_synth():
 def test_a_long_wide_capture_is_refused_rather_than_losing_samples():
     with pytest.raises(TuneError, match="at most"):
         PlutoReceiver(FakePluto()).capture(5.8e9, 8e6, 1, 20)
+
+
+class ShortBlocks(FakePluto):
+    """Reports lost samples whenever it is read, as a Pluto does between blocks at high rates."""
+
+    def read(self, count):
+        self.count = count
+        return super().read(count)[0], True
+
+
+def test_a_burst_is_wide_and_ignores_losses_between_blocks():
+    device = ShortBlocks(tone_hz=5.8e9 + 7e6)
+    cap = PlutoReceiver(device).burst(5.8e9, 20e6, 1e-3, 20)
+    assert device.rate == 40e6
+    assert cap.rate == 20e6
+    assert len(cap.iq) >= 20_000
+    assert device.reads == 1
+    _, track = dsp.frequency_track(cap.iq, cap.rate, 1e-3)
+    assert cap.freq_hz + track.mean() == pytest.approx(5.8e9 + 7e6, abs=100)
+    assert dsp.find_carrier(cap.iq, cap.rate).level_dbfs == pytest.approx(
+        20 * np.log10(500 / 2048), abs=1
+    )
+
+
+def test_a_burst_must_fit_one_block():
+    rx = PlutoReceiver(FakePluto())
+    with pytest.raises(TuneError, match="at most"):
+        rx.burst(5.8e9, 20e6, 0.05, 20)
+    with pytest.raises(TuneError, match="20 MS/s"):
+        rx.burst(5.8e9, 30e6, 1e-3, 20)
+
+
+def test_a_short_burst_still_fills_a_block_the_radio_can_deliver():
+    device = ShortBlocks()
+    PlutoReceiver(device).burst(5.8e9, 20e6, 10e-6, 20)
+    assert device.count >= 16384
+
+
+def test_an_unmodified_pluto_offers_narrower_bursts():
+    device = FakePluto()
+    device.max_bandwidth_hz = 20e6
+    assert PlutoReceiver(device).spec.max_burst_rate_hz == 10e6
+
+
+@pytest.mark.parametrize("freq", [75e6, 5.995e9])
+def test_a_burst_at_the_edge_of_the_range_keeps_the_receiver_in_it(freq):
+    device = ShortBlocks(tone_hz=freq + 3e6)
+    cap = PlutoReceiver(device).burst(freq, 20e6, 1e-3, 20)
+    assert 70e6 <= device.lo <= 6e9
+    assert abs(device.lo - freq) == 10e6
+    assert dsp.find_carrier(cap.iq, cap.rate).freq_hz == pytest.approx(3e6, abs=2e3)

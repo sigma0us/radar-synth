@@ -5,7 +5,7 @@ import argparse
 
 from radar_synth.analysis import measure, selftest
 from radar_synth.commands.devices import open_receiver
-from radar_synth.commands.options import Commands, frequency, radio_options
+from radar_synth.commands.options import Commands, add_command, frequency, radio_options
 
 SELFTEST_FREQ_HZ = 5.8e9
 WARM_UP_S = 0.02
@@ -17,18 +17,21 @@ def add_parser(commands: Commands) -> None:
     Args:
         commands: The program's subcommands.
     """
-    group = commands.add_parser("radio", help="inspect and test the Pluto or B200")
+    group = commands.add_parser("radio", help="inspect and test the Pluto or B200",
+                                description="Inspect and test the Pluto or B200.")
     actions = group.add_subparsers(dest="action", required=True)
-    p = actions.add_parser("info", parents=[radio_options()], help="show the radio and its sensors")
+    p = add_command(actions, "info", "show the radio, its range and its sensors",
+                    "radar-synth radio info\nradar-synth radio info --radio b200",
+                    [radio_options()])
     p.set_defaults(run=info, uses_radio=True)
 
-    p = actions.add_parser(
-        "selftest",
-        help="test the Pluto and cabling with its own transmitter",
-        description="Transmits at low power from the Pluto's TX port. Disconnect the synth and "
-                    "cable TX to RX through 20 to 30 dB of attenuation first.",
-    )
-    p.add_argument("freq", type=frequency, nargs="?", default=SELFTEST_FREQ_HZ)
+    p = add_command(
+        actions, "selftest", "test the Pluto and cabling with its own transmitter\n\n"
+        "Transmits at low power from the Pluto's TX port. Disconnect the synth and cable TX to RX "
+        "through 20 to 30 dB of attenuation first. Refit 40 dB before connecting the synth again.",
+        "radar-synth radio selftest\n\nExit codes: 0 pass, 1 fail, 2 could not run.")
+    p.add_argument("freq", type=frequency, nargs="?", default=SELFTEST_FREQ_HZ,
+                   help="where to test (default: 5.8G)")
     p.add_argument("--uri", default="usb:", help="Pluto address (default: the one on USB)")
     p.set_defaults(run=run_selftest, uses_radio=True)
 

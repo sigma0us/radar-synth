@@ -6,6 +6,7 @@ from itertools import pairwise
 import pytest
 
 from radar_synth import cli
+from radar_synth.commands import options
 from radar_synth.synth import control as synth
 from radar_synth.synth.chirp import ChirpRequest, plan_chirp
 from radar_synth.synth.micropython import MicroPython
@@ -237,3 +238,8 @@ def test_an_impossible_chirp_says_why(capsys):
     words = ["synth", "chirp", "5.8G", "--bandwidth", "20M", "--time", "1ms", "--sim"]
     assert cli.main(words) == 2
     assert "10 MHz" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(("text", "seconds"), [("100us", 100e-6), ("1ms", 1e-3), ("0.1ms", 1e-4)])
+def test_a_time_at_the_limit_is_read_exactly(text, seconds):
+    assert options.duration(text) == seconds
