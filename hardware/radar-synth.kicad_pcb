@@ -9215,7 +9215,7 @@
 			(uuid "d1702046-5587-403d-989e-24fd62fe5f19")
 		)
 		(embedded_fonts no)
-		(model "/Users/alan/Documents/repo/sigma0/libraries/sigma0-kicad-libraries/3dmodels/sigma0_Module.3dshapes/XIAO-ESP32S3 v2.step"
+		(model "${KIPRJMOD}/lib/3dmodel/XIAO-ESP32S3.step"
 			(offset
 				(xyz -1.778 -6.223 0)
 			)

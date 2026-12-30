@@ -76,20 +76,7 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [
-        [
-          "shorting_items|149430000|76230000|14e1de13-cb49-41f5-8515-89d9a9454600|563ba2a8-7ec2-4726-bf5b-2a34560c00c9",
-          ""
-        ],
-        [
-          "shorting_items|149430000|76230000|14e1de13-cb49-41f5-8515-89d9a9454600|7cb32af0-58b9-4122-aeda-022d53e5e496",
-          ""
-        ],
-        [
-          "shorting_items|151990000|76420000|de9defb3-f9aa-44bb-801a-4d44846cf6c1|ea7a4b97-9a46-4ae0-b119-132be4bdf5b2",
-          ""
-        ]
-      ],
+      "drc_exclusions": [],
       "meta": {
         "version": 2
       },
