@@ -270,9 +270,13 @@ For `measure chirp`:
 - The last 3% of each sweep is not judged, so a sweep that stops slightly short can pass.
 - A 100 kHz sweep with `--average 1` may read as marginal from noise alone.
 - Averaging hides a fault that happens in only one sweep.
-- On 2026-12-31 a working board passed with 1 and 10 MHz sawtooths of about 1 ms at 5.8 GHz: sweep time
-  within 3 ns, rate within 0.01%, at most 0.014% off the line, and settled within 16 us. Triangles, faster
-  or wider sweeps and faulty chirps have been tried only in simulation.
+- The level across the sweep includes the receiver's own slope, about 2.3 dB over 10 MHz on the Pluto.
+  That is taken out only when at least three whole captures are joined, so not at 30 MHz.
+- A sawtooth's start reads high by about 0.4 us of sweep: 40 kHz, or 7 ppm, at 100 MHz/ms.
+- On 2026-12-31 a working board passed at 5.8 GHz with 1 and 10 MHz sawtooths and triangles of about 1 ms,
+  and with 10 MHz in 100 us: sweep time within 6 ns, rate within 0.01%, at most 0.014% off the line, and
+  settled within 16 us. A 30 MHz sawtooth was INCONCLUSIVE with nothing wrong, the best it can get. Sweeps
+  that pause to recalibrate, and faulty chirps, have been tried only in simulation.
 
 For the others:
 

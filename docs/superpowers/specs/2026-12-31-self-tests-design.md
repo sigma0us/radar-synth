@@ -179,20 +179,31 @@ Then on the board, **asking first**:
 - Used all 6 VCO cores, with bands from 42 to 180.
 - Lock detect dropped when the reference stopped, which the datasheet does not promise.
 
-`measure chirp` passed on two sawtooths centred on 5.8 GHz, averaging 64 and 25 sweeps:
+`measure chirp` passed on five sweeps centred on 5.8 GHz. A sixth, 30 MHz wide, was inconclusive with
+nothing wrong found, the best it can get:
 
-| Check | 1 MHz in 1118 us | 10 MHz in 987 us | Limit |
-|---|---|---|---|
-| start | +2.62 ppm | +3.22 ppm | 86.5 ppm |
-| sweep time | -3 ns | -2 ns | 197 and 185 ns |
-| rate | +0.01% | +0.00% | 0.5% |
-| straightness | 0.014% | 0.002% | 0.1% |
-| settling | 16 us | 15 us | 30 us |
+| Sweep | Start | Sweep time | Rate | Straightness | Settling | Averaged |
+|---|---|---|---|---|---|---|
+| 1 MHz sawtooth, 1118 us | +15.2 kHz | -3 ns | +0.01% | 0.014% | 16 us | 64 |
+| 10 MHz sawtooth, 987 us | +18.7 kHz | -2 ns | +0.00% | 0.002% | 15 us | 25 |
+| 10 MHz sawtooth, 100 us | +55.5 kHz | +0 ns | +0.01% | 0.005% | 14 us | 64 |
+| 1 MHz triangle, 1118 us each way | +14.9 kHz | -6 ns | +0.01% | 0.009% | 0 us | 57 |
+| 10 MHz triangle, 987 us each way | +14.7 kHz | -5 ns | +0.00% | 0.002% | 0 us | 12 |
+| 30 MHz sawtooth, 997 us | - | -3 ns | +0.00% | - | - | 25 |
+| Limit | 86.5 ppm, 501 kHz | 109 to 293 ns | 0.5% | 0.1% | 30 us | |
 
-The limits were left as they are.
+The limits were left as they are. What else the sweeps showed:
+
+- The start of a sawtooth reads about 15 kHz high plus 0.4 us of sweep. Triangles, which are timed from
+  their turns, show only the 15 kHz. So the rest is probably how the jump back is timed, not a frequency
+  error. It is at most 40 kHz, or 7 ppm, at the fastest rate that one capture can hold.
+- 0 us of settling means that a triangle's turns stayed within 0.5% of the bandwidth. Each point is
+  averaged over 1% of the sweep, which could hide a shorter error.
+- The level rises by about 2.3 dB across 10 MHz. In the 30 MHz sweep that repeats in every capture, so it
+  is the receiver's. It is taken out only when at least three whole captures are joined.
 
 Still to do, asking first: confirm with the radio that RF is off during the self-test; run it on the
-board with the missing clock; measure triangles, and sweeps that are faster or wider; and compare the
+board with the missing clock; measure sweeps wide enough to pause for recalibration; and compare the
 readings with the Chirp page.
 
 ## Left out
