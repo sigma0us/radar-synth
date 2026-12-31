@@ -10,10 +10,17 @@ use <stroke-font.scad>
 // --- What to output ---
 part = "assembly";      // [assembly, exploded, base, lid, base_print, lid_print, lid_face, lid_body]
 
+// --- How it is made ---
+// fdm: filament printer at home. mjf: nylon PA12 from a print service, one color,
+// no supports, parts within 0.3 mm. Nothing that touches the board differs.
+process = "fdm";        // [fdm, mjf]
+mjf = process == "mjf";
+
 // --- Colors (preview only, see README for the filament swap) ---
 face_color = "#0C65A7"; // first layers of the lid
 lid_color = "#F5F8FA";  // rest of the lid, shows through the logo and labels
 base_color = "#0C65A7";
+nylon_color = "#6E7073";
 
 // --- Print ---
 layer = 0.2;            // match the slicer: mating faces land on whole layers
@@ -45,12 +52,13 @@ board_gap = 0.5;        // [mm] board edge to wall, per side
 under_gap = 1;          // [mm] below J6, at least
 usb_plug = [13.2, 7.5]; // [mm] window for the USB cable's plug body
 lap_h = 1.6;
-lap_t = 1.2;
-seam_gap = 0.2;         // at least; the lid clamps the board, not the rim
+lap_t = mjf ? 1.1 : 1.2;
+lap_wall_min = mjf ? 1.0 : min_wall;
+seam_gap = mjf ? 0.5 : 0.2;         // at least; the lid clamps the board, not the rim
 
 // --- M2.5 x 12 socket head screws, M2.5 hex nuts ---
 screw_len = 12;
-screw_d = 2.9;          // free fit for M2.5
+screw_d = mjf ? 3.0 : 2.9;   // free fit for M2.5
 head_d = 5.0;           // 4.5 head
 head_depth = 4.4;       // recess from the lid face to under the head
 nut_af = 5.0;
@@ -73,9 +81,11 @@ logo_h = 17.5;
 logo_pos = [0, -17.6];
 title = [4.4, 2.2];     // letter height, width between stroke centers
 label = [4, 1.9];
-mark_d = 5.6;           // [mm] rings around the button holes
-mark_line = 0.7;
-mark_tie = 0.8;         // [mm] two gaps in each ring, so its middle does not print loose
+mark_d = mjf ? 5.8 : 5.6;           // [mm] rings around the button holes
+mark_line = mjf ? 0.8 : 0.7;
+mark_tie = mjf ? 0 : 0.8;         // [mm] two gaps in each ring, so its middle does not print loose
+text_line = mjf ? 0.8 : 0.65;   // [mm] groove width of the labels
+text_tie = mjf ? 0 : 0.7;       // [mm] stencil gaps, only needed on a print bed
 text_edge = 3;          // [mm] labels to the lid edge
 
 $fn = 64;
@@ -88,7 +98,8 @@ outer_r = inner_r + wall;
 // Heights count in whole layers from the bed face of each part, and the board
 // seats (z = 0 in the base, z = board[2] in the lid) are whole layers too.
 function layers_up(h) = ceil(h/layer - eps) * layer;
-skin = skin_layers * layer;     // also the skin and the logo depth
+skin = skin_layers * layer;     // also the edge chamfer
+art_depth = mjf ? 0.8 : skin;   // logo and labels
 window_top = usb_z + usb_plug[1]/2;
 z_bot = -layers_up(floor_t + under_gap - j6_bottom);
 z_top = board[2] + layers_up(window_top + 0.5 + lid_t - board[2]);
@@ -99,16 +110,18 @@ lid_rim = z_top - layers_up(z_top - split - seam_gap) + layer;
 lap_top = split + lap_h;
 nut_seat = z_bot + nut_pocket;
 head_seat = z_top - head_depth;
-lap_gap = fit_clearance("loose") / 2;
-nut_pocket_af = nut_af + fit_clearance("close");   // holds the nut while you assemble
+lap_gap = mjf ? 0.35 : fit_clearance("loose") / 2;   // per side
+nut_pocket_af = nut_af + (mjf ? 0.3 : fit_clearance("close"));   // holds the nut while you assemble
 sma_slot = sma_body + 0.64;
 relief_x = inner[0]/2 + lap_t + lap_gap/2;   // inside the lap gap, never on a lap face
 post_step = lid_rim + 0.3;   // above the rim, never on its plane
 screw_tip = head_seat - screw_len;
 
 assert(wall >= 2*lap_t + lap_gap - eps, "wall too thin for the lap joint");
-assert(lap_t >= min_wall, "lap below minimum wall");
-assert((mark_d - button_d)/2 - mark_line >= 0.84, "solid ring at the button hole too thin to print");
+assert(process == "fdm" || process == "mjf", "process must be fdm or mjf");
+assert(lap_t >= lap_wall_min && wall - lap_t - lap_gap >= lap_wall_min - eps, "lap below minimum wall");
+assert(lid_t - art_depth >= 1.2 - eps, "lid too thin under the logo");
+assert((mark_d - button_d)/2 - mark_line >= 0.84 - eps, "solid ring at the button hole too thin to print");
 assert(floor_top + end_vent_h <= -2*layer, "end vents reach the board");
 assert((vent_count - 1)/2 * vent_pitch + vent[0]/2 + min_wall <= hole_pos[0] - post_r, "end vents reach the posts");
 assert(ceiling > usb_top, "lid hits the USB shell");
@@ -127,7 +140,7 @@ else if (part == "lid_body") lid_body();
 else if (part == "base_print") translate([0, 0, -z_bot]) base();
 else if (part == "lid_print") translate([0, 0, z_top]) rotate([180, 0, 0]) lid();
 else {
-    color(base_color) base();
+    color(mjf ? nylon_color : base_color) base();
     translate([0, 0, part == "exploded" ? 25 : 0]) lid_in_color();
 }
 
@@ -186,7 +199,7 @@ module lid() {
             translate([p[0], p[1], 0]) cylinder(d = button_d, h = 50);
         translate([led_pos[0], led_pos[1], 0]) cylinder(d = led_d, h = 50);
         vents();
-        translate([0, 0, z_top - skin]) linear_extrude(skin + 1) { logo(); labels(); button_marks(); }
+        translate([0, 0, z_top - art_depth]) linear_extrude(art_depth + 1) { logo(); labels(); button_marks(); }
     }
 }
 
@@ -245,18 +258,21 @@ module ring() {
     difference() {
         circle(d = mark_d);
         circle(d = mark_d - 2*mark_line);
-        square([mark_tie, mark_d + 1], center = true);
+        if (mark_tie > 0) square([mark_tie, mark_d + 1], center = true);
     }
 }
 
 module lid_text(txt, pos, size, halign) {
-    translate(pos) stroke_text(txt, size[0], size[1], halign = halign);
+    translate(pos) stroke_text(txt, size[0], size[1], stroke = text_line, tie = text_tie, halign = halign);
 }
 
 // The lid split where the filament changes.
 module lid_in_color() {
-    color(face_color) lid_face();
-    color(lid_color) lid_body();
+    if (mjf) color(nylon_color) lid();
+    else {
+        color(face_color) lid_face();
+        color(lid_color) lid_body();
+    }
 }
 
 module lid_face() { intersection() { lid(); face_slab(); } }
@@ -307,8 +323,9 @@ module hex(h, flare = 0) {
 }
 
 // Two one-layer steps that let a hole print above a wider pocket without support.
+// Nylon powder needs none, so its nut and screw seats stay flat.
 module bridge_steps(z, dir) {
-    translate([0, 0, z]) scale([1, 1, dir]) {
+    if (!mjf) translate([0, 0, z]) scale([1, 1, dir]) {
         translate([0, 0, -eps]) intersection() {
             children();
             translate([-10, -screw_d/2, 0]) cube([20, screw_d, layer + eps]);

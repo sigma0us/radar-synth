@@ -23,6 +23,26 @@ RadarFlow blue (`#0C65A7`) and white, with one filament change:
 
 `face_color`, `lid_color` and `base_color` only change the preview.
 
+## Order in nylon
+
+`stl/nylon/base.stl` and `stl/nylon/lid.stl` are for a print service such as JLC3DP: plain **PA12, MJF**. One base and one lid
+per module. Order one set and try it before the rest.
+
+- Same outside size and board fit as the home-print version. These parts differ:
+
+| | Home print | Nylon |
+|---|---|---|
+| Gap between lid and base, per side | 0.2 mm | 0.35 mm |
+| Seam between the halves (at least) | 0.2 mm | 0.5 mm |
+| Logo and label depth | 0.6 mm | 0.8 mm |
+| Label and ring line width | 0.65 and 0.7 mm | 0.8 mm |
+| Screw hole, nut pocket | 2.9, 5.25 mm | 3.0, 5.3 mm |
+
+- The sizes follow JLC3DP's published limits: 0.3 mm tolerance, 1.0 mm walls, 0.8 mm grooves. In the model the lid
+  still fits with a 0.3 mm shift in any direction. No nylon part has been made or measured.
+- The parts are one color. Do not choose a carbon-filled or metal-filled grade: it can detune or block the RF side.
+- The nuts may sit loose. A drop of glue holds them while you assemble.
+
 ## Assemble
 
 Four M2.5 x 12 socket head screws and four M2.5 hex nuts.
@@ -30,7 +50,7 @@ Four M2.5 x 12 socket head screws and four M2.5 hex nuts.
 1. Press the nuts into the pockets under the base. They should stay in when you turn it over.
 2. Lower the board into the base. The connectors drop into their notches.
 3. Fit the lid and drive the screws from the top. The lid clamps the board at its four corners and
-   leaves a 0.3 mm gap at the seam by design.
+   leaves a small gap at the seam by design (0.3 mm for the home print).
 
 ## Design
 
@@ -66,5 +86,7 @@ Four M2.5 x 12 socket head screws and four M2.5 hex nuts.
 openscad --backend=manifold --export-format binstl -D 'part="base_print"' -D '$fn=96' -o stl/base.stl radar-synth-enclosure.scad
 openscad --backend=manifold --export-format binstl -D 'part="lid_print"' -D '$fn=96' -o stl/lid.stl radar-synth-enclosure.scad
 ```
+
+For nylon, add `-D 'process="mjf"'` and write to `stl/nylon/`.
 
 `printable-lib.scad` and `printer-profile.scad` are copies from the `sigma0-openscad-cad` skill.
