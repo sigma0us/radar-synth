@@ -75,6 +75,7 @@ title = [4.4, 2.2];     // letter height, width between stroke centers
 label = [4, 1.9];
 mark_d = 5.6;           // [mm] rings around the button holes
 mark_line = 0.7;
+mark_tie = 0.8;         // [mm] two gaps in each ring, so its middle does not print loose
 text_edge = 3;          // [mm] labels to the lid edge
 
 $fn = 64;
@@ -244,6 +245,7 @@ module ring() {
     difference() {
         circle(d = mark_d);
         circle(d = mark_d - 2*mark_line);
+        square([mark_tie, mark_d + 1], center = true);
     }
 }
 

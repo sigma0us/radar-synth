@@ -45,6 +45,8 @@ Four M2.5 x 12 socket head screws and four M2.5 hex nuts.
 - The logo is the unchanged single-color mark from `radar-flow/apps/www/public/brand`.
 - The labels use `stroke-font.scad` because the insides of A, B and R in a normal font were too
   thin for the slicer to print.
+- The small gaps in A, B, R and the button rings are deliberate. They join the blue inside each shape
+  to the rest of the first layer, so no small piece can come loose from the bed.
 - **There is no RF shielding.** The plastic is transparent at these frequencies.
 
 ## Check on the first print
