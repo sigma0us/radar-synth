@@ -6,10 +6,11 @@ import textwrap
 from collections.abc import Sequence
 from decimal import Decimal, InvalidOperation
 
+from radar_synth.analysis.measure import Verdict
 from radar_synth.commands.devices import RECOMMENDED_ATTEN_DB
 from radar_synth.radio.base import SPECS
 from radar_synth.radio.sim import SimReceiver
-from radar_synth.synth.chirp import MAX_OUTPUT_HZ, MIN_OUTPUT_HZ
+from radar_synth.synth.chirp import MAX_OUTPUT_HZ, MIN_OUTPUT_HZ, Chirp
 
 SECONDS = {"ms": Decimal("1e-3"), "us": Decimal("1e-6"), "s": Decimal(1)}
 SCALES = {"k": 1_000, "M": 1_000_000, "G": 1_000_000_000}
@@ -18,6 +19,7 @@ HELP_WIDTH = 80
 
 LOCK_EXIT_CODES = "Exit codes: 0 locked, 1 not locked, 2 could not run."
 VERDICT_EXIT_CODES = "Exit codes: 0 pass, 1 fail, 2 could not run, 3 marginal or inconclusive."
+EXIT_CODES = {Verdict.PASS: 0, Verdict.FAIL: 1, Verdict.WARN: 3, Verdict.INCONCLUSIVE: 3}
 
 type Commands = argparse._SubParsersAction[argparse.ArgumentParser]
 
@@ -106,6 +108,22 @@ def sweep_rate(text: str) -> float:
     return float(rate / SECONDS[unit])
 
 
+def count(text: str) -> int:
+    """Read a whole number above zero."""
+    if not text.isdecimal() or not int(text):
+        raise argparse.ArgumentTypeError("must be a whole number above zero")
+    return int(text)
+
+
+def describe_chirp(chirp: Chirp) -> str:
+    """Say in one line what the chip sweeps."""
+    shape = "triangle, each way" if chirp.triangle else "sawtooth,"
+    pauses = (f", recalibrating every {chirp.recalibrate_hz / 1e6:.4g} MHz"
+              if chirp.recalibrate_hz else "")
+    return (f"Chirp {chirp.start_hz / 1e6:.6f} to {chirp.stop_hz / 1e6:.6f} MHz, {shape} "
+            f"{chirp.time_s * 1e6:.2f} us, {chirp.rate_hz_per_s / 1e9:.3f} MHz/ms{pauses}")
+
+
 def positive(text: str) -> float:
     """Read a finite number above zero."""
     value = float(text)
@@ -136,12 +154,19 @@ def board_options() -> argparse.ArgumentParser:
     return options
 
 
-def radio_options() -> argparse.ArgumentParser:
-    """Options that choose the radio."""
+def radio_options(sim_modes: Sequence[str] = SimReceiver.MODES) -> argparse.ArgumentParser:
+    """Options that choose the radio.
+
+    Args:
+        sim_modes: The conditions of the synth that can be simulated.
+
+    Returns:
+        A parser to use as a parent.
+    """
     options = argparse.ArgumentParser(add_help=False)
     options.add_argument("--radio", choices=SPECS, default="pluto",
                          help="which radio to use (default: pluto)")
-    options.add_argument("--sim", choices=SimReceiver.MODES,
+    options.add_argument("--sim", choices=sim_modes,
                          help="simulate a synth in this condition, with no hardware")
     options.add_argument("--uri", help="Pluto address (default: the one on USB)")
     options.add_argument("--serial", help="B200 serial number, if several are attached")
@@ -150,9 +175,16 @@ def radio_options() -> argparse.ArgumentParser:
     return options
 
 
-def receive_options() -> argparse.ArgumentParser:
-    """Options for receiving from the synth with a radio."""
-    options = argparse.ArgumentParser(add_help=False, parents=[radio_options()])
+def receive_options(sim_modes: Sequence[str] = SimReceiver.MODES) -> argparse.ArgumentParser:
+    """Options for receiving from the synth with a radio.
+
+    Args:
+        sim_modes: The conditions of the synth that can be simulated.
+
+    Returns:
+        A parser to use as a parent.
+    """
+    options = argparse.ArgumentParser(add_help=False, parents=[radio_options(sim_modes)])
     options.add_argument("--atten", type=positive, metavar="DB",
                          help="attenuation fitted between synth and radio, in dB; "
                               f"{RECOMMENDED_ATTEN_DB} recommended")

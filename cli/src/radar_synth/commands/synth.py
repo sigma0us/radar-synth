@@ -10,16 +10,20 @@ from dataclasses import asdict
 
 from radar_synth.commands.devices import open_synth
 from radar_synth.commands.options import (
+    EXIT_CODES,
     LOCK_EXIT_CODES,
+    VERDICT_EXIT_CODES,
     Commands,
     add_command,
     bandwidth,
     board_options,
+    describe_chirp,
     duration,
     sweep_rate,
     synth_frequency,
 )
-from radar_synth.synth.chirp import Chirp, ChirpRequest
+from radar_synth.synth import selftest
+from radar_synth.synth.chirp import ChirpRequest
 from radar_synth.synth.control import LAST_REGISTER, MAX_POWER, State, Synth
 from radar_synth.synth.sim import SimBoard
 from radar_synth.view import daemon
@@ -120,6 +124,13 @@ def add_parser(commands: Commands) -> None:
                 f"radar-synth synth on\n\n{LOCK_EXIT_CODES}", [board])
     add_command(actions, "off", "turn output A off",
                 f"radar-synth synth off\n\n{LOCK_EXIT_CODES}", [board])
+    add_command(
+        actions, "selftest", "test the board over USB, with RF off\n\n"
+        "It checks the registers, the reference, that the PLL locks from 3.2 to 6.4 GHz, and that "
+        "losing lock shows. Both outputs are off until it returns to the earlier frequency; then "
+        "J4 transmits again if it did before. It does not need the radio.",
+        f"radar-synth synth selftest\nradar-synth synth selftest --json\n\n{VERDICT_EXIT_CODES}",
+        [board])
     p = add_command(
         actions, "registers", "read registers from the chip; this interrupts lock briefly\n\n"
         "A running chirp is not interrupted.",
@@ -154,17 +165,9 @@ def _apply(synth: Synth, args: argparse.Namespace) -> State:
             return synth.status()
 
 
-def _describe_chirp(chirp: Chirp) -> str:
-    shape = "triangle, each way" if chirp.triangle else "sawtooth,"
-    pauses = (f", recalibrating every {chirp.recalibrate_hz / 1e6:.4g} MHz"
-              if chirp.recalibrate_hz else "")
-    return (f"Chirp {chirp.start_hz / 1e6:.6f} to {chirp.stop_hz / 1e6:.6f} MHz, {shape} "
-            f"{chirp.time_s * 1e6:.2f} us, {chirp.rate_hz_per_s / 1e9:.3f} MHz/ms{pauses}")
-
-
 def _describe(state: State) -> str:
     lock = "locked" if state.locked else "NOT locked"
-    signal = _describe_chirp(state.chirp) if state.chirp else f"{state.freq_hz / 1e6:.6f} MHz"
+    signal = describe_chirp(state.chirp) if state.chirp else f"{state.freq_hz / 1e6:.6f} MHz"
     text = (f"{signal}, {lock}, power code {state.power}, "
             f"output A {'on' if state.output_a else 'off'}")
     return f"{text}, output B on" if state.output_b else text
@@ -189,6 +192,32 @@ def _move_view(state: State) -> None:
         print(f"Live view moved to {shown}", file=sys.stderr)
 
 
+def _selftest(args: argparse.Namespace) -> int:
+    with _open(args) as synth:
+        try:
+            report = selftest.run(synth)
+        except KeyboardInterrupt:
+            print(f"\nInterrupted. {selftest.RF_UNKNOWN}", file=sys.stderr)
+            raise
+    if args.json:
+        print(json.dumps({
+            "verdict": report.verdict,
+            "checks": [vars(check) for check in report.checks],
+            "hint": report.hint,
+            "points": [asdict(point) for point in report.points],
+            "state": asdict(report.state) if report.state else None,
+        }, indent=2))
+        return EXIT_CODES[report.verdict]
+    for check in report.checks:
+        print(f"  {check.verdict:<13}{check.name:<16}{check.detail}")
+    if report.hint:
+        print(report.hint)
+    print(selftest.NOT_TESTED)
+    ending = f"back at {_describe(report.state)}" if report.state else "stopped without tuning"
+    print(f"{report.verdict}: {ending}")
+    return EXIT_CODES[report.verdict]
+
+
 def run(args: argparse.Namespace) -> int:
     """Carry out a ``synth`` command.
 
@@ -196,8 +225,11 @@ def run(args: argparse.Namespace) -> int:
         args: The parsed command line.
 
     Returns:
-        The exit code: 0 if the PLL is locked afterwards, otherwise 1.
+        The exit code: 0 if the PLL is locked afterwards, otherwise 1. ``selftest`` returns those
+        of a verdict.
     """
+    if args.action == "selftest":
+        return _selftest(args)
     values: dict[int, int] = {}
     with _open(args) as synth:
         if args.action == "registers":

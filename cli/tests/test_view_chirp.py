@@ -7,6 +7,7 @@ import numpy as np
 import pytest
 from pydantic import ValidationError
 
+from radar_synth.analysis import chirp_capture
 from radar_synth.radio.base import B200, PLUTO
 from radar_synth.radio.sim import SimReceiver
 from radar_synth.synth.chirp import Chirp
@@ -43,12 +44,13 @@ def levels(picture):
     ("bandwidth", "rate"), [(0.5e6, 2e6), (1e6, 4e6), (3e6, 8e6), (10e6, 20e6)]
 )
 def test_the_capture_is_wide_enough_for_the_sweep_and_what_lies_beside_it(bandwidth, rate):
-    assert chirps.rate_for(PLUTO, ChirpSettings(**CHIRP | {"bandwidth_hz": bandwidth})) == rate
+    chirp = ChirpSettings(**CHIRP | {"bandwidth_hz": bandwidth}).expected()
+    assert chirp_capture.rate_for(PLUTO, chirp) == rate
 
 
 def test_a_sweep_too_wide_for_the_radio_is_refused_with_its_limit():
     with pytest.raises(ValueError, match="USRP B200 can show sweeps up to 3.8 MHz"):
-        chirps.rate_for(B200, ChirpSettings(**CHIRP))
+        chirp_capture.rate_for(B200, ChirpSettings(**CHIRP).expected())
 
 
 @pytest.mark.parametrize("triangle", [False, True])
@@ -204,10 +206,11 @@ def test_the_first_capture_is_averaged_too():
 @pytest.mark.parametrize(("bandwidth", "time_s"), [(1e6, 100e-6), (1e6, 4e-3), (3e6, 1.3e-3)])
 @pytest.mark.parametrize("sweeps_wanted", [1, 64])
 def test_a_capture_never_exceeds_the_radios_memory(spec, bandwidth, time_s, sweeps_wanted):
-    chirp = ChirpSettings(start_hz=5.7e9, bandwidth_hz=bandwidth, time_s=time_s, triangle=True)
-    count = chirps.sweeps_that_fit(spec, chirp, sweeps_wanted)
+    settings = ChirpSettings(start_hz=5.7e9, bandwidth_hz=bandwidth, time_s=time_s, triangle=True)
+    chirp = settings.expected()
+    count = chirp_capture.sweeps_that_fit(spec, chirp, sweeps_wanted)
     assert 1 <= count <= sweeps_wanted
-    samples = chirps.seconds_for(chirp, count) * chirps.rate_for(spec, chirp)
+    samples = chirp_capture.seconds_for(chirp, count) * chirp_capture.rate_for(spec, chirp)
     assert samples <= spec.max_burst_samples
 
 

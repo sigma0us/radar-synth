@@ -6,7 +6,7 @@ cannot leave an output on without lock. Register layouts are from the datasheet,
 
 import json
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 from typing import Protocol
 
@@ -91,6 +91,23 @@ print(json.dumps([[n, v] for n, v in pll.read_registers({wanted}).items()]))
 if not _settles():
     _outputs(0xC0)
 """
+SILENCE = """
+_outputs(0xC0)
+print(json.dumps([pll.registers[44], pll.read_registers([44])[44]]))
+"""
+# The lock pin may be stuck, so the tuning voltage must agree. Switching between them recalibrates.
+RESTORE = """
+_outputs(0xC0)
+_tune({freq_hz})
+pin = pll.wait_for_lock()
+pll.enable_readback()
+voltage = pll.wait_for_lock()
+pll.disable_readback()
+agreed = pin and voltage and pll.wait_for_lock()
+if agreed:
+    _outputs({off})
+print(json.dumps(agreed))
+"""
 
 
 class Python(Protocol):
@@ -151,7 +168,7 @@ class Synth:
 
     def status(self) -> State:
         """Read the state from the lock pin and the driver, without disturbing the signal."""
-        return self._run("")[1]
+        return self.run("")[1]
 
     def tune(self, freq_hz: int) -> State:
         """Change frequency with both outputs off, restoring them only once locked.
@@ -167,7 +184,7 @@ class Synth:
         """
         if not MIN_OUTPUT_HZ <= freq_hz <= MAX_OUTPUT_HZ:
             raise ValueError("the synth covers 12.5 MHz to 6.4 GHz")
-        return self._run(TUNE.format(freq_hz=freq_hz))[1]
+        return self.run(TUNE.format(freq_hz=freq_hz))[1]
 
     def chirp(self, request: ChirpRequest) -> State:
         """Sweep repeatedly, with both outputs off until the start frequency has locked.
@@ -182,17 +199,17 @@ class Synth:
             ValueError: If the LMX2572 cannot do it.
         """
         plan = plan_chirp(request)
-        return self._run(CHIRP.format(start_hz=plan.start_hz, registers=plan.registers))[1]
+        return self.run(CHIRP.format(start_hz=plan.start_hz, registers=plan.registers))[1]
 
     def set_power(self, power: int) -> State:
         """Set output A's power code, 0 to 63, without switching it on or off."""
         if not 0 <= power <= MAX_POWER:
             raise ValueError(f"the power code is 0 to {MAX_POWER}")
-        return self._run(POWER.format(power=power))[1]
+        return self.run(POWER.format(power=power))[1]
 
     def set_output(self, on: bool) -> State:
         """Switch output A. It stays off if the PLL is not locked."""
-        return self._run(OUTPUT_ON if on else OUTPUT_OFF)[1]
+        return self.run(OUTPUT_ON if on else OUTPUT_OFF)[1]
 
     def registers(self, wanted: Iterable[int]) -> tuple[dict[int, int], State]:
         """Read registers from the chip.
@@ -205,11 +222,48 @@ class Synth:
         Returns:
             Values by register number, and the state afterwards.
         """
-        lines, state = self._run(READ.format(wanted=list(wanted)))
+        lines, state = self.run(READ.format(wanted=list(wanted)))
         return dict(sorted(json.loads(lines[0]))), state
 
-    def _run(self, command: str) -> tuple[list[str], State]:
-        """Run a command and return the lines it printed, then the state it left."""
+    def silence(self) -> tuple[int, int]:
+        """Switch both outputs off, then read R44 back from the chip.
+
+        Reading interrupts lock for a moment.
+
+        Returns:
+            What was written to R44, and what the chip holds. The outputs are off for certain only
+            if these are the same.
+        """
+        lines, _ = self.run(SILENCE)
+        wrote, held = json.loads(lines[0])
+        return wrote, held
+
+    def restore(self, before: State) -> State:
+        """Return to an earlier steady tone, with the outputs that were on, once locked.
+
+        Args:
+            before: From ``status``. The power code is not changed.
+
+        Returns:
+            The state afterwards. Locked means by both the lock pin and the tuning voltage, and
+            unless it is, both outputs are off.
+        """
+        off = R44_OUTA_OFF * (not before.output_a) | R44_OUTB_OFF * (not before.output_b)
+        lines, state = self.run(RESTORE.format(freq_hz=before.freq_hz, off=off))
+        return replace(state, locked=state.locked and json.loads(lines[0]))
+
+    def run(self, command: str) -> tuple[list[str], State]:
+        """Run a script on the board.
+
+        Args:
+            command: MicroPython source, which may use ``HELPERS``.
+
+        Returns:
+            The lines it printed, and the state it left.
+
+        Raises:
+            BoardError: If the script failed, or the board does not run this firmware.
+        """
         try:
             printed = self._python.run(f"{HELPERS}\n{command}\nprint(json.dumps(_state()))\n")
         except BoardError as exc:

@@ -7,9 +7,9 @@ ADALM-PLUTO (default) or an Ettus USRP B200 to listen.
 
 | Group | Commands | Needs |
 |---|---|---|
-| `synth` | `status`, `freq`, `chirp`, `power`, `on`, `off`, `registers` | the board on USB |
+| `synth` | `status`, `freq`, `chirp`, `power`, `on`, `off`, `registers`, `selftest` | the board on USB |
 | `view` | `start`, `stop`, `status` | a radio |
-| `measure` | `check`, `steps`, `scan`, `capture`, `analyze` | a radio; `steps` also needs the board, `analyze` neither |
+| `measure` | `check`, `steps`, `chirp`, `scan`, `capture`, `analyze` | a radio; `steps` and `chirp` also need the board, `analyze` neither |
 | `radio` | `info`, `selftest` | a radio |
 
 Run `./radar-synth` from the top of the repository, or by its path from any other folder. Add
@@ -113,8 +113,43 @@ With the board on USB and running this repository's firmware:
 - A sawtooth needs about 25 us to settle after each jump back, and dips below its start for a few
   microseconds: by up to 3 MHz for a 10 MHz sweep. Keep that far from a band edge. A triangle does
   neither.
-- The live view switches to Chirp mode, and back to CW after `synth freq`. The `measure` commands
-  need a steady tone.
+- The live view switches to Chirp mode, and back to CW after `synth freq`. `measure chirp` judges a
+  chirp; the other `measure` commands need a steady tone.
+
+### Self-test
+
+```bash
+./radar-synth synth selftest
+```
+
+It tests the board over USB in a few seconds, without a radio. Both outputs are off, confirmed by
+reading the chip, until it returns to the earlier frequency. Then the outputs that were on come back,
+so whatever is connected to J4 must still be safe for that.
+
+| Check | Passes when |
+|---|---|
+| registers | R1 to R106 and R114 to R125 read back what was last written |
+| reference | the Si570 answers on its I2C bus. Not tried if the external reference on J3 is selected, or if the PLL locks without an Si570 |
+| lock range | the PLL locks at 65 points from 3.2 to 6.4 GHz, by both the lock pin and the tuning voltage |
+| lock time | the slowest takes at most 30 ms; more is marginal |
+| VCO calibration | its result follows the frequency and never sits at the end of its range |
+| loss of lock | lock detect goes low while the Si570 is switched off, and recovers. Not tried without an Si570 |
+
+- If the registers and the Si570 are fine but nothing locks or calibrates, it says that the 100 MHz
+  clock is probably missing, and where to look.
+- A board with the Crystek CCHD-575 as its reference is INCONCLUSIVE at best, because that part has no
+  I2C and cannot be switched off. An Si570 that runs but does not answer looks the same. This has been
+  tried only in simulation.
+- It does not test output power, frequency accuracy, the output dividers (so nothing below 3.2 GHz),
+  ramps or SYNC.
+- A register bit that is stuck shows only if the present settings need its other value.
+- It refuses while a chirp is running. If it stops part-way, the message says
+  whether RF is off or may be on. The outputs come back only if the lock pin and the tuning voltage agree
+  that it locked.
+- Exit codes: 0 pass, 1 fail, 2 could not run, 3 marginal or inconclusive.
+- On 2026-12-31 a working board passed every check in 6 s. Its slowest lock took 14 ms, and lock detect
+  dropped when the reference stopped. That RF is off was read from the chip, not checked with a radio, and
+  no faulty board has been tried.
 
 ## Live view in a browser
 
@@ -186,6 +221,7 @@ shows one complete sweep at a time instead of a spectrum.
 ```bash
 ./radar-synth measure check 5.8G --atten 40 --plot lock.png
 ./radar-synth measure steps 5.79G 5.8G 5.81G --atten 40
+./radar-synth measure chirp --atten 40 --plot chirp.png
 ./radar-synth measure scan 5.5G 6G --atten 40
 ./radar-synth measure capture 5.8G --atten 40 --seconds 5 -o captures/run1
 ./radar-synth measure analyze captures/run1 --plot run1.png
@@ -195,9 +231,11 @@ shows one complete sweep at a time instead of a spectrum.
   Use `--by-hand` to tune it yourself.
 - Steps must not all be multiples of 100 MHz apart. The synth leaks faint spurs at that
   spacing, so a stuck synth would seem to follow. The tool refuses such a set.
+- `chirp` judges the chirp that is already running. It asks the board over USB what that is, and
+  changes nothing there. `--average` sets how many sweeps to average (64 if they fit).
 - Let the Pluto warm up for 20 minutes before trusting drift or small frequency differences.
 - Add `--sim locked` (or `unlocked`, `wrong`, `absent`, `sdr-spur`) in place of `--atten` to try a
-  command without hardware.
+  command without hardware. `chirp` offers `locked`, `wrong` and `absent`.
 - Exit codes: 0 pass, 1 fail, 2 could not run, 3 marginal or inconclusive.
 
 ## What the results mean
@@ -211,6 +249,39 @@ shows one complete sweep at a time instead of a spectrum.
 | phase jitter | at most 5 degrees rms from 1 to 500 kHz; above 15 fails |
 | retune | the line stays put when the receiver's own LO moves |
 | steps | one ppm error explains every step to within 3 kHz |
+
+For `measure chirp`:
+
+| Check | Passes when | Fails when |
+|---|---|---|
+| start | within the same reference limits as frequency | beyond them |
+| sweep time | within the reference limits plus 100 ns | 10 times that |
+| rate | within 0.5% | over 2% |
+| straightness | at most 0.1% of the bandwidth, rms, once settled | over 0.5% |
+| settling | on its line within 30 us of the jump back, or of either turn of a triangle | over 50 us |
+
+- Between the two is marginal. The dip below the start, and the level across the sweep, are printed
+  but not judged.
+- A sweep over about 10 MHz is joined from several captures, which do not show its start, straightness
+  or settling. It can fail, but the best it can get is INCONCLUSIVE.
+- If every capture has sweeps out of step, the command blames the receiver and exits with 2. If they
+  all repeat at the same wrong interval, the synth fails. A sweep joined from several captures has no
+  such test, so samples lost there may read as a fail.
+- A fault seen in a weak signal (below -20 dBFS) at a gain you set with `--gain` is INCONCLUSIVE, because
+  it may be noise. Leave `--gain` out to have it chosen.
+- A joined sawtooth faster than 500 MHz/ms may not be found even if it is good, so that is INCONCLUSIVE.
+- The last 3% of each sweep is not judged, so a sweep that stops slightly short can pass.
+- A 100 kHz sweep with `--average 1` may read as marginal from noise alone.
+- Averaging hides a fault that happens in only one sweep.
+- The level across the sweep includes the receiver's own slope, about 2.3 dB over 10 MHz on the Pluto.
+  That is taken out only when at least three whole captures are joined, so not at 30 MHz.
+- A sawtooth's start reads high by about 0.4 us of sweep: 40 kHz, or 7 ppm, at 100 MHz/ms.
+- On 2026-12-31 a working board passed at 5.8 GHz with 1 and 10 MHz sawtooths and triangles of about 1 ms,
+  and with 10 MHz in 100 us: sweep time within 6 ns, rate within 0.01%, at most 0.014% off the line, and
+  settled within 16 us. A 30 MHz sawtooth was INCONCLUSIVE with nothing wrong, the best it can get. Sweeps
+  that pause to recalibrate, and faulty chirps, have been tried only in simulation.
+
+For the others:
 
 - A carrier alone does not show lock: an unlocked VCO can still radiate. `measure steps` is the
   strongest evidence.

@@ -103,6 +103,12 @@ class FakeLmx2572:
         self.emissions = []
         self.stuck_unlocked = False
         self.corrupt_reads = False
+        # Faults for the computer's self-test to find.
+        self.stuck_low = {}  # register -> bits that cannot be set
+        self.dead_vco_hz = set()  # where the loop does not lock
+        self.stuck_band = None
+        self.stuck_muxout = None
+        self.lock_time_ms = LOCK_TIME_MS
         self._latched = None
         self._calibrated_at_ms = 0
 
@@ -119,6 +125,7 @@ class FakeLmx2572:
             self.registers = {0: 0x221C}
             self._latched = None
             return
+        value &= ~self.stuck_low.get(register, 0)
         mask, fixed = FIXED_FIELDS.get(register, (0, 0))
         if value & mask != fixed:
             self.violations.append(f"R{register}=0x{value:04X}")
@@ -137,7 +144,17 @@ class FakeLmx2572:
             return 0xDEAD
         if register == 110:
             return (2 << 9 if self.locked() else 0) | self.vco_core() << 5
+        if register in (111, 112):
+            return self._calibration_result(register)
         return self.registers.get(register, 0)
+
+    def _calibration_result(self, register):
+        """Band (R111) and amplitude (R112). Nothing calibrates without a clock."""
+        if self._latched is None or not self._latched["ref_hz"]:
+            return 0
+        if register == 112:
+            return self.field(17, 8, 0, self._latched)
+        return self.field(78, 8, 1, self._latched) if self.stuck_band is None else self.stuck_band
 
     def pfd_hz(self):
         r = self._latched
@@ -168,7 +185,9 @@ class FakeLmx2572:
             return False
         if not self._board.level(PIN_CE) or self.registers.get(0, 0) & 0x1:
             return False
-        if self._board.clock.now_ms - self._calibrated_at_ms < LOCK_TIME_MS:
+        if not self._board.reference_hz() or round(self.vco_hz()) in self.dead_vco_hz:
+            return False
+        if self._board.clock.now_ms - self._calibrated_at_ms < self.lock_time_ms:
             return False
         low, high = VCO_CORES_MHZ.get(self.vco_core(), (0, 0))
         return low <= self.vco_hz() / 1e6 <= high and self._pfd_settings_ok()
@@ -184,6 +203,8 @@ class FakeLmx2572:
 
     def muxout(self):
         """Lock detect. The real chip holds it low while ramping, though the datasheet is silent."""
+        if self.stuck_muxout is not None:
+            return self.stuck_muxout
         ramping = self.field(0, 15, 15)
         return int(bool(self.field(0, 2, 2)) and self.locked() and not ramping)
 
@@ -210,6 +231,7 @@ class FakeSi570:
     def __init__(self, board):
         self._board = board
         self._unfrozen_at_ms = None
+        self.silent = False
         self.load(SI570_NVM, INTERNAL_REF_HZ)
 
     def load(self, registers, output_hz):
@@ -385,6 +407,8 @@ def _make_machine(board):  # noqa: C901 - one small class per peripheral
 
         def readfrom_mem(self, address, register, count):
             assert address == SI570_ADDRESS
+            if board.si570.silent:
+                raise OSError(19, "ENODEV")
             return bytes(board.si570.registers.get(register + i, 0) for i in range(count))
 
     class Timer:

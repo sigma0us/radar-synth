@@ -37,10 +37,31 @@ MIN_MAP_COLUMNS = 256
 WINDOW_FACTOR = 1.5  # times the window that suits the rate; Hann's tapered ends count for less
 MIN_LEVEL = 1e-12
 MIN_CYCLES = 2
+REPEAT_POINTS = 1000  # to a period, while looking for how often the signal repeats
+REPEAT_PERIODS = 6.0  # the interval is found from at most this many
+REPEAT_RANGE = (0.72, 1.39)  # of the expected period, so never both a period and its double
+MAX_DIFFERENCE = 0.05  # of the bandwidth, between one repetition and the next
+UNEVEN_DIFFERENCE = 0.012  # of the bandwidth; a pair of points further apart does not match
+UNEVEN_NOISE_MULTIPLE = 5
+UNEVEN_SPAN = 0.5  # of a period. A gap spoils every pair for up to a whole one.
+UNEVEN_SHARE = 0.3  # of the pairs in any such span. The jump of a sawtooth accounts for far less.
 
 
 class NoSweepError(ValueError):
     """The capture does not hold the sweep that was asked for."""
+
+
+class SteadyError(NoSweepError):
+    """The capture holds a steady tone."""
+
+
+@dataclass(frozen=True, slots=True)
+class Repetition:
+    """How a signal repeats, whatever its shape."""
+
+    period_s: float
+    step_s: float  # how finely the period was resolved
+    even: bool  # False if some repetitions are out of step, as when samples are missing
 
 
 @dataclass(frozen=True, slots=True)
@@ -225,7 +246,7 @@ def _find(cap: Capture, chirp: Chirp) -> Sweep:
         raise NoSweepError("The capture is too short to hold a whole sweep.")
     low, high = np.percentile(freq, [5, 95])
     if high - low < STEADY_FRACTION * _bandwidth(chirp):
-        raise NoSweepError("The signal is steady, not a chirp. Start one, or switch to CW.")
+        raise SteadyError("The signal is steady, not a chirp. Start one, or switch to CW.")
     refine = _at_turn if chirp.triangle else _at_jump
     start = refine(freq, times, chirp, _first_estimate(freq, times, chirp))
     phase = np.mod(times - start, period)
@@ -246,6 +267,39 @@ def _find(cap: Capture, chirp: Chirp) -> Sweep:
     # one. Count back from there with the period just measured.
     start += float(cycles.mean()) * (period - measured)
     return Sweep(cap, chirp, start % measured, measured, float(base), float(rate))
+
+
+def repetition(cap: Capture, chirp: Chirp) -> Repetition | None:
+    """Find how often a signal repeats, by comparing it with itself a period later.
+
+    Unlike ``find``, this needs neither the right shape nor every sample: a gap spoils only the
+    pairs of points that lie either side of it.
+
+    Args:
+        cap: At least MIN_PERIODS repetitions.
+        chirp: What the synth was told to do, which sets where to look.
+
+    Returns:
+        The repetition, or None if the signal does not repeat at anything like the right interval.
+    """
+    period = period_s(chirp)
+    block = max(1, int(period * cap.rate / REPEAT_POINTS))
+    freq = _frequency(cap, _finding_samples(cap))
+    points = len(freq) // block
+    freq = freq[: points * block].reshape(points, block).mean(axis=1)
+    per_period = period * cap.rate / block
+    few = freq[: int(REPEAT_PERIODS * per_period)]
+    lags = range(math.ceil(REPEAT_RANGE[0] * per_period), int(REPEAT_RANGE[1] * per_period))
+    typical = [float(np.median(np.abs(few[lag:] - few[:-lag]))) for lag in lags]
+    best = int(np.argmin(typical))
+    if typical[best] > MAX_DIFFERENCE * _bandwidth(chirp):
+        return None
+    differences = np.abs(freq[lags[best] :] - freq[: -lags[best]])
+    limit = max(UNEVEN_DIFFERENCE * _bandwidth(chirp), UNEVEN_NOISE_MULTIPLE * typical[best])
+    span = round(UNEVEN_SPAN * per_period)
+    spoilt = np.convolve(differences > limit, np.ones(span) / span, "valid")
+    return Repetition(
+        lags[best] * block / cap.rate, block / cap.rate, float(spoilt.max()) < UNEVEN_SHARE)
 
 
 def _average(sweep: Sweep, values: Floats, count: int) -> tuple[Floats, Floats]:
