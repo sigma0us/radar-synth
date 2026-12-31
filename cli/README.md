@@ -144,8 +144,9 @@ so whatever is connected to J4 must still be safe for that.
   whether RF is off or may be on. The outputs come back only if the lock pin and the tuning voltage agree
   that it locked.
 - Exit codes: 0 pass, 1 fail, 2 could not run, 3 marginal or inconclusive.
-- **So far it has run only on a simulated board.** The 30 ms limit, and that lock detect drops when the
-  reference stops, are still to be confirmed on a real one.
+- On 2026-12-31 a working board passed every check in 6 s. Its slowest lock took 14 ms, and lock detect
+  dropped when the reference stopped. That RF is off was read from the chip, not checked with a radio, and
+  no faulty board has been tried.
 
 ## Live view in a browser
 
@@ -269,7 +270,9 @@ For `measure chirp`:
 - The last 3% of each sweep is not judged, so a sweep that stops slightly short can pass.
 - A 100 kHz sweep with `--average 1` may read as marginal from noise alone.
 - Averaging hides a fault that happens in only one sweep.
-- These limits have been tried only on simulated chirps, not yet on a real one.
+- On 2026-12-31 a working board passed with 1 and 10 MHz sawtooths of about 1 ms at 5.8 GHz: sweep time
+  within 3 ns, rate within 0.01%, at most 0.014% off the line, and settled within 16 us. Triangles, faster
+  or wider sweeps and faulty chirps have been tried only in simulation.
 
 For the others:
 

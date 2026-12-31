@@ -1,6 +1,7 @@
 # Two tests: `synth selftest` and `measure chirp`
 
-Status: approved on 2026-12-31. Tested only in simulation so far. Section and table numbers refer to
+Status: approved on 2026-12-31. Both commands passed on a working board the same day;
+see "Results on the board". Section and table numbers refer to
 the LMX2572 datasheet, SNAS740B.
 
 ## What and why
@@ -167,12 +168,32 @@ Then on the board, **asking first**:
 2. `selftest` on the first board, which should name the missing clock.
 3. `measure chirp` on 1 and 10 MHz sweeps, both shapes, compared with the Chirp page.
 
-## To settle on the board
+## Results on the board
 
-- The limits are estimates, apart from those shared with `measure check`. Adjust them to a good board.
-- Lock detect is expected to drop when the reference stops, but the datasheet does not promise it. If it
-  does not, that check is removed instead of being made to pass.
-- R114-R125 have not been read back on a board before.
+2026-12-31, one working board, with J4 through 40 dB to a Pluto.
+
+`synth selftest` passed in 6 s and returned to 5200 MHz with output A on:
+
+- 118 of 118 registers read back, R114-R125 included.
+- Locked at 65 of 65 points, in 10 to 14 ms; the slowest was at 6101 MHz.
+- Used all 6 VCO cores, with bands from 42 to 180.
+- Lock detect dropped when the reference stopped, which the datasheet does not promise.
+
+`measure chirp` passed on two sawtooths centred on 5.8 GHz, averaging 64 and 25 sweeps:
+
+| Check | 1 MHz in 1118 us | 10 MHz in 987 us | Limit |
+|---|---|---|---|
+| start | +2.62 ppm | +3.22 ppm | 86.5 ppm |
+| sweep time | -3 ns | -2 ns | 197 and 185 ns |
+| rate | +0.01% | +0.00% | 0.5% |
+| straightness | 0.014% | 0.002% | 0.1% |
+| settling | 16 us | 15 us | 30 us |
+
+The limits were left as they are.
+
+Still to do, asking first: confirm with the radio that RF is off during the self-test; run it on the
+board with the missing clock; measure triangles, and sweeps that are faster or wider; and compare the
+readings with the Chirp page.
 
 ## Left out
 
