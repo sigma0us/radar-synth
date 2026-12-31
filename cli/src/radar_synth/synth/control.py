@@ -23,6 +23,7 @@ from radar_synth.synth.chirp import (
 from radar_synth.synth.serial_link import BoardError
 
 MAX_POWER = 63
+CHIRP_LOCK_TIMEOUT_MS = 1000  # the fastest wide chirps read as locked only 4% of the time
 LAST_REGISTER = 125
 
 R0_RAMP = 1 << 15
@@ -42,9 +43,13 @@ import json
 def _state():
     values = [[n, pll.registers[n]] for n in {STATE_REGISTERS}]
     return [_locked(), pll.pfd_freq, values]
+def _settles():
+    # A chirp's tuning voltage is out of range while it jumps or recalibrates, so look for longer.
+    if pll.registers[0] & {R0_RAMP}:
+        return pll.wait_for_lock({CHIRP_LOCK_TIMEOUT_MS})
+    return pll.wait_for_lock()
 def _locked():
-    # A chirp's tuning voltage is out of range for a moment on each jump back, so look again.
-    return pll.is_locked() or bool(pll.registers[0] & {R0_RAMP}) and pll.wait_for_lock()
+    return pll.is_locked() or bool(pll.registers[0] & {R0_RAMP}) and _settles()
 def _outputs(off):
     for bit in (6, 7):
         pll.set_bit(44, bit, bool(off >> bit & 1))
@@ -52,7 +57,7 @@ def _quietly(change):
     before = pll.registers[44]
     _outputs(0xC0)
     change()
-    if pll.wait_for_lock():
+    if _settles():
         _outputs(before)
 def _tune(freq_hz):
     if pll.registers[0] & {R0_RAMP}:
@@ -83,7 +88,7 @@ OUTPUT_ON = "if _locked(): pll.set_bit(44, 6, False)"
 # The chip mutes its outputs while it recalibrates. Switching them off first would show in R44.
 READ = """
 print(json.dumps([[n, v] for n, v in pll.read_registers({wanted}).items()]))
-if not pll.wait_for_lock():
+if not _settles():
     _outputs(0xC0)
 """
 

@@ -158,6 +158,28 @@ def test_lock_is_judged_over_the_jump_back(control, board, monkeypatch):
     assert control.status().locked
 
 
+def test_a_fast_wide_chirp_that_seldom_reads_as_locked_keeps_its_output(
+    control, board, monkeypatch
+):
+    """The board read as unlocked up to 80 times in a row while it jumped and recalibrated."""
+    read, looks = board.synth.read, 0
+
+    def seldom(number):
+        nonlocal looks
+        if number != 110 or not board.synth.registers[0] >> 15:
+            return read(number)
+        looks += 1
+        return read(number) if looks % 150 == 0 else 0
+
+    monkeypatch.setattr(board.synth, "read", seldom)
+    state = control.chirp(request(bandwidth_hz=200_000_000, wide=True))
+    assert state.locked
+    assert state.output_a
+    assert control.status().locked
+    _, state = control.registers([100])
+    assert state.output_a
+
+
 def test_a_chirp_that_loses_lock_is_reported(control, board):
     control.chirp(request())
     control.set_output(False)
