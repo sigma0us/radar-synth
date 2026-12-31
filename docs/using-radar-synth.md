@@ -198,7 +198,19 @@ the bandwidth.
 
 ## Check the synth
 
-These need a steady tone, and the radio to themselves, so stop the live view first.
+### Without a radio
+
+```bash
+radar-synth synth selftest
+```
+
+This tests the board over USB, with RF off: does it respond, and does it lock from 3.2 to 6.4 GHz? If
+not, it suggests where to look. At the end the board returns to its earlier frequency, and **J4 transmits
+again if it did before**.
+
+### A steady tone
+
+These need the radio to themselves, so stop the live view first.
 
 ```bash
 radar-synth view stop
@@ -214,6 +226,22 @@ radar-synth measure scan 5.5G 6G --atten 40                  # what else is ther
 radar-synth measure capture 5.8G --atten 40 --seconds 5 -o captures/run1
 radar-synth measure analyze captures/run1 --plot run1.png
 ```
+
+### A chirp
+
+Start the chirp, then measure it. The command asks the board what it is sweeping, so there is nothing
+to type twice:
+
+```bash
+radar-synth view stop
+radar-synth synth chirp 5.8G --bandwidth 10M --time 1ms --center
+radar-synth measure chirp --atten 40 --plot chirp.png
+```
+
+It checks the start, sweep time, rate, straightness and settling. For a sweep over about 10 MHz it cannot
+measure straightness, so the best result is `INCONCLUSIVE`.
+
+### The radio
 
 If you doubt the radio itself, **disconnect the synth**, cable the Pluto's TX to its RX through 20 to
 30 dB, and run the test below. Refit 40 dB before connecting the synth again.
@@ -231,7 +259,7 @@ radar-synth radio selftest
 | A chirp shows as a flat block | the page is in CW mode | press **Chirp** |
 | "The live view may be using it" | `measure` and `radio` cannot share the radio with the page | `radar-synth view stop` |
 | The board is not found, or is busy | another program, such as Thonny, has its serial port | close it; with several boards, use `--board` |
-| `NOT locked` | the synth did not settle | run `synth freq` again, then `synth on` |
+| `NOT locked` | the synth did not settle | run `synth freq` again, then `synth on`; if it persists, `synth selftest` |
 | Fewer sweeps averaged than you asked | long sweeps fill the receiver's memory | nothing; the page shows how many it used |
 | Faint slanted lines beside a 10 MHz sweep | not yet explained; possibly made by the receiver | do not count them as synth spurs |
 
@@ -247,17 +275,20 @@ The live view's log is in `~/.local/state/radar-synth`; `view status` prints its
 | `radar-synth synth power` | set output A's power code |
 | `radar-synth synth on`, `radar-synth synth off` | switch output A |
 | `radar-synth synth registers` | read the chip's registers |
+| `radar-synth synth selftest` | test the board over USB, with RF off |
 | `radar-synth view start` | start the browser view |
 | `radar-synth view stop` | stop it and release the radio |
 | `radar-synth view status` | show whether it is running |
 | `radar-synth measure check` | judge one frequency |
 | `radar-synth measure steps` | judge whether the output follows the synth's commands |
+| `radar-synth measure chirp` | judge the chirp that is running |
 | `radar-synth measure scan` | find signals in a range |
 | `radar-synth measure capture` | record IQ |
 | `radar-synth measure analyze` | measure a recording |
 | `radar-synth radio info` | show the radio and its range |
 | `radar-synth radio selftest` | test the Pluto and cabling |
 
-For scripts, `synth` commands and `measure check` accept `--json`. `synth` exits with 0 if locked, 1
-if not, and 2 if it could not run. `measure check`, `steps` and `analyze` exit with 0 for pass, 1 for
-fail, 2 if they could not run, and 3 for marginal or inconclusive.
+For scripts, `synth` commands, `measure check` and `measure chirp` accept `--json`. `synth` exits with
+0 if locked, 1 if not, and 2 if it could not run. `synth selftest` and `measure check`, `steps`, `chirp`
+and `analyze` exit with 0 for pass, 1 for fail, 2 if they could not run, and 3 for marginal or
+inconclusive.

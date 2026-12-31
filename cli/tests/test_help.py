@@ -45,7 +45,7 @@ def _check(command: str) -> None:
 
 
 def test_all_the_commands_are_found():
-    assert len(COMMANDS) == 17
+    assert len(COMMANDS) == 19
 
 
 @pytest.mark.parametrize("name", PARSERS)

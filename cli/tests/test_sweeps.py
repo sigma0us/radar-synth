@@ -251,3 +251,57 @@ def test_averaged_sweeps_lie_on_the_fitted_line(chirp, seed):
     assert abs(many.error_hz[middle].mean()) < 0.0005 * (chirp.stop_hz - chirp.start_hz)
     if not chirp.triangle:
         assert many.settling_s < one.settling_s + 0.1 * chirp.time_s
+
+
+# --- how often the signal really repeats -------------------------------------------------------
+
+
+def without(cap, seconds, at_s):
+    """The same capture with some samples lost."""
+    first = round(at_s * cap.rate)
+    iq = np.delete(cap.iq, slice(first, first + round(seconds * cap.rate)))
+    return Capture(iq, cap.rate, cap.freq_hz, 0, 20, "test")
+
+
+@pytest.mark.parametrize("chirp", SHAPES)
+@pytest.mark.parametrize("error", [-0.2, -0.02, 0.012, 0.05, 0.3])
+def test_a_wrong_sweep_time_is_measured(chirp, error):
+    slower = Chirp(chirp.start_hz, chirp.stop_hz, chirp.time_s * (1 + error), chirp.triangle)
+    seen = sweeps.repetition(record(slower, periods=6), chirp)
+    assert seen.period_s == pytest.approx(sweeps.period_s(slower), rel=3e-3)
+    assert seen.even
+
+
+@pytest.mark.parametrize("chirp", SHAPES)
+@pytest.mark.parametrize("lost", [0.03, 0.05, 0.2])
+def test_lost_samples_do_not_change_the_time_but_show_as_uneven(chirp, lost):
+    period = sweeps.period_s(chirp)
+    cap = without(record(chirp, periods=6), lost * chirp.time_s, 2.4 * period)
+    seen = sweeps.repetition(cap, chirp)
+    assert seen.period_s == pytest.approx(period, rel=3e-3)
+    assert not seen.even
+
+
+@pytest.mark.parametrize("chirp", SHAPES)
+@pytest.mark.parametrize("at", [0.4, 5.5, 13.2, 19.1])
+def test_one_gap_shows_however_long_the_capture(chirp, at):
+    period = sweeps.period_s(chirp)
+    cap = without(record(chirp, periods=20), 0.02 * chirp.time_s, at * period)
+    assert not sweeps.repetition(cap, chirp).even
+    assert sweeps.repetition(record(chirp, periods=20), chirp).even
+
+
+def test_a_weak_signal_still_repeats_evenly():
+    seen = sweeps.repetition(record(FAST, periods=6, level=6e-4 * 20, noise=1e-3), FAST)
+    assert seen.even
+
+
+def test_noise_does_not_repeat():
+    assert sweeps.repetition(record(FAST, level=0, periods=6), FAST) is None
+
+
+def test_a_steady_tone_has_its_own_error():
+    cap = record(FAST)
+    steady = np.full(len(cap.iq), 0.1, np.complex64)
+    with pytest.raises(sweeps.SteadyError):
+        sweeps.find(Capture(steady, cap.rate, cap.freq_hz, 0, 20, "test"), FAST)

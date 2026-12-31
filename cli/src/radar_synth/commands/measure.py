@@ -4,17 +4,22 @@
 import argparse
 import contextlib
 import json
+import sys
 from collections.abc import Callable, Generator
+from dataclasses import asdict
 from pathlib import Path
 
-from radar_synth.analysis import dsp, measure, recording
+from radar_synth.analysis import chirp_check, dsp, measure, recording
 from radar_synth.analysis.measure import CheckReport, Verdict
-from radar_synth.commands.devices import open_receiver, open_synth
+from radar_synth.commands.devices import open_receiver, open_synth, require_attenuation
 from radar_synth.commands.options import (
+    EXIT_CODES,
     VERDICT_EXIT_CODES,
     Commands,
     add_command,
     board_options,
+    count,
+    describe_chirp,
     frequency,
     positive,
     receive_options,
@@ -22,10 +27,12 @@ from radar_synth.commands.options import (
 )
 from radar_synth.radio.base import Capture, Receiver, check_tunable
 from radar_synth.radio.sim import SimReceiver
+from radar_synth.synth.chirp import Chirp, ChirpRequest, plan_chirp
 from radar_synth.synth.serial_link import BoardError
 
-EXIT_CODES = {Verdict.PASS: 0, Verdict.FAIL: 1, Verdict.WARN: 3, Verdict.INCONCLUSIVE: 3}
 NOISE_OFFSETS_HZ = (1e3, 1e4, 1e5)
+CHIRP_SIM_MODES = ("locked", "wrong", "absent")
+CHIRP_EXAMPLE = ChirpRequest(5_800_000_000, 10_000_000, 1e-3, centred=True)
 
 type Tune = Callable[[float], None]
 
@@ -38,7 +45,8 @@ def add_parser(commands: Commands) -> None:
     """
     group = commands.add_parser(
         "measure", help="judge the output with a Pluto or B200",
-        description="Judge the output with a Pluto or B200. These need a steady tone, not a chirp.")
+        description="Judge the output with a Pluto or B200. All but chirp need a "
+                    "steady tone.")
     actions = group.add_subparsers(dest="action", required=True)
     receive = receive_options()
     tolerance = argparse.ArgumentParser(add_help=False)
@@ -46,6 +54,7 @@ def add_parser(commands: Commands) -> None:
                            help="allowed error (default: synth plus radio reference limits)")
     _add_check(actions, [receive, tolerance])
     _add_steps(actions, [receive, tolerance, board_options()])
+    _add_chirp(actions, [receive_options(CHIRP_SIM_MODES), board_options()])
     _add_scan(actions, receive)
     _add_capture(actions, receive)
     _add_analyze(actions)
@@ -77,6 +86,23 @@ def _add_steps(actions: Commands, parents: list[argparse.ArgumentParser]) -> Non
     p.add_argument("--by-hand", action="store_true",
                    help="ask you to tune, instead of tuning the board over USB")
     p.set_defaults(run=steps, uses_radio=True)
+
+
+def _add_chirp(actions: Commands, parents: list[argparse.ArgumentParser]) -> None:
+    p = add_command(
+        actions, "chirp", "does the synth sweep as it was told to?\n\n"
+        "Start the chirp first. This asks the board over USB what it is sweeping, and changes "
+        "nothing there. Sweeps over about 10 MHz can fail but never pass, because their "
+        "straightness is not measured.",
+        "radar-synth measure chirp --atten 40\n"
+        "radar-synth measure chirp --atten 40 --plot chirp.png\n"
+        f"radar-synth measure chirp --sim locked\n\n{VERDICT_EXIT_CODES}", parents)
+    p.add_argument("--average", type=count, default=chirp_check.DEFAULT_AVERAGE, metavar="N",
+                   help="sweeps to average, as far as the radio's memory holds them "
+                        f"(default: {chirp_check.DEFAULT_AVERAGE})")
+    p.add_argument("--plot", type=Path, metavar="PNG", help="also draw the result to this file")
+    p.add_argument("--json", action="store_true", help="print the result as JSON, for scripts")
+    p.set_defaults(run=chirp, uses_radio=True)
 
 
 def _add_scan(actions: Commands, receive: argparse.ArgumentParser) -> None:
@@ -171,6 +197,61 @@ def _tuner(args: argparse.Namespace, rx: Receiver) -> Generator[Tune]:
 
 def _ask_to_tune(freq_hz: float) -> None:
     input(f"Tune the synth to {freq_hz / 1e6:g} MHz, then press Return ")
+
+
+def chirp(args: argparse.Namespace) -> int:
+    """Judge the chirp that the board is making."""
+    require_attenuation(args)
+    expected = plan_chirp(CHIRP_EXAMPLE).chirp if args.sim else _running_chirp(args.board)
+    rx = open_receiver(args)
+    if isinstance(rx, SimReceiver) and args.sim:
+        rx.command(expected)
+    report = chirp_check.run(rx, expected, args.gain, args.average)
+    if args.json:
+        print(json.dumps({
+            "verdict": report.verdict,
+            "chirp": asdict(report.chirp),
+            "gain_db": report.gain_db,
+            "checks": [vars(check) for check in report.checks],
+            "readings": report.readings,
+        }, indent=2))
+    else:
+        _print_chirp(report)
+    if args.plot and report.level:
+        from radar_synth.analysis.plot import (  # noqa: PLC0415 - Matplotlib is slow to load
+            save_chirp_plot,
+        )
+
+        save_chirp_plot(report, args.plot)
+    elif args.plot:
+        print("No plot was drawn, because no sweep was measured", file=sys.stderr)
+    return EXIT_CODES[report.verdict]
+
+
+def _running_chirp(board: str | None) -> Chirp:
+    with open_synth(board) as synth:
+        state = synth.status()
+    if state.chirp is None:
+        raise BoardError("no chirp is running; start one with 'radar-synth synth chirp'")
+    if not state.output_a:
+        raise BoardError("output A is off; turn it on with 'radar-synth synth on'")
+    return state.chirp
+
+
+def _print_chirp(report: chirp_check.ChirpReport) -> None:
+    print(describe_chirp(report.chirp))
+    for item in report.checks:
+        print(f"  {item.verdict:<13}{item.name:<16}{item.detail}")
+    readings = report.readings
+    if dip := readings.get("dip_hz"):
+        print(f"Dips {dip / 1e6:.3g} MHz below the start after each jump back")
+    if pauses_us := round((readings.get("pauses_s") or 0) * 1e6):
+        print(f"Pauses take {pauses_us} us of each repetition")
+    if readings:
+        print(f"Level varies by {readings['level_varies_db']:.1f} dB across the sweep, receiver "
+              "included")
+        print(f"Averaged {readings['averaged']} sweeps at {report.gain_db:g} dB gain")
+    print(f"{report.verdict}: {chirp_check.MEANINGS[report.verdict]}")
 
 
 def scan(args: argparse.Namespace) -> int:
