@@ -41,7 +41,7 @@ module stroke_text(txt, size, cell, stroke = 0.65, gap = 0.85, tie = 0.7, halign
                     hull() for (p = [line[k], line[k + 1]])
                         translate([p[0] * cell, p[1] * (size - stroke)])
                             circle(d = stroke, $fn = 32);
-                for (y = gap_bars(txt[i]))
+                if (tie > 0) for (y = gap_bars(txt[i]))
                     translate([stroke/2, y * (size - stroke) - stroke/2 - 0.1])
                         square([tie, stroke + 0.2]);
             }
