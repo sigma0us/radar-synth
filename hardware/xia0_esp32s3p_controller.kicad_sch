@@ -1770,7 +1770,7 @@
 		)
 		(uuid "f7adfeae-e4ca-5078-a0c5-7ed7c49a70e7")
 	)
-	(text "GPIO numbers match firmware/board.py.\n\nSPI runs in mode 3. MUXout is register readback\nor lock detect.\n\nref_clk_select high uses the Si570, low uses J3.\nref_clk_en high turns the Si570 output on.\nLED0 low lights D2.\n\nU3 makes 3V3 for the logic. The RF parts have\ntheir own supply, 3V3_RF."
+	(text "GPIO numbers match firmware/board.py.\n\nSPI runs in mode 3. MUXout is register readback\nor lock detect.\n\nref_clk_select high uses U5, low uses J3.\nref_clk_en only acts if a Si570 is fitted as U5.\nLED0 low lights D2.\n\nU3 makes 3V3 for the logic. The RF parts have\ntheir own supply, 3V3_RF."
 		(exclude_from_sim no)
 		(at 215.9 27.94 0)
 		(effects
@@ -1794,7 +1794,7 @@
 		)
 		(uuid "c988019f-2861-5310-914e-566712b342d8")
 	)
-	(text "I²C bus to the Si570"
+	(text "I²C bus for a Si570 (not fitted)"
 		(exclude_from_sim no)
 		(at 13.97 108.71 0)
 		(effects

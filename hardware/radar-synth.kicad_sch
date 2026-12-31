@@ -2355,7 +2355,7 @@
 		)
 		(uuid "aa698249-dda6-52d1-b683-1c1e132e73fc")
 	)
-	(text "RF ports\nJ3  •  Reference in, or reference out when the Si570 is in use\nJ4  •  RF output A\nJ5  •  RF output B\nR6 and R7 terminate the unused half of each output pair."
+	(text "RF ports\nJ3  •  Reference in, or reference out when U5 is in use\nJ4  •  RF output A\nJ5  •  RF output B\nR6 and R7 terminate the unused half of each output pair."
 		(exclude_from_sim no)
 		(at 142.24 137.16 0)
 		(effects

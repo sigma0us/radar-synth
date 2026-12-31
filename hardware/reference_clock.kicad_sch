@@ -1400,7 +1400,7 @@
 		)
 		(uuid "4da58bee-1351-5083-bdf9-27f2c6bdcbf3")
 	)
-	(text "100 MHz reference: Si570 on the board, or an external clock on J3"
+	(text "100 MHz reference: oscillator on the board, or an external clock on J3"
 		(exclude_from_sim no)
 		(at 13.97 18.54 0)
 		(effects
@@ -1412,7 +1412,7 @@
 		)
 		(uuid "073f3bea-9245-5f89-8216-a834cb376993")
 	)
-	(text "clk_ref_select high:  U6 passes the Si570 to U2.\nIts second output also drives J3 through R23,\nR26 and C31, so the board can share its clock.\n\nclk_ref_select low:  U7 passes the clock on J3\nto U2, and U6 is off.\n\nU4 inverts the select line, so only one buffer\ndrives clk_int at a time."
+	(text "clk_ref_select high:  U6 passes U5's clock to U2.\nIts second output also drives J3 through R23,\nR26 and C31, so the board can share its clock.\n\nclk_ref_select low:  U7 passes the clock on J3\nto U2, and U6 is off.\n\nU4 inverts the select line, so only one buffer\ndrives clk_int at a time."
 		(exclude_from_sim no)
 		(at 218.44 96.52 0)
 		(effects
@@ -1461,7 +1461,7 @@
 		)
 		(uuid "910487ba-af1c-50b3-9acf-5a3c8871b11c")
 	)
-	(text "Si570"
+	(text "100 MHz oscillator"
 		(exclude_from_sim no)
 		(at 104.14 169.67 0)
 		(effects
@@ -1473,7 +1473,7 @@
 		)
 		(uuid "d6b21c4d-5657-5154-af32-1d7201eb6455")
 	)
-	(text "570CAC000121DG: CMOS output, I²C, OE active high.\nR20 holds OE low, so the output is off at reset.\nU5 has to be pre-ordered for assembly at JLCPCB."
+	(text "U5 is a Crystek CCHD-575 on Si570 pads. Its pads\n1 to 4 sit on U5 pins 1, 3, 4 and 6. Pins 2, 5, 7\nand 8 have no paste. It runs whenever 3V3_RF is on."
 		(exclude_from_sim no)
 		(at 106.68 175.26 0)
 		(effects
@@ -5893,8 +5893,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Si570"
-			(at 118.872 66.802 0)
+		(property "Value" "CCHD-575"
+			(at 117.348 70.612 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5904,7 +5904,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Oscillator:Oscillator_SMD_SI570_SI571_Standard"
+		(property "Footprint" "radar-synth:CCHD-575_on_SI570_pads"
 			(at 115.57 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -5915,7 +5915,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.silabs.com/Support%20Documents/TechnicalDocs/si570.pdf"
+		(property "Datasheet" "https://www.crystek.com/crystal/spec-sheets/clock/CCHD-575.pdf"
 			(at 105.41 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -5926,7 +5926,7 @@
 				)
 			)
 		)
-		(property "Description" "XTAL OSC XO 100.0000MHZ CMOS SMD"
+		(property "Description" "XTAL OSC XO 100.0000MHZ HCMOS SMD, ultra-low phase noise, 50 ppm, 0 to 70 C"
 			(at 115.57 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -5937,8 +5937,8 @@
 				)
 			)
 		)
-		(property "MPN" "570CAC000121DG"
-			(at 103.886 70.612 0)
+		(property "MPN" "CCHD-575-50-100.000"
+			(at 100.33 70.612 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5947,7 +5947,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Skyworks Solutions Inc."
+		(property "Manufacturer" "Crystek Corporation"
 			(at 103.124 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -5958,7 +5958,7 @@
 				)
 			)
 		)
-		(property "SPN" "336-2519-ND"
+		(property "SPN" "744-1454-ND"
 			(at 100.33 77.47 0)
 			(hide yes)
 			(show_name no)
@@ -5980,7 +5980,7 @@
 				)
 			)
 		)
-		(property "BOM Comments" "JLCPCB pre-order part: order before the assembly order. No substitute, firmware expects this 100 MHz variant"
+		(property "BOM Comments" "Not a JLCPCB library part: buy through Global Sourcing or consign. Must be 100.000 MHz. Uses U5 pads 1, 3, 4 and 6 only"
 			(at 0 -7.62 0)
 			(hide yes)
 			(show_name no)
@@ -5991,7 +5991,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C1670559"
+		(property "LCSC" ""
 			(at 0 -7.62 0)
 			(hide yes)
 			(show_name no)
