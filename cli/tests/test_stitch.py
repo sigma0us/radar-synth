@@ -140,6 +140,103 @@ def test_a_crossing_that_is_still_settling_lines_up_too(monkeypatch):
     assert result.rate_hz_per_s == pytest.approx(chirp.rate_hz_per_s, rel=0.02)
 
 
+@pytest.mark.parametrize(("bandwidth", "late_s"), [(50e6, 13e-6), (30e6, 8e-6), (200e6, 13e-6)])
+def test_a_fast_sawtooth_that_starts_late_is_put_together_too(monkeypatch, bandwidth, late_s):
+    """After a 50 MHz jump the board waits, then catches up at about 7 times the rate."""
+    def late(chirp, t):
+        phase = np.mod(t, chirp.time_s)
+        line = chirp.rate_hz_per_s * phase
+        caught_up = np.minimum(line, 7 * chirp.rate_hz_per_s * (phase - late_s))
+        return np.where(phase < late_s, -2.4e6 + 1e6 * phase / late_s, caught_up)
+
+    monkeypatch.setattr(sim, "chirp_offset", late)
+    chirp = replace(wide(bandwidth, 100e-6, triangle=False), recalibrate_hz=None)
+    layout, captures = record(chirp)
+    result = stitch.stitch(captures, layout, chirp)
+    assert result.complete
+    assert result.period_s == pytest.approx(100e-6, abs=0.1e-6)
+    shown = result.start_hz + result.step_hz * np.arange(stitch.COLUMNS)
+    for share in (0.4, 0.7, 0.9):
+        strongest = shown[result.level_db[round(share * stitch.ROWS)].argmax()]
+        assert strongest == pytest.approx(START + share * bandwidth, abs=1.5e6)
+    early = result.level_db[round(0.04 * stitch.ROWS)]
+    assert shown[early.argmax()] == pytest.approx(START - 2e6, abs=1.5e6)
+
+
+@pytest.mark.parametrize("triangle", [False, True])
+def test_pauses_that_vary_from_sweep_to_sweep_do_not_spoil_the_join(monkeypatch, triangle):
+    """On the board, one sweep took 330 us and the next 341 us."""
+    chirp = wide(200e6, 100e-6, triangle)
+    levels = [0, 50e6, 50e6, 100e6, 100e6, 150e6, 150e6, 200e6]
+    if triangle:
+        levels += [150e6, 150e6, 100e6, 100e6, 50e6, 50e6]
+    rng = np.random.default_rng(4)
+    levels = np.tile(levels, 3000)
+    steps = np.abs(np.diff(levels)) / chirp.rate_hz_per_s
+    pause = steps == 0
+    steps[pause] = rng.choice([50e-6, 53e-6, 61e-6], pause.sum())
+    if not triangle:
+        steps[7::8] = 1e-6  # the jump back
+    times = np.concatenate([[0], np.cumsum(steps)])
+    monkeypatch.setattr(sim, "chirp_offset", lambda _, t: np.interp(t, times, levels))
+    layout, captures = record(chirp)
+    result = stitch.stitch(captures, layout, chirp)
+    assert result.complete
+    shown = result.start_hz + result.step_hz * np.arange(stitch.COLUMNS)
+    into = (np.arange(stitch.ROWS) + 0.5) / stitch.ROWS * result.period_s
+    leg = 25e-6
+    first = result.level_db[into < leg]
+    line = np.abs(shown - START - chirp.rate_hz_per_s * into[into < leg][:, None]) < 2e6
+    assert np.all(np.where(line, first, -200).max(axis=1) > first.max() - 6)
+    # Before that, the end of a longer sweep may still show too.
+    top = shown[result.level_db[(into > leg) & (into < 0.98 * (100e-6 + 3 * 50e-6))].argmax(axis=1)]
+    assert np.all(np.diff(top) > -4e6)  # it only climbs
+    assert top[-1] > START + 150e6
+
+
+def test_a_sweep_that_first_settles_after_a_pause_is_followed_too(monkeypatch):
+    """The fastest sweeps of the lower bands recalibrate before they have settled."""
+    chirp = wide(100e6, 100e-6, triangle=True)
+    sweep = [0, 50e6, 50e6, 100e6, 50e6, 50e6]
+    levels = np.tile(sweep, 3000)
+    steps = np.abs(np.diff(levels)) / chirp.rate_hz_per_s
+    steps[steps == 0] = 55e-6
+    steps[0 :: len(sweep)] /= 1.5  # it catches up all the way to the first pause
+    times = np.concatenate([[0], np.cumsum(steps)])
+    monkeypatch.setattr(sim, "chirp_offset", lambda _, t: np.interp(t, times, levels))
+    layout, captures = record(chirp)
+    result = stitch.stitch(captures, layout, chirp)
+    assert result.complete
+    shown = result.start_hz + result.step_hz * np.arange(stitch.COLUMNS)
+    top = shown[result.level_db.argmax(axis=1)]
+    into = (np.arange(stitch.ROWS) + 0.5) / stitch.ROWS * result.period_s
+    expected = START + np.interp(into, times, levels)
+    assert np.median(np.abs(top - expected)) < 3e6
+    assert np.all(np.abs(np.diff(top)) < 4e6)
+
+
+def test_the_vco_whipping_past_during_a_pause_is_ignored(monkeypatch):
+    """At 3.2 GHz it crossed a boundary up to four times in each recalibration."""
+    chirp = replace(wide(50e6, 100e-6, triangle=False), recalibrate_hz=30e6)
+    points = [(0, 0), (60, 30)]  # us, MHz
+    for blip in range(4):
+        points += [(65 + 9 * blip, 30), (66 + 9 * blip, 12), (69 + 9 * blip, 42),
+                   (70 + 9 * blip, 30)]
+    points += [(115, 30), (120, 27), (130, 37.5), (155, 50), (156, 0), (206, 0)]
+    times, levels = np.array(points).T * [[1e-6], [1e6]]
+    monkeypatch.setattr(
+        sim, "chirp_offset", lambda _, t: np.interp(np.mod(t, times[-1]), times, levels))
+    layout, captures = record(chirp)
+    result = stitch.stitch(captures, layout, chirp)
+    assert result.complete
+    shown = result.start_hz + result.step_hz * np.arange(stitch.COLUMNS)
+    into = (np.arange(stitch.ROWS) + 0.5) / stitch.ROWS * result.period_s
+    top = shown[result.level_db.argmax(axis=1)]
+    settled = (into < 58e-6) | (into > 132e-6) & (into < 152e-6)
+    expected = START + np.interp(into, times, levels)
+    assert np.abs(top - expected)[settled].max() < 2e6
+
+
 def test_the_line_is_even_along_its_length():
     chirp = wide(50e6)  # no pauses
     layout, captures = record(chirp)

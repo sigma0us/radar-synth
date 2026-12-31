@@ -227,7 +227,7 @@ radar-synth radio selftest
 | You see | Likely cause | Do this |
 |---|---|---|
 | "No signal" in CW mode | the page is tuned away from the synth, RF is off, or it is chirping | run `synth status`, then `synth freq` with the frequency you want |
-| "No matching sweep found" | the page's chirp settings differ from the synth's, or RF is off | run the `synth chirp` command again; it sets the page |
+| "No matching sweep found" | the page's chirp settings differ from the synth's, or RF is off | `synth on` if RF is off; otherwise run the `synth chirp` command again, which sets the page |
 | A chirp shows as a flat block | the page is in CW mode | press **Chirp** |
 | "The live view may be using it" | `measure` and `radio` cannot share the radio with the page | `radar-synth view stop` |
 | The board is not found, or is busy | another program, such as Thonny, has its serial port | close it; with several boards, use `--board` |
