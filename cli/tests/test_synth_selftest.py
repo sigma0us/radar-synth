@@ -112,11 +112,42 @@ def test_a_stuck_register_is_named(synth, board):
     assert "R37" in detail(report, "registers")
 
 
-def test_a_silent_si570_is_named(synth, board):
+@pytest.fixture
+def crystek(board, monkeypatch):
+    """A board whose reference has no I2C and cannot be switched off."""
     board.si570.silent = True
+    selected = board.globals["pins"].REF_CLK_SEL
+    monkeypatch.setattr(board, "reference_hz", lambda: (
+        100_000_000 if board.rf_powered() and selected.value() else 0))
+    return board
+
+
+def test_a_board_without_an_si570_is_not_failed_for_it(synth, crystek):
     report = selftest.run(synth)
-    assert failed(report) == {"reference"}
-    assert "Si570" in detail(report, "reference")
+    assert failed(report) == {"reference", "loss of lock"}
+    assert report.verdict is Verdict.INCONCLUSIVE
+    assert "Crystek" in detail(report, "reference")
+    assert "cannot be switched off" in detail(report, "loss of lock")
+    assert report.hint is None
+    assert crystek.synth.rf_out_hz("A") == BOOT_HZ
+
+
+def test_other_faults_still_fail_without_an_si570(synth, crystek):
+    crystek.synth.dead_vco_hz.add(selftest.POINTS_HZ[20])
+    report = selftest.run(synth)
+    assert verdicts(report)["lock range"] is Verdict.FAIL
+    assert report.verdict is Verdict.FAIL
+
+
+def test_no_si570_and_no_lock_is_a_fault(synth, board, monkeypatch):
+    board.si570.silent = True
+    board.synth.stuck_muxout = 1  # which is not lock
+    monkeypatch.setattr(board, "reference_hz", lambda: 0)
+    synth.tune(BOOT_HZ)
+    report = selftest.run(synth)
+    assert verdicts(report)["reference"] is Verdict.FAIL
+    assert "nothing locks" in detail(report, "reference")
+    assert not report.state.output_a
 
 
 def test_a_missing_clock_is_named(synth, board, monkeypatch):
@@ -335,6 +366,11 @@ def test_the_command_as_json(attached, capsys):
 def test_exit_codes(attached, board, change, code):
     setattr(board.synth, change, 60 if change == "lock_time_ms" else True)
     assert cli.main(["synth", "selftest"]) == code
+
+
+def test_the_exit_code_without_an_si570(attached, crystek, capsys):
+    assert cli.main(["synth", "selftest"]) == 3
+    assert capsys.readouterr().out.splitlines()[-1].startswith("INCONCLUSIVE: back at 5800")
 
 
 def test_it_could_not_run_while_chirping(attached, capsys):

@@ -35,7 +35,7 @@ No new waveforms, no firmware change, and no change to what the Chirp page shows
 | Check | Passes when | Otherwise |
 |---|---|---|
 | registers | R1-R106 and R114-R125 read back what the driver last wrote | fail: SPI wiring, CE or supply |
-| reference | the Si570 answers at 0x55 on I2C | fail: Si570 or its supply; not tried if J3 is in use |
+| reference | the Si570 answers at 0x55 on I2C | fail if nothing locks: the reference or its supply; not tried if it locks, or if J3 is in use |
 | lock range | every point locks | fail, listing the points |
 | lock time | the slowest is within 30 ms | marginal up to 100 ms, the driver's own limit |
 | VCO calibration | R110-R112 follow the frequency, and no band is 0 or 183, the ends of its range | see below |
@@ -51,6 +51,10 @@ No new waveforms, no firmware change, and no change to what the Chirp page shows
   probably not reaching the LMX2572. Check TP1 and both sides of C16." This is how the first board behaves.
   With the external reference selected, it points to J3 instead.
 - A band at the end of its range is marginal, not a failure.
+- **A board without an Si570 is not failed for it.** The board design now has a Crystek CCHD-575, which has
+  no I2C or enable pin. If no Si570 answers but the PLL locks somewhere, some reference is running, so the
+  reference and loss-of-lock checks are not tried and the result is inconclusive at best. The cost is that
+  an Si570 that runs but does not answer is no longer a failure.
 
 ### Safety
 
@@ -203,7 +207,7 @@ The limits were left as they are. What else the sweeps showed:
   is the receiver's. It is taken out only when at least three whole captures are joined.
 
 Still to do, asking first: confirm with the radio that RF is off during the self-test; run it on the
-board with the missing clock; measure sweeps wide enough to pause for recalibration; and compare the
+board with the missing clock, and on one with the Crystek reference; measure sweeps wide enough to pause for recalibration; and compare the
 readings with the Chirp page.
 
 ## Left out

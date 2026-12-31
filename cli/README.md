@@ -129,14 +129,17 @@ so whatever is connected to J4 must still be safe for that.
 | Check | Passes when |
 |---|---|
 | registers | R1 to R106 and R114 to R125 read back what was last written |
-| reference | the Si570 answers on its I2C bus. Not tried if the external reference on J3 is selected |
+| reference | the Si570 answers on its I2C bus. Not tried if the external reference on J3 is selected, or if the PLL locks without an Si570 |
 | lock range | the PLL locks at 65 points from 3.2 to 6.4 GHz, by both the lock pin and the tuning voltage |
 | lock time | the slowest takes at most 30 ms; more is marginal |
 | VCO calibration | its result follows the frequency and never sits at the end of its range |
-| loss of lock | lock detect goes low while the Si570 is switched off, and recovers |
+| loss of lock | lock detect goes low while the Si570 is switched off, and recovers. Not tried without an Si570 |
 
 - If the registers and the Si570 are fine but nothing locks or calibrates, it says that the 100 MHz
   clock is probably missing, and where to look.
+- A board with the Crystek CCHD-575 as its reference is INCONCLUSIVE at best, because that part has no
+  I2C and cannot be switched off. An Si570 that runs but does not answer looks the same. This has been
+  tried only in simulation.
 - It does not test output power, frequency accuracy, the output dividers (so nothing below 3.2 GHz),
   ramps or SYNC.
 - A register bit that is stuck shows only if the present settings need its other value.

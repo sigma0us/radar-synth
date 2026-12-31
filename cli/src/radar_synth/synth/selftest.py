@@ -147,18 +147,22 @@ def judge_registers(wrong: list[tuple[int, int, int]]) -> Check:
                  f"written: {named}. Check the SPI wiring, CE and the supply")
 
 
-def judge_reference(answers: bool | None) -> Check:
+def judge_reference(answers: bool | None, locks: bool) -> Check:
     """Judge the on-board reference.
 
     Args:
         answers: Whether the Si570 does, or None if the external reference is in use.
+        locks: Whether the PLL locked anywhere, so that some reference must be running.
     """
     if answers is None:
         return Check("reference", Verdict.INCONCLUSIVE, "the external reference on J3 is in use, "
                      "so the Si570 was not tried")
+    if not answers and locks:
+        return Check("reference", Verdict.INCONCLUSIVE, "no Si570 answers, but the PLL locks, so "
+                     "another reference such as the Crystek must be fitted")
     if not answers:
-        return Check("reference", Verdict.FAIL, "the Si570 does not answer; check it and its "
-                     "supply")
+        return Check("reference", Verdict.FAIL, "the Si570 does not answer and nothing locks; "
+                     "check the 100 MHz reference and its supply")
     return Check("reference", Verdict.PASS, "the Si570 answers")
 
 
@@ -256,11 +260,15 @@ def _examine(synth: Synth) -> tuple[list[Check], list[Point]]:
     lines, _ = synth.run(REGISTERS.format(wanted=list(CHECKED_REGISTERS)))
     registers = judge_registers(json.loads(lines[0]))
     lines, _ = synth.run(REFERENCE)
-    reference = judge_reference(json.loads(lines[0]))
+    answers = json.loads(lines[0])
     points = list(_measure_points(synth))
     locked = [point.freq_hz for point in points if point.locked]
+    reference = judge_reference(answers, bool(locked))
     loss = Check("loss of lock", Verdict.INCONCLUSIVE, "nothing locked, so there was none to lose")
-    if locked:
+    if locked and answers is False:
+        loss = Check("loss of lock", Verdict.INCONCLUSIVE, "not tried, because a reference other "
+                     "than the Si570 cannot be switched off")
+    elif locked:
         lines, _ = synth.run(LOSS.format(freq_hz=locked[len(locked) // 2]))
         loss = judge_loss(json.loads(lines[0]))
     return [registers, reference, judge_lock_range(points), judge_lock_time(points),

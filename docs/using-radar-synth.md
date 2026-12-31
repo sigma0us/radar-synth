@@ -208,6 +208,9 @@ This tests the board over USB, with RF off: does it respond, and does it lock fr
 not, it suggests where to look. At the end the board returns to its earlier frequency, and **J4 transmits
 again if it did before**.
 
+A board with the Crystek reference instead of the Si570 reads `INCONCLUSIVE` at best, because two of the
+checks need the Si570.
+
 ### A steady tone
 
 These need the radio to themselves, so stop the live view first.
