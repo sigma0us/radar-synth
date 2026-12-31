@@ -38,6 +38,8 @@ Four M2.5 x 12 socket head screws and four M2.5 hex nuts.
   slide into closed holes. An open tray was rejected because it leaves the board exposed.
 - USB-C and J6 sit one above the other and share one window.
 - The wall is recessed around each SMA so a mating nut can tighten fully.
+- Slots in both end walls of the base let air pass under the board, where the LT3045 supply (U8)
+  sits. They are not in the floor because a table would block them.
 - Two small holes reach the XIAO's buttons with a paper clip: **B = boot, R = reset**. The
   plain hole below them shows D2.
 - The logo is the unchanged single-color mark from `radar-flow/apps/www/public/brand`.
@@ -51,6 +53,8 @@ Four M2.5 x 12 socket head screws and four M2.5 hex nuts.
   `printer-profile.scad`).
 - Connector positions come from the KiCad 3D models. The XIAO model is the ESP32-S3, not the Plus.
   Seeed's front view of the Plus shows the same button layout, but check the holes on the real module.
+- Feel the base near U8 after ten minutes with the RF on. Its temperature is not measured. If it runs
+  hot, print in PETG rather than PLA.
 - J6 sits about 4 mm inside the wall. Check that you can unplug its cable.
 - The USB window takes a cable plug body up to about 13 x 7 mm.
 
