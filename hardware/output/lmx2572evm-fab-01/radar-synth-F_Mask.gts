@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.0.5*%
-%TF.CreationDate,2026-12-30T17:58:30-06:00*%
-%TF.ProjectId,radar-synth,72616461-722d-4737-996e-74682e6b6963,rev?*%
+%TF.CreationDate,2026-12-30T19:56:47-06:00*%
+%TF.ProjectId,radar-synth,72616461-722d-4737-996e-74682e6b6963,2.0*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Soldermask,Top*%
 %TF.FilePolarity,Negative*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.5) date 2026-12-30 17:58:30*
+G04 Created by KiCad (PCBNEW 10.0.5) date 2026-12-30 19:56:47*
 %MOMM*%
 %LPD*%
 G01*

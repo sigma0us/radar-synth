@@ -5,13 +5,13 @@
       "Application": "Pcbnew",
       "Version": "10.0.5"
     },
-    "CreationDate": "2026-12-30T17:58:30-06:00"
+    "CreationDate": "2026-12-30T19:56:47-06:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "radar-synth",
       "GUID": "72616461-722d-4737-996e-74682e6b6963",
-      "Revision": "rev?"
+      "Revision": "2.0"
     },
     "Size": {
       "X": 50.05,
