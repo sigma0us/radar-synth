@@ -650,7 +650,7 @@
       "svg": "",
       "vrml": ""
     },
-    "page_layout_descr_file": ""
+    "page_layout_descr_file": "${KIPRJMOD}/drawing-sheet/RadarFlowLabs.kicad_wks"
   },
   "schematic": {
     "annotate_start_num": 0,
@@ -928,7 +928,7 @@
       "version": 1
     },
     "net_format_name": "",
-    "page_layout_descr_file": "",
+    "page_layout_descr_file": "${KIPRJMOD}/drawing-sheet/RadarFlowLabs.kicad_wks",
     "plot_directory": "",
     "reuse_designators": true,
     "space_save_all_events": true,
@@ -969,11 +969,16 @@
     ]
   ],
   "text_variables": {
-    "COMPANY": "RadarFlow Labs",
-    "DATE": "2026-12-30",
     "ENGINEER": "AWL",
-    "PROJECT": "LMX2572EVM",
-    "REVISION": "1.0"
+    "RFL_BOARD_NAME": "Radar Synthesizer",
+    "RFL_BOARD_SIZE": "50 x 56 mm",
+    "RFL_COMPANY": "RadarFlow Labs",
+    "RFL_DOCUMENT_ID": "LMX2572EVM",
+    "RFL_ISSUE_DATE": "2026-12-30",
+    "RFL_LAYER_COUNT": "4",
+    "RFL_NOMINAL_THICKNESS": "1.6 mm",
+    "RFL_REVISION": "2.0",
+    "RFL_STATUS": "Layout review"
   },
   "tuning_profiles": {
     "meta": {
