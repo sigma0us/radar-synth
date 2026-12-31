@@ -68,12 +68,14 @@ vent = [1.8, 15];
 vent_pitch = 3.4;
 vent_count = 8;
 vent_x = 8;             // over the LMX2572
+end_vent_h = 4.4;       // slots in the end walls of the base, for the LT3045 under the board
 logo_h = 17.5;
 logo_pos = [0, -17.6];
 title = [4.4, 2.2];     // letter height, width between stroke centers
 label = [4, 1.9];
 mark_d = 5.6;           // [mm] rings around the button holes
 mark_line = 0.7;
+mark_tie = 0.8;         // [mm] two gaps in each ring, so its middle does not print loose
 text_edge = 3;          // [mm] labels to the lid edge
 
 $fn = 64;
@@ -107,6 +109,8 @@ screw_tip = head_seat - screw_len;
 assert(wall >= 2*lap_t + lap_gap - eps, "wall too thin for the lap joint");
 assert(lap_t >= min_wall, "lap below minimum wall");
 assert((mark_d - button_d)/2 - mark_line >= 0.84, "solid ring at the button hole too thin to print");
+assert(floor_top + end_vent_h <= -2*layer, "end vents reach the board");
+assert((vent_count - 1)/2 * vent_pitch + vent[0]/2 + min_wall <= hole_pos[0] - post_r, "end vents reach the posts");
 assert(ceiling > usb_top, "lid hits the USB shell");
 assert(lid_rim - split >= seam_gap - eps, "lid would close on the rim");
 assert(screw_tip < nut_seat - nut_t, "screw does not pass through the nut");
@@ -142,6 +146,7 @@ module base() {
             posts(floor_top - eps, 0);
         }
         openings();
+        end_vents();
         at_holes() {
             translate([0, 0, z_bot - 1]) cylinder(d = screw_d, h = 50);
             translate([0, 0, z_bot - eps]) hex(nut_pocket + eps);
@@ -206,6 +211,13 @@ module vents() {
             linear_extrude(lid_t + 2) rounded_rect_2d(vent, r = vent[0]/2 - eps);
 }
 
+// Air path under the board. In the end walls, not the floor, so a table cannot block it.
+module end_vents() {
+    for (i = [0 : vent_count - 1])
+        translate([(i - (vent_count - 1)/2) * vent_pitch - vent[0]/2, -outer[1]/2 - 1, floor_top])
+            cube([vent[0], outer[1] + 2, end_vent_h]);
+}
+
 // --- Lid artwork (2D), cut through the face color ---
 // RadarFlow single-color mark, unchanged from radar-flow/apps/www/public/brand.
 module logo() {
@@ -233,6 +245,7 @@ module ring() {
     difference() {
         circle(d = mark_d);
         circle(d = mark_d - 2*mark_line);
+        square([mark_tie, mark_d + 1], center = true);
     }
 }
 
