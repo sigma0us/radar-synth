@@ -1586,7 +1586,7 @@
 		)
 		(uuid "df4b2346-6158-5443-8710-1da51120e31d")
 	)
-	(text "RF IN, MAX 0 dBm.  MAY TRANSMIT.  NO DC.\n\nJ4 and J5 can give about +9 dBm. Never cable them\nstraight to J7: use at least 30 dB of attenuation.\n\nThe C5 can send up to 20 dBm, also during its own\ncalibration. Check that what you connect can take it.\n\nNothing on this board blocks DC at J7.\n\nU19:  low port 2400 to 2500 MHz\n         high port 4900 to 5950 MHz"
+	(text "RF IN, MAX 0 dBm.  MAY TRANSMIT.  NO DC.\n\nJ4 can give about +9 dBm. Never cable it\nstraight to J7: use at least 30 dB of attenuation.\n\nThe C5 can send up to 20 dBm, also during its own\ncalibration. Check that what you connect can take it.\n\nNothing on this board blocks DC at J7.\n\nU19:  low port 2400 to 2500 MHz\n         high port 4900 to 5950 MHz"
 		(exclude_from_sim no)
 		(at 190.5 22.86 0)
 		(effects

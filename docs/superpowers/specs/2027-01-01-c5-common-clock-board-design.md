@@ -18,7 +18,8 @@ both the C5 and the LMX2572. Everything the processor times is then locked to th
 
 **Not goals**
 
-- Any wiring from the LMX2572's outputs to the C5's radio (Alan, 2027-01-01). To monitor J4 or J5, use a cable and attenuator.
+- Any wiring from the LMX2572's outputs to the C5's radio (Alan, 2027-01-01). To monitor J4, use a cable and attenuator.
+- RF output B (J5), for now (Alan, 2027-01-01, after seeing the placement). C22, C23, R7 and R58 terminate both pins. Firmware keeps it off.
 - Joining Wi-Fi, Bluetooth or 802.15.4 networks. The oscillator does not meet the ±10 ppm Espressif asks for.
 - Phase SYNC at 5.8 GHz (see "SYNC").
 - Firmware and CLI changes. They need their own design; "Software that must follow" lists what this board requires.
@@ -67,7 +68,7 @@ C5 ANT_2G ── match ──┘
 | RF supply | LT3045, circuit unchanged | Same `rf_en` control and 100k pull-down |
 | Reset | Supervision of both 3V3 and 3V3_CLK, with at least 20 ms delay | Two open-drain parts such as TPS3808G33 on one reset line, or one dual part |
 | Radio diplexer | 2.4/5 GHz, 50 ohm, 8 pads as in Figure 8-2 | Espressif does not name the part. It must cover 5885 MHz |
-| J7 | Edge-launch SMA, same part as J3-J5 | |
+| J7 | Edge-launch SMA, same part as J3 and J4 | |
 | USB-C | 16-pin receptacle with no legs through the board (see "Layout"), two 5.1k CC resistors, USB ESD array | |
 
 Parts named "such as" are the builder's choice if they meet the stated need.
@@ -177,7 +178,7 @@ to the high port, 2.4 GHz to the low port), and its common port goes through a t
   Keep the stubs Espressif asks for at the ground pads of C24 (5 GHz shunt) and C11 (supply, not fitted), and its two unfitted
   positions at the connector.
 - **Level.** The C5's typical maximum receive level at 5 GHz is 0 to +5 dBm. The synthesizer can give up to about +9 dBm, so never
-  cable J4 or J5 straight to J7. Use at least 30 dB. Apply no DC to J7: the reference circuit does not block it.
+  cable J4 straight to J7. Use at least 30 dB. Apply no DC to J7: the reference circuit does not block it.
 - **J7 can also transmit.** The chip can send up to 20 dBm, and esp-sdr can transmit during calibration. Silkscreen: "RF IN,
   MAX 0 dBm" and "MAY TRANSMIT". Check what is connected can take it.
 - **Shared clock.** The receiver and synthesizer do not drift apart, but the C5 cannot see an error in the clock, as it moves both.
@@ -188,14 +189,15 @@ to the high port, 2.4 GHz to the low port), and its common port goes through a t
 
 - New project in `hardware/radar-synth-c5/`, using the shared symbol and footprint libraries. Rev 2.0 stays as it is.
 - Four layers, 1.6 mm, JLC041611-7628, as Rev 2.0.
-- **J7** goes on the bottom edge (y = 99 mm) at about x = 155 mm, where no connector is now. This needs a new enclosure opening.
+- **J7** takes J5's place on the right-hand edge (y = 91.5 mm), so the enclosure opening already exists (changed by Alan, 2027-01-01).
+  Parts in the line's way move to the back.
 - **Radio.** 50 ohm lines on the top layer over unbroken ground, short, with a via fence. Keep them and J7 away from the
   LMX2572, its outputs and the clock traces. Leave pads for a shield over the C5 and its radio parts, not fitted.
 - **If space runs out**, drop the shield pads first, then the fallback crystal. Do not move the LMX2572's RF section.
 - **USB-C above J6.** J6 is on the bottom, directly under the XIAO's connector. A receptacle with through-board legs would
   hit J6's pads, so use one with surface-mount shell tabs only. If none is strong enough, stop and ask before moving J6,
   because both share one enclosure window.
-- Keep U2, its loop filter, RF traces, J3-J6, mounting holes and outline where they are. The C5, USB-C and supplies use
+- Keep U2, its loop filter, RF traces, J3, J4, J6, mounting holes and outline where they are. The C5, USB-C and supplies use
   the space the XIAO leaves.
 - USB-C and the two buttons go where the XIAO's were, to suit the enclosure. Check the connector's height against the
   enclosure's window, as the XIAO's sat higher.

@@ -47,15 +47,34 @@ Espressif's module leaves MTMS open in Figure 8-2, and its hardware guide says t
 chips are programmed at the factory, but no source read here says so. Before ordering boards, read both eFuses on a bare
 ESP32-C5HF4, or get Espressif's answer, and find which MTMS level means 48 MHz in the Technical Reference Manual.
 
-## Placement, 2027-01-01 (not routed)
+## Placement, 2027-01-01 (only the radio line is routed)
 
 Pictures: `placement-rev3.0-top.png` and `placement-rev3.0-bottom.png`. Parts with no 3D model show as bare pads.
 
-- KiCad DRC: no overlaps, clearance, hole or edge errors. The only errors are the 176 connections still to route.
-- U2, J3 to J6, the mounting holes and the outline are where they were on Rev 2.0. East of x = 163 mm, the copper matches Rev 2.0
-  except for the old SYNC trace, now removed.
+- KiCad DRC: no overlaps, clearance, hole or edge errors. The only errors are the 163 connections still to route.
+- U2, J3, J4, J6, the mounting holes and the outline are where they were on Rev 2.0. The copper of output A and the loop filter
+  matches Rev 2.0. The Vtune test point moved 1.2 mm away from the radio line.
 - J8's locating holes clear J6's pads by 0.405 mm. Its face is 0.3 mm inside the board edge.
 - U3's clearance is set to 0.16 mm: its pads are 0.2 mm apart, and the RF net class asks for 0.25 mm.
+
+### Radio line to J7
+
+Output B is removed for now, and J7 has its place. C22, C23, R7 and R58 terminate the unused pins at 50 ohms.
+
+| Check | Result |
+|---|---|
+| Line | 0.31 mm wide on the top layer, no vias, 29 mm from R54 to J7; 38 mm from U3 to J7 at 5 GHz |
+| Impedance, by formula | 50 to 52 ohm |
+| Line loss at 5.5 GHz, by formula | 1.1 to 1.3 dB, about 0.7 to 0.9 dB more than with J7 on the bottom edge. The diplexer adds 0.5 dB |
+| Ground on layer 2 | Unbroken under the line, up to the cut-out at the connector pin that Rev 2.0 already has |
+| Ground vias beside the line | 1.0 to 1.44 mm apart, 2.2 mm where two supply tracks pass. 1.34 mm is a twentieth of a wavelength at 5.95 GHz |
+| Nearest other circuits | Vtune 4.1 mm, output A 16 mm |
+| Crossing below | 3V3_PLL and 3V3_PLL_RF on the back and the 3V3_RF area on layer 3, all below the layer 2 ground |
+
+R28, R29, C3, C4 and C40 to C42 moved to the back. U13 moved on the front, into the space J7 left. The first via spacing cut the 3V3_RF area in two.
+Wider spacing and 0.2 mm clearance, in place of 0.3 mm, joined it again.
+
+Not simulated or measured: match, loss, and leakage from U2 into the receiver.
 
 **Enclosure** (from `radar-synth-enclosure.scad`; the data sheet gives J8's height as 3.16 mm):
 
@@ -66,11 +85,12 @@ Pictures: `placement-rev3.0-top.png` and `placement-rev3.0-bottom.png`. Parts wi
 | Boot hole | 136.7, 79.08 | 138.95, 75.60 | Must move |
 | Reset hole | 136.7, 90.94 | 138.95, 94.90 | Must move |
 | LED hole | 138.5, 96.80 | 144.30, 97.00 | Must move |
-| J7 | none | 153.8 on the bottom edge | New opening |
+| J7 | J5 opening, y 91.5, "RFB" | Same place | Opening fits. Change the label to "RF IN" |
 
 J8 covers 78.5 to 92.0 mm along the edge, so the buttons cannot sit where the XIAO's were.
 
 **Left out:** shield pads. The parts around U3 and the radio leave no room for a frame.
 
-**Still to do with the routing:** part labels on the silkscreen overlap, and the J7 and "NOT COMMON CLOCK" warnings are not on the board yet.
+**Still to do with the routing:** part labels on the silkscreen overlap, and the "NOT COMMON CLOCK" warning is not on the board yet.
+The PLL supply labels went with the filters that moved to the back, and need new ones there.
 The old 3V3_OSC copper area on layer 3 must be replaced.

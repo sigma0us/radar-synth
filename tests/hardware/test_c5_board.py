@@ -272,9 +272,18 @@ def test_radio_combines_both_bands_onto_j7(n):
 
 def test_no_lmx_output_reaches_the_radio(n):
     radio = {ref for pin in (("U3", "48"), ("U3", "42"), ("U19", "2"), ("J7", "1")) for ref, _ in n.pins(n.net(*pin))}
-    assert not radio & {"U2", "J4", "J5", "C20", "C21", "C22", "C23"}
+    assert not radio & {"U2", "J4", "C20", "C21", "C22", "C23"}
     assert n.net("J4", "1") == n.net("C21", "2")
-    assert n.net("J5", "1") == n.net("C23", "2")
+
+
+def test_unused_output_b_is_terminated(n):
+    """Output B has no connector. Both halves still see 50 ohms in case firmware turns it on."""
+    assert not n.pins("/lmx2572_rf_pll_synth/rf_out_b_p") & {("J5", "1")}
+    for pin, blocking, load_ref in (("18", "C22", "R7"), ("19", "C23", "R58")):
+        assert n.net("U2", pin) == n.net(blocking, "1")
+        assert n.pins(n.net("U2", pin)) == {("U2", pin), (blocking, "1")}
+        assert {ref for ref, _ in n.pins(n.net(blocking, "2"))} == {blocking, load_ref}
+        part(n, load_ref, "49R9", signal(n.net(blocking, "2")), "GND")
 
 
 # SYNC

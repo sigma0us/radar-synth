@@ -2459,7 +2459,7 @@
 		)
 		(uuid "153f2647-16e7-5c1b-9d92-234153e41447")
 	)
-	(text "RF ports\nJ3  •  48 MHz reference out, or in after moving links (clock sheet)\nJ4  •  RF output A\nJ5  •  RF output B\nJ7  •  2.4 and 5 GHz radio input (radio sheet), max 0 dBm\nR6 and R7 terminate the unused half of each output pair."
+	(text "RF ports\nJ3  •  48 MHz reference out, or in after moving links (clock sheet)\nJ4  •  RF output A\nJ7  •  2.4 and 5 GHz radio input (radio sheet), max 0 dBm\nOutput B has no connector. R6, R7 and R58 terminate the unused pins."
 		(exclude_from_sim no)
 		(at 142.24 137.16 0)
 		(effects
@@ -2493,7 +2493,7 @@
 		)
 		(uuid "aa698249-dda6-52d1-b683-1c1e132e73fc")
 	)
-	(text "${RFL_COMPANY} radar synthesizer\nLMX2572 synthesizer, 12.5 MHz to 6.4 GHz, controlled by an ESP32-C5\nOne 48 MHz oscillator clocks both. Two RF outputs, and a radio input on J7"
+	(text "${RFL_COMPANY} radar synthesizer\nLMX2572 synthesizer, 12.5 MHz to 6.4 GHz, controlled by an ESP32-C5\nOne 48 MHz oscillator clocks both. One RF output (J4) and a radio input (J7)"
 		(exclude_from_sim no)
 		(at 30.48 17.78 0)
 		(effects
@@ -2804,7 +2804,7 @@
 	)
 	(wire
 		(pts
-			(xy 233.68 88.9) (xy 264.16 88.9)
+			(xy 233.68 88.9) (xy 260.35 88.9)
 		)
 		(stroke
 			(width 0)
@@ -3214,16 +3214,6 @@
 	)
 	(wire
 		(pts
-			(xy 270.51 88.9) (xy 270.51 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e51f1a5c-498f-4f6e-81b1-ca5620536ea4")
-	)
-	(wire
-		(pts
 			(xy 181.61 64.77) (xy 181.61 67.31)
 		)
 		(stroke
@@ -3254,6 +3244,16 @@
 	)
 	(wire
 		(pts
+			(xy 260.35 88.9) (xy 260.35 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "edc44748-51c5-57b1-95da-bb164093437a")
+	)
+	(wire
+		(pts
 			(xy 270.51 71.12) (xy 270.51 72.39)
 		)
 		(stroke
@@ -3271,16 +3271,6 @@
 			(type default)
 		)
 		(uuid "f8177cb4-828e-4841-adda-25103bd55c94")
-	)
-	(wire
-		(pts
-			(xy 269.24 88.9) (xy 270.51 88.9)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fb947a02-4747-4569-8e09-23c9f51d2c13")
 	)
 	(wire
 		(pts
@@ -6552,6 +6542,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 260.35 97.79 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "bfe9e5f3-c75d-5993-88c3-d4cccd6fedf8")
+		(property "Reference" "#PWR014"
+			(at 260.35 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 260.35 102.87 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 260.35 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 260.35 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 260.35 97.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "33fc08da-cd1a-5a27-8a43-588021c9696a")
+		)
+		(instances
+			(project "radar-synth-c5"
+				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d"
+					(reference "#PWR014")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:Conn_Coaxial_Small")
 		(at 127 67.31 0)
 		(mirror y)
@@ -7321,8 +7389,9 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:Conn_Coaxial_Small")
-		(at 266.7 88.9 0)
+		(lib_id "Device:R_Small")
+		(at 260.35 95.25 0)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7330,10 +7399,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "df25c546-5fd7-486f-ba2e-f1c715cd95a8")
-		(property "Reference" "J5"
-			(at 266.1804 85.09 0)
+		(uuid "dd5e4832-9173-5249-954d-b8788c8480aa")
+		(property "Reference" "R58"
+			(at 263.65 94.25 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7342,8 +7410,18 @@
 				)
 			)
 		)
-		(property "Value" "Conn_Coaxial_Small"
-			(at 266.1804 85.09 0)
+		(property "Value" "49R9"
+			(at 264.25 96.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 260.35 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7353,8 +7431,8 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector_Coaxial:SMA_Samtec_SMA-J-P-H-ST-EM1_EdgeMount"
-			(at 266.7 88.9 0)
+		(property "Datasheet" "https://datasheet.lcsc.com/datasheet/pdf/0a975aaa49b7c97f38a963127be4a823.pdf"
+			(at 260.35 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7364,8 +7442,8 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
-			(at 266.7 88.9 0)
+		(property "Description" "49.9Ω ±1% 62.5mW 0402 Thick Film Resistor"
+			(at 260.35 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7375,8 +7453,8 @@
 				)
 			)
 		)
-		(property "Description" "CONN SMA JACK STR 50OHM EDGE MNT"
-			(at 266.7 88.9 0)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 260.35 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7386,8 +7464,8 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samtec Inc."
-			(at 266.7 88.9 0)
+		(property "MPN" "0402WGF499JTCE"
+			(at 260.35 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7397,8 +7475,8 @@
 				)
 			)
 		)
-		(property "MPN" "SMA-J-P-H-ST-EM1"
-			(at 266.7 88.9 0)
+		(property "Supplier" "LCSC"
+			(at 260.35 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7408,8 +7486,8 @@
 				)
 			)
 		)
-		(property "Supplier" "Digikey"
-			(at 266.7 88.9 0)
+		(property "SPN" "C25120"
+			(at 260.35 95.25 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7419,19 +7497,8 @@
 				)
 			)
 		)
-		(property "SPN" "SAM8857-ND"
-			(at 266.7 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C5199907"
-			(at 0 0 0)
+		(property "LCSC" "C25120"
+			(at 12.7 0 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7442,92 +7509,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "021726b5-590b-4ff1-9773-99a3e3263dd3")
+			(uuid "82a841f0-3238-5e43-bec7-c650438b751a")
 		)
 		(pin "2"
-			(uuid "e8f9b5d6-f421-46d4-b29b-bee921d95daf")
+			(uuid "3cea4435-e3e6-5a81-b31d-7186ee5f6258")
 		)
 		(instances
 			(project "radar-synth-c5"
 				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d"
-					(reference "J5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 270.51 90.17 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "e0a5a680-932d-4cf5-b72b-66ed7dd626a5")
-		(property "Reference" "#PWR014"
-			(at 270.51 96.52 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 270.51 93.98 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 270.51 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 270.51 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 270.51 90.17 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7482ce54-d05b-4987-9bd9-dafaa15c542f")
-		)
-		(instances
-			(project "radar-synth-c5"
-				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d"
-					(reference "#PWR014")
+					(reference "R58")
 					(unit 1)
 				)
 			)

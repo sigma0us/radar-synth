@@ -1794,7 +1794,7 @@
 		)
 		(uuid "94f961df-c02c-55d0-a9e5-ba41d8215c96")
 	)
-	(text "Output A: RFoutAM (pin 22) drives J4.\nOutput B: RFoutBP (pin 19) drives J5.\nOn output A the net names p and n are the\nopposite of the pin names.\n\nThe other half of each pair ends in 49.9 Ω\non the top sheet, so both halves see the\nsame load, as the data sheet asks (8.1.5.3).\n\nThe outputs are push-pull and need no pull-ups."
+	(text "Output A: RFoutAM (pin 22) drives J4.\nOutput B has no connector. Keep it off in firmware.\nOn output A the net names p and n are the\nopposite of the pin names.\n\nEvery unused pin ends in 49.9 Ω on the top sheet.\nFor one half of a pair, the data sheet asks for\nthis (8.1.5.3).\n\nThe outputs are push-pull and need no pull-ups."
 		(exclude_from_sim no)
 		(at 203.2 24.13 0)
 		(effects
