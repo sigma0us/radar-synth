@@ -114,7 +114,7 @@ def test_reset_waits_for_both_supplies(n):
     assert n.net("U12", "1") == n.net("U13", "1") == n.net("U3", "7")
     assert signal(n.net("U3", "7")) == "mcu_reset_n"
     part(n, "R49", "10k", "3V3", "mcu_reset_n")
-    part(n, "C53", "1u", "mcu_reset_n", "GND")
+    part(n, "C53", "1n", "mcu_reset_n", "GND")  # the supervisors may sink only 5 mA
     for ref, chip in {"R50": "U12", "R51": "U13"}.items():  # CT to VDD through 40k to 200k selects 300 ms
         assert n.value(ref) == "100k"
         assert {n.net(ref, "1"), n.net(ref, "2")} == {n.net(chip, "4"), n.net(chip, "6")}
@@ -130,11 +130,11 @@ def test_one_oscillator_clocks_both_chips(n):
     assert n.net("U14", "3") == n.net("R40", "1")
     assert n.value("R40") == "180R"
     part(n, "R41", "100R", signal(n.net("R40", "2")), "GND")
-    assert {n.net("C50", "1"), n.net("C50", "2")} == {n.net("R40", "2"), n.net("U3", "5")}
+    assert {n.net("C50", "1"), n.net("C50", "2"), n.net("U3", "5")} == {n.net("R40", "2"), n.net("R57", "1"), n.net("R57", "2")}
     assert n.value("C50") == "22p"
     assert {n.net("R36", "1"), n.net("R36", "2")} == {n.net("U14", "8"), n.net("U15", "1")}
     assert {n.net("R38", "1"), n.net("R38", "2")} == {n.net("U15", "3"), n.net("C16", "1")}
-    assert all(n.fitted(r) for r in ("R22", "R30", "R36", "R38", "R40", "R41", "C50", "C16"))
+    assert all(n.fitted(r) for r in ("R22", "R30", "R36", "R38", "R40", "R41", "R57", "C50", "C16"))
     assert n.net("TP1", "1") == n.net("C16", "1")
 
 
@@ -200,8 +200,16 @@ def test_c5_unused_pins(n):
     flash_supply = two_pin(n, n.net("U3", "29"), "C")
     assert len(flash_supply) == 1
     assert not n.fitted(*flash_supply)
-    for pin in ("11", "12", "13", "36"):
+    for pin in ("12", "13", "36"):
         assert {ref[:2] for ref, _ in n.pins(n.net("U3", pin))} == {"U3", "TP"}
+
+
+def test_mtms_can_be_pulled_either_way(n):
+    """MTMS chooses a 40 or 48 MHz clock in download mode. The level is not yet known, so neither is fitted."""
+    mtms = signal(n.net("U3", "11"))
+    part(n, "R55", "10k", "3V3", mtms, fitted=False)
+    part(n, "R56", "10k", mtms, "GND", fitted=False)
+    assert n.pins(n.net("U3", "11")) == {("U3", "11"), ("TP3", "1"), ("R55", "2"), ("R56", "1")}
 
 
 def test_nothing_powers_the_lmx_through_its_pins(n):

@@ -1654,7 +1654,7 @@
 		)
 		(uuid "6047f272-0930-5cdb-a8b1-9d550cebb8df")
 	)
-	(text "With J3 as an input, the board has no clock and the C5 does not start until J3 is driven.\nU7 needs at least 0.8 V peak to peak."
+	(text "With J3 as an input, the board has no clock and the C5 does not start until J3 is driven.\nU7 needs at least 0.8 V peak to peak.\nDo not join the J3 of two boards that are both outputs."
 		(exclude_from_sim no)
 		(at 15.24 160.02 0)
 		(effects
@@ -1687,7 +1687,7 @@
 		)
 		(uuid "aacb02a7-36ae-57c6-bd03-96641d5055e3")
 	)
-	(text "R40, R41 and U14's 50 Ω output set the level\nbehind C50:\n\n180R:  about 1.0 V peak to peak (fitted)\n330R:  about 0.7 V peak to peak\n\nEspressif gives no limits for the C5. Test both\non a development board before ordering boards.\n\nU14 is always on. Only U15 can be switched off,\nso the C5 never loses its clock.\n\n\nU5, U14 and U15 are each specified only as\n45 to 55% duty cycle. The LMX2572 doubler uses\nboth edges: measure the duty cycle at TP1.\n\nR37 in place of R36 and R38 feeds the LMX2572\nstraight from U14. U15 then no longer feeds it,\nand there is no clock for SYNC."
+	(text "R40, R41 and U14's 50 Ω output set the level\nbehind C50:\n\n180R:  about 1.0 V peak to peak (fitted)\n330R:  about 0.7 V peak to peak\n\nEspressif gives no limits for the C5. Test both\non a development board before ordering boards.\n\nU14 is always on. Only U15 can be switched off,\nso the C5 never loses its clock.\n\n\nU5, U14 and U15 are each specified only as\n45 to 55% duty cycle. The LMX2572 doubler uses\nboth edges: measure the duty cycle at TP1.\n\nR37 in place of R36 and R38 feeds the LMX2572\nstraight from U14. For tests only: lmx_clk_en then\nhas no effect, SYNC has no clock, and the clock\nwould drive U2 unpowered. Keep rf_en high."
 		(exclude_from_sim no)
 		(at 223.52 22.86 0)
 		(effects
@@ -1698,7 +1698,7 @@
 		)
 		(uuid "d0768653-f394-5bf2-b523-416db1df9050")
 	)
-	(text "What J3 does: move links together, never fit R23 with R21"
+	(text "What J3 does: never fit R23 with R21, or R22 with R24"
 		(exclude_from_sim no)
 		(at 13.97 132.842 0)
 		(effects

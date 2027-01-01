@@ -3560,7 +3560,7 @@
 		)
 		(uuid "cf9b3b4d-08fa-5895-a508-6faea830b4ed")
 	)
-	(text "Reset waits until both 3V3 and 3V3_CLK are good. U12 and U13 trip at 3.07 V. R50 and R51\n(CT to supply) set a 180 to 420 ms delay, so U5 is running before the C5 starts. Both outputs are open drain."
+	(text "Reset waits until both 3V3 and 3V3_CLK are good. U12 and U13 trip at 3.07 V. R50 and R51\n(CT to supply) set a 180 to 420 ms delay, so U5 is running before the C5 starts. Both outputs\nare open drain and may sink only 5 mA, so keep C53 small."
 		(exclude_from_sim no)
 		(at 111.76 92.71 0)
 		(effects
@@ -8936,7 +8936,7 @@
 				)
 			)
 		)
-		(property "C" "1uF"
+		(property "C" "10uF"
 			(at 116.84 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -9252,7 +9252,7 @@
 				)
 			)
 		)
-		(property "C" "1uF"
+		(property "C" "22uF"
 			(at 172.72 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -11017,7 +11017,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1u"
+		(property "Value" "1n"
 			(at 235.331 84.963 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11061,7 +11061,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "Fenghua (FH)"
 			(at 233.68 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -11072,7 +11072,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL05A105KA5NQNC"
+		(property "MPN" "0402B102K500NT"
 			(at 233.68 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -11094,7 +11094,7 @@
 				)
 			)
 		)
-		(property "SPN" "C52923"
+		(property "SPN" "C1523"
 			(at 233.68 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -11105,7 +11105,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C52923"
+		(property "LCSC" "C1523"
 			(at 233.68 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -11230,7 +11230,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10u"
+		(property "Value" "1u"
 			(at 131.191 36.703 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11241,7 +11241,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 129.54 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -11285,7 +11285,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21A106KAYNNNE"
+		(property "MPN" "CL05A105KA5NQNC"
 			(at 129.54 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -11307,7 +11307,7 @@
 				)
 			)
 		)
-		(property "SPN" "C15850"
+		(property "SPN" "C52923"
 			(at 129.54 35.56 0)
 			(hide yes)
 			(show_name no)
@@ -11318,7 +11318,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C15850"
+		(property "LCSC" "C52923"
 			(at 129.54 35.56 0)
 			(hide yes)
 			(show_name no)

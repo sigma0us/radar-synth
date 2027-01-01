@@ -222,6 +222,7 @@ to the high port, 2.4 GHz to the low port), and its common port goes through a t
    meanwhile, but **if it fails, do not order**: return to approach B.
 2. ERC and DRC without errors, and the kicad-happy review used for Rev 2.0.
 3. Oscillator and processor in hand or confirmed in stock.
+4. Confirm that a bare ESP32-C5HF4 starts at 48 MHz, not 40 MHz: see "Open: 40 or 48 MHz" in `REVIEW.md`. (Added 2027-01-01.)
 
 **On the first board**
 

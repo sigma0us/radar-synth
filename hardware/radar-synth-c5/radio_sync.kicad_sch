@@ -1540,7 +1540,7 @@
 		)
 		(uuid "29559f94-dc92-5150-ba8f-146a39cea053")
 	)
-	(text "R12 fitted: SYNC comes from the C5 (GPIO0).\nR13 instead of R12: SYNC comes from J6 pin 6.\nNever fit both.\n\nU16 passes SYNC on at the rising edge of the same\n48 MHz that feeds the LMX2572. U17, R33 and C51\nthen hold it past that edge.\n\nAt U2, worst case by calculation:\nhold 2.4 ns (2.0 needed), set-up 6.4 ns (2.5 needed).\nFor the rising edge of SYNC only.\n\nR34 instead of R33 bypasses U16 and U17.\nPlace R33 and C51 at U2 pin 5."
+	(text "R12 fitted: SYNC comes from the C5 (GPIO0).\nR13 instead of R12: SYNC comes from J6 pin 6.\nNever fit both.\n\nU16 passes SYNC on at the rising edge of the same\n48 MHz that feeds the LMX2572. U17, R33 and C51\nthen hold it past that edge.\n\nAt U2, worst case by calculation:\nhold 2.4 ns (2.0 needed), set-up 6.4 ns (2.5 needed).\nFor the rising edge of SYNC only.\n\nR34 instead of R33 bypasses U16 and U17. Then hold\nJ6 pin 6 low while 3V3_RF is off.\nPlace R33 and C51 at U2 pin 5."
 		(exclude_from_sim no)
 		(at 203.2 99.06 0)
 		(effects
@@ -2255,7 +2255,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 50.8 124.46 0)
+		(at 50.8 40.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2263,9 +2263,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0545aaac-4fad-5af4-a713-0c110fee03e1")
-		(property "Reference" "#PWR170"
-			(at 50.8 124.46 0)
+		(uuid "01d67377-9cc9-570d-857e-9e45a817ec86")
+		(property "Reference" "#PWR163"
+			(at 50.8 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2276,7 +2276,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 50.8 128.524 0)
+			(at 50.8 44.704 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2286,7 +2286,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 50.8 124.46 0)
+			(at 50.8 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2297,7 +2297,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 50.8 124.46 0)
+			(at 50.8 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2308,7 +2308,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 50.8 124.46 0)
+			(at 50.8 40.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2319,12 +2319,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f6563754-f98c-544d-a410-2454ac6b677a")
+			(uuid "90fda636-6ddf-5bc2-ad30-aca09b2343c7")
 		)
 		(instances
 			(project "radar-synth-c5"
 				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
-					(reference "#PWR170")
+					(reference "#PWR163")
 					(unit 1)
 				)
 			)
@@ -2745,7 +2745,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 91.44 132.08 0)
+		(at 106.68 55.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2753,9 +2753,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0f2446b7-5430-5939-b58a-06f211ec584e")
-		(property "Reference" "#PWR171"
-			(at 91.44 132.08 0)
+		(uuid "123e34a8-f304-5b41-93fe-61f03544cc5f")
+		(property "Reference" "#PWR167"
+			(at 106.68 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2766,7 +2766,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 91.44 136.144 0)
+			(at 106.68 59.944 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2776,7 +2776,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 91.44 132.08 0)
+			(at 106.68 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2787,7 +2787,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 91.44 132.08 0)
+			(at 106.68 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2798,7 +2798,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 91.44 132.08 0)
+			(at 106.68 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2809,12 +2809,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9d509613-8575-5e1f-bf99-7ee3d568cfd3")
+			(uuid "5a03b34d-d8d1-55b8-be3e-b213fa9004a2")
 		)
 		(instances
 			(project "radar-synth-c5"
 				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
-					(reference "#PWR171")
+					(reference "#PWR167")
 					(unit 1)
 				)
 			)
@@ -3387,6 +3387,160 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 142.24 55.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "30db1d6e-704c-5b40-ae56-7ae1fa689712")
+		(property "Reference" "#PWR170"
+			(at 142.24 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 142.24 59.944 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 142.24 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 142.24 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 142.24 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0ff6d5e4-ec44-5637-993d-aeb6b8b410b4")
+		)
+		(instances
+			(project "radar-synth-c5"
+				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
+					(reference "#PWR170")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 121.92 55.88 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "36c31634-c444-5d84-8afe-ebbd0414f872")
+		(property "Reference" "#PWR168"
+			(at 121.92 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 121.92 59.944 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 121.92 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 121.92 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 121.92 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d05b6df0-4319-50bd-867a-14ae60a87556")
+		)
+		(instances
+			(project "radar-synth-c5"
+				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
+					(reference "#PWR168")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:Conn_Coaxial_Small")
 		(at 154.94 48.26 0)
 		(unit 1)
@@ -3523,6 +3677,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 175.26 124.46 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4096ed43-45ce-59b8-8eee-ef4e071a13dd")
+		(property "Reference" "#PWR179"
+			(at 175.26 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 175.26 128.524 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 175.26 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 175.26 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 175.26 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "289d629c-a6b3-56c1-9a22-cb45ef83858c")
+		)
+		(instances
+			(project "radar-synth-c5"
+				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
+					(reference "#PWR179")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C_Small")
 		(at 50.8 38.1 0)
 		(unit 1)
@@ -3598,6 +3829,83 @@
 			(project "radar-synth-c5"
 				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
 					(reference "C65")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 154.94 104.14 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "485caf27-3aae-5878-a27c-0fa5fe5b51cf")
+		(property "Reference" "#PWR178"
+			(at 154.94 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 154.94 108.204 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 154.94 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 154.94 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 154.94 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8d66ef66-aa25-53cc-ab2c-7fe7096bcfa0")
+		)
+		(instances
+			(project "radar-synth-c5"
+				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
+					(reference "#PWR178")
 					(unit 1)
 				)
 			)
@@ -3740,6 +4048,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3V3")
+		(at 129.54 102.87 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "51522b5d-da8c-5bcf-8a0d-725c568434c0")
+		(property "Reference" "#PWR177"
+			(at 129.54 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3V3_RF"
+			(at 129.54 99.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 129.54 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 129.54 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"+3V3\\\""
+			(at 129.54 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9c91eaf7-ff3a-52b1-a3e3-459b71feebab")
+		)
+		(instances
+			(project "radar-synth-c5"
+				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
+					(reference "#PWR177")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C_Small")
 		(at 99.06 104.14 90)
 		(unit 1)
@@ -3874,83 +4259,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 106.68 55.88 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "55c3e70e-843c-5202-8d36-10f0caf722c4")
-		(property "Reference" "#PWR165"
-			(at 106.68 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 106.68 59.944 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 106.68 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 106.68 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 106.68 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5a03b34d-d8d1-55b8-be3e-b213fa9004a2")
-		)
-		(instances
-			(project "radar-synth-c5"
-				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
-					(reference "#PWR165")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C_Small")
 		(at 132.08 53.34 0)
 		(unit 1)
@@ -4033,7 +4341,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 35.56 68.58 0)
+		(at 83.82 58.42 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4041,9 +4349,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5df6ba34-b497-5437-9ee2-08103c28a5dd")
-		(property "Reference" "#PWR162"
-			(at 35.56 68.58 0)
+		(uuid "5cd8e941-4a8e-5901-b447-86235c974d77")
+		(property "Reference" "#PWR166"
+			(at 83.82 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4054,7 +4362,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 35.56 72.644 0)
+			(at 83.82 62.484 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4064,7 +4372,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 35.56 68.58 0)
+			(at 83.82 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4075,7 +4383,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 35.56 68.58 0)
+			(at 83.82 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4086,7 +4394,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 35.56 68.58 0)
+			(at 83.82 58.42 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4097,89 +4405,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "90803062-2f54-5abc-85cf-5b56f0a764da")
+			(uuid "f59832d7-76ec-52d5-ba9f-64456076a365")
 		)
 		(instances
 			(project "radar-synth-c5"
 				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
-					(reference "#PWR162")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 129.54 102.87 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6bb03ab0-5124-529f-9620-b093e68fd44f")
-		(property "Reference" "#PWR175"
-			(at 129.54 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3V3_RF"
-			(at 129.54 99.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 129.54 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 129.54 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"+3V3\\\""
-			(at 129.54 102.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9c91eaf7-ff3a-52b1-a3e3-459b71feebab")
-		)
-		(instances
-			(project "radar-synth-c5"
-				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
-					(reference "#PWR175")
+					(reference "#PWR166")
 					(unit 1)
 				)
 			)
@@ -4187,7 +4418,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 160.02 50.8 0)
+		(at 132.08 55.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4195,9 +4426,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6ed55175-dc75-5cf1-8373-bb2ebf76fd2a")
+		(uuid "60bec8e9-0f9d-5fd5-8f57-705ac219f03d")
 		(property "Reference" "#PWR169"
-			(at 160.02 50.8 0)
+			(at 132.08 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4208,7 +4439,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 160.02 54.864 0)
+			(at 132.08 59.944 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4218,7 +4449,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 160.02 50.8 0)
+			(at 132.08 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4229,7 +4460,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 160.02 50.8 0)
+			(at 132.08 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4240,7 +4471,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 160.02 50.8 0)
+			(at 132.08 55.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4251,7 +4482,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "450d7add-b361-5197-9ea2-f933007386ce")
+			(uuid "3088d85f-566d-5b9f-9846-8f56bd7270c8")
 		)
 		(instances
 			(project "radar-synth-c5"
@@ -4264,7 +4495,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 154.94 104.14 0)
+		(at 50.8 124.46 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4272,9 +4503,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "718825fd-8069-552b-bf5a-40a0ca99e417")
-		(property "Reference" "#PWR176"
-			(at 154.94 104.14 0)
+		(uuid "690a7ff6-0176-5403-9481-5da07f88660c")
+		(property "Reference" "#PWR172"
+			(at 50.8 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4285,7 +4516,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 154.94 108.204 0)
+			(at 50.8 128.524 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4295,7 +4526,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 154.94 104.14 0)
+			(at 50.8 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4306,7 +4537,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 154.94 104.14 0)
+			(at 50.8 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4317,7 +4548,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 154.94 104.14 0)
+			(at 50.8 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4328,12 +4559,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8d66ef66-aa25-53cc-ab2c-7fe7096bcfa0")
+			(uuid "f6563754-f98c-544d-a410-2454ac6b677a")
 		)
 		(instances
 			(project "radar-synth-c5"
 				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
-					(reference "#PWR176")
+					(reference "#PWR172")
 					(unit 1)
 				)
 			)
@@ -4341,7 +4572,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 129.54 124.46 0)
+		(at 91.44 132.08 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4349,9 +4580,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "74d4c6a3-0770-5f1a-a11e-1e645c158af7")
-		(property "Reference" "#PWR174"
-			(at 129.54 124.46 0)
+		(uuid "78be2659-c73b-508a-81b1-00869c3c99f7")
+		(property "Reference" "#PWR173"
+			(at 91.44 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4362,7 +4593,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 129.54 128.524 0)
+			(at 91.44 136.144 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4372,7 +4603,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 129.54 124.46 0)
+			(at 91.44 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4383,7 +4614,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 124.46 0)
+			(at 91.44 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4394,7 +4625,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 129.54 124.46 0)
+			(at 91.44 132.08 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4405,12 +4636,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e3de6323-7f91-5a61-8f18-76a165899194")
+			(uuid "9d509613-8575-5e1f-bf99-7ee3d568cfd3")
 		)
 		(instances
 			(project "radar-synth-c5"
 				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
-					(reference "#PWR174")
+					(reference "#PWR173")
 					(unit 1)
 				)
 			)
@@ -4576,6 +4807,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 160.02 50.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "83581f02-df47-5e66-b91e-b77a0823a476")
+		(property "Reference" "#PWR171"
+			(at 160.02 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 160.02 54.864 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 160.02 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 160.02 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 160.02 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "450d7add-b361-5197-9ea2-f933007386ce")
+		)
+		(instances
+			(project "radar-synth-c5"
+				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
+					(reference "#PWR171")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R_Small")
 		(at 43.18 33.02 90)
 		(unit 1)
@@ -4711,7 +5019,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 175.26 124.46 0)
+		(at 50.8 68.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4719,9 +5027,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "99ba28ad-f1d0-56be-b13d-2065b2cc6e40")
-		(property "Reference" "#PWR177"
-			(at 175.26 124.46 0)
+		(uuid "99764bf2-3bf7-5a10-9ad2-c6e96348425d")
+		(property "Reference" "#PWR165"
+			(at 50.8 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4732,7 +5040,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 175.26 128.524 0)
+			(at 50.8 72.644 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4742,7 +5050,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 175.26 124.46 0)
+			(at 50.8 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4753,7 +5061,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 175.26 124.46 0)
+			(at 50.8 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4764,7 +5072,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 175.26 124.46 0)
+			(at 50.8 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4775,12 +5083,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "289d629c-a6b3-56c1-9a22-cb45ef83858c")
+			(uuid "f18a4454-776f-529f-a124-73450e7a9e62")
 		)
 		(instances
 			(project "radar-synth-c5"
 				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
-					(reference "#PWR177")
+					(reference "#PWR165")
 					(unit 1)
 				)
 			)
@@ -5281,8 +5589,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 142.24 55.88 0)
+		(lib_id "power:+3V3")
+		(at 91.44 104.14 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5290,9 +5598,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ba486973-4e08-5f3d-ad23-4732023b9bf0")
-		(property "Reference" "#PWR168"
-			(at 142.24 55.88 0)
+		(uuid "b9080714-91cf-54ba-9fbc-2b43e102aced")
+		(property "Reference" "#PWR174"
+			(at 91.44 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5302,8 +5610,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 142.24 59.944 0)
+		(property "Value" "3V3_RF"
+			(at 91.44 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5313,7 +5621,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 142.24 55.88 0)
+			(at 91.44 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5324,7 +5632,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 142.24 55.88 0)
+			(at 91.44 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5334,8 +5642,8 @@
 				)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 142.24 55.88 0)
+		(property "Description" "Power symbol creates a global label with name \\\"+3V3\\\""
+			(at 91.44 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5346,12 +5654,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0ff6d5e4-ec44-5637-993d-aeb6b8b410b4")
+			(uuid "a89bfb92-0333-5a89-b392-f531423f2931")
 		)
 		(instances
 			(project "radar-synth-c5"
 				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
-					(reference "#PWR168")
+					(reference "#PWR174")
 					(unit 1)
 				)
 			)
@@ -5359,7 +5667,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 83.82 58.42 0)
+		(at 129.54 124.46 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5367,9 +5675,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "bb714574-87b5-5951-a4ef-c38b7358ab39")
-		(property "Reference" "#PWR164"
-			(at 83.82 58.42 0)
+		(uuid "ba290d92-df7a-5dac-b6b8-4737e341b632")
+		(property "Reference" "#PWR176"
+			(at 129.54 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5380,7 +5688,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 83.82 62.484 0)
+			(at 129.54 128.524 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5390,7 +5698,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 83.82 58.42 0)
+			(at 129.54 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5401,7 +5709,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 83.82 58.42 0)
+			(at 129.54 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5412,7 +5720,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 83.82 58.42 0)
+			(at 129.54 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5423,12 +5731,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f59832d7-76ec-52d5-ba9f-64456076a365")
+			(uuid "e3de6323-7f91-5a61-8f18-76a165899194")
 		)
 		(instances
 			(project "radar-synth-c5"
 				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
-					(reference "#PWR164")
+					(reference "#PWR176")
 					(unit 1)
 				)
 			)
@@ -5510,6 +5818,83 @@
 			(project "radar-synth-c5"
 				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
 					(reference "C64")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 35.56 40.64 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cf2a34d2-c9fd-553e-ab7d-f3bea4970f13")
+		(property "Reference" "#PWR162"
+			(at 35.56 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 35.56 44.704 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 35.56 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 35.56 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
+			(at 35.56 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "100f1e50-f92b-57d4-b3f0-2c25aa588b91")
+		)
+		(instances
+			(project "radar-synth-c5"
+				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
+					(reference "#PWR162")
 					(unit 1)
 				)
 			)
@@ -5813,7 +6198,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 132.08 55.88 0)
+		(at 35.56 68.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5821,9 +6206,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "db4a29af-893d-5556-86e5-2e5d03206c4c")
-		(property "Reference" "#PWR167"
-			(at 132.08 55.88 0)
+		(uuid "d977b88d-1877-5899-bce1-9a00b8697680")
+		(property "Reference" "#PWR164"
+			(at 35.56 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5834,7 +6219,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 132.08 59.944 0)
+			(at 35.56 72.644 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5844,7 +6229,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 132.08 55.88 0)
+			(at 35.56 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5855,7 +6240,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 132.08 55.88 0)
+			(at 35.56 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5866,7 +6251,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 132.08 55.88 0)
+			(at 35.56 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5877,166 +6262,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "3088d85f-566d-5b9f-9846-8f56bd7270c8")
+			(uuid "90803062-2f54-5abc-85cf-5b56f0a764da")
 		)
 		(instances
 			(project "radar-synth-c5"
 				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
-					(reference "#PWR167")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 35.56 40.64 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "dec1d091-1218-5651-8931-6d80f2b8f6f6")
-		(property "Reference" "#PWR160"
-			(at 35.56 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 35.56 44.704 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 35.56 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 35.56 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 35.56 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "100f1e50-f92b-57d4-b3f0-2c25aa588b91")
-		)
-		(instances
-			(project "radar-synth-c5"
-				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
-					(reference "#PWR160")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 50.8 68.58 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "dfaddd49-3eef-5f4d-a364-415022258f79")
-		(property "Reference" "#PWR163"
-			(at 50.8 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 50.8 72.644 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 50.8 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 50.8 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 50.8 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f18a4454-776f-529f-a124-73450e7a9e62")
-		)
-		(instances
-			(project "radar-synth-c5"
-				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
-					(reference "#PWR163")
+					(reference "#PWR164")
 					(unit 1)
 				)
 			)
@@ -6052,8 +6283,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "dfeb8983-24cc-57ec-968a-c9f190e1ad76")
-		(property "Reference" "#PWR173"
+		(uuid "e7132c4b-5c79-5754-84d0-a3a7f656e8fd")
+		(property "Reference" "#PWR175"
 			(at 104.14 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -6113,238 +6344,7 @@
 		(instances
 			(project "radar-synth-c5"
 				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
-					(reference "#PWR173")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 121.92 55.88 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ee3956e6-92a3-5568-94aa-295e97a638b8")
-		(property "Reference" "#PWR166"
-			(at 121.92 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 121.92 59.944 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 121.92 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 121.92 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 121.92 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d05b6df0-4319-50bd-867a-14ae60a87556")
-		)
-		(instances
-			(project "radar-synth-c5"
-				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
-					(reference "#PWR166")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 91.44 104.14 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "f22e45d0-65bf-5892-ad3f-16f0454d4b80")
-		(property "Reference" "#PWR172"
-			(at 91.44 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3V3_RF"
-			(at 91.44 100.33 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 91.44 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 91.44 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"+3V3\\\""
-			(at 91.44 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a89bfb92-0333-5a89-b392-f531423f2931")
-		)
-		(instances
-			(project "radar-synth-c5"
-				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
-					(reference "#PWR172")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 50.8 40.64 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ffcdecd2-18f5-5686-8210-09a7cd411085")
-		(property "Reference" "#PWR161"
-			(at 50.8 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 50.8 44.704 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 50.8 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 50.8 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \\\"GND\\\" , ground"
-			(at 50.8 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "90fda636-6ddf-5bc2-ad30-aca09b2343c7")
-		)
-		(instances
-			(project "radar-synth-c5"
-				(path "/1b307ab8-316e-4a7c-b7a9-6aa9d087393d/796a9e51-a737-543b-9167-25f7e5ec9382"
-					(reference "#PWR161")
+					(reference "#PWR175")
 					(unit 1)
 				)
 			)
