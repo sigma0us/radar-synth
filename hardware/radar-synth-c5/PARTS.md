@@ -19,6 +19,7 @@ Checked 2027-01-01 against data sheets. Stock is LCSC's live figure that day and
 | U19 | Mini-Circuits DPGE-252-492R+, 0805 | C6807623 | **0** | 2400-2500 and 4900-5950 MHz, 0.5 dB loss. Pins: 2 common, 4 high, 6 low, 1/3/5 GND. Buy from Mini-Circuits or a distributor |
 | J3, J4, J7 | Samtec SMA-J-P-H-ST-EM1 | C5199907 | 1,021 | |
 | J8 | GCT USB4110-GF-A | C5143397 | 14,741 | Surface-mount shell tabs, two 0.65 mm locating holes |
+| SH1, SH2 | Custom cans, 16.6 x 20.5 mm and 22.9 x 13.0 mm outside | none | **to be made** | No stock size found. Land 0.9 mm wide. Notch the wall at each opening. Solder by hand |
 
 ## C5 land pattern
 

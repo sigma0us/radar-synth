@@ -225,7 +225,7 @@ C5_PINS = {  # U3 pin: signal
 - [ ] **Step 3:** Put at least nine ground vias under U3. Add a via fence beside the radio line. Refill the zones.
 - [ ] **Step 4:** Add silkscreen: "Rev 3.0", "RF IN, MAX 0 dBm", "MAY TRANSMIT", "48 MHz" at J3, and "NOT COMMON CLOCK" at Y1.
 - [ ] **Step 5:** Run DRC with `--schematic-parity --refill-zones --severity-all`. Expected: 0 errors, 0 unconnected, and no net differences. Compare with Rev 2.0's 71 library and 9 text warnings.
-- [ ] **Step 6:** Check by script that U2, J3, J4, J6, H1-H4, the outline and the J4 traces match Rev 2.0 exactly (J5 is gone; J7 has its place). Commit: `feat: route the ESP32-C5 board`
+- [ ] **Step 6:** Check by script that J3, J4, J6, H1-H4 and the outline match Rev 2.0 exactly, and that the U2 block's copper matches it after a shift of +3.6, -10.0 mm (J5 is gone; J7 has its place). Commit: `feat: route the ESP32-C5 board`
 
 ### Task 9: Board review and handover
 

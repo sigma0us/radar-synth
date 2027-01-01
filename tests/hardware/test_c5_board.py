@@ -303,3 +303,22 @@ def test_sync_is_retimed(n):
     part(n, "C51", "33p", signal(n.net("U2", "5")), "GND")
     assert {n.net("R34", "1"), n.net("R34", "2")} == {raw, n.net("U2", "5")}
     assert not n.fitted("R34")
+
+
+# Shield cans
+
+
+@pytest.mark.parametrize(
+    ("ref", "footprint", "outside"),
+    [("SH1", "Shield_16.6x20.5mm", (16.6, 20.5)), ("SH2", "Shield_22.9x13.0mm", (22.9, 13.0))],
+)
+def test_shield_can(n, ref, footprint, outside):
+    """A grounded ring of solder lands, with two openings for the traces that cross it on the top layer."""
+    assert signal(n.net(ref, "1")) == "GND"
+    lands = pads(footprint)
+    assert {p[1] for p in lands} == {"1"}
+    edges = [(at(p)[i] - size(p)[i] / 2, at(p)[i] + size(p)[i] / 2) for i in (0, 1) for p in lands]
+    half = len(lands)
+    for axis, total in enumerate(outside):
+        part_edges = edges[axis * half : (axis + 1) * half]
+        assert max(e[1] for e in part_edges) - min(e[0] for e in part_edges) == pytest.approx(total, abs=0.002)

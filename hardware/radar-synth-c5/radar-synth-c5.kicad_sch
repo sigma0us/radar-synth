@@ -2436,7 +2436,7 @@
 		)
 		(uuid "eb91d03c-fb65-50d8-a0d2-07eca898c6de")
 	)
-	(text "Built at JLCPCB: fitted parts carry their LCSC code, except U5.\nU5 and U19 must be bought elsewhere. Parts with a red cross are not fitted."
+	(text "Built at JLCPCB: fitted parts carry their LCSC code, except U5, SH1 and SH2.\nU5, U19, SH1 and SH2 must be bought elsewhere. Parts with a red cross are not fitted."
 		(exclude_from_sim no)
 		(at 16.51 177.8 0)
 		(effects

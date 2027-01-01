@@ -190,18 +190,18 @@ to the high port, 2.4 GHz to the low port), and its common port goes through a t
 - New project in `hardware/radar-synth-c5/`, using the shared symbol and footprint libraries. Rev 2.0 stays as it is.
 - Four layers, 1.6 mm, JLC041611-7628, as Rev 2.0.
 - **J7** takes J5's place on the right-hand edge (y = 91.5 mm), so the enclosure opening already exists (changed by Alan, 2027-01-01).
-  Parts in the line's way move to the back.
+- **Two shielded blocks (Alan, 2027-01-01).** The LMX2572 with its loop filter sits beside J4 under can SH1. The C5, diplexer and
+  matching parts sit beside J7 under can SH2. Each can is a soldered custom part on a grounded land, with openings for its clock and RF traces.
 - **Radio.** 50 ohm lines on the top layer over unbroken ground, short, with a via fence. Keep them and J7 away from the
-  LMX2572, its outputs and the clock traces. Leave pads for a shield over the C5 and its radio parts, not fitted.
-- **If space runs out**, drop the shield pads first, then the fallback crystal. Do not move the LMX2572's RF section.
+  LMX2572, its outputs and the clock traces.
+- **If space runs out**, drop the fallback crystal first. Move the LMX2572's RF section only as one rigid piece.
 - **USB-C above J6.** J6 is on the bottom, directly under the XIAO's connector. A receptacle with through-board legs would
   hit J6's pads, so use one with surface-mount shell tabs only. If none is strong enough, stop and ask before moving J6,
   because both share one enclosure window.
-- Keep U2, its loop filter, RF traces, J3, J4, J6, mounting holes and outline where they are. The C5, USB-C and supplies use
-  the space the XIAO leaves.
+- Keep J3, J4, J6, mounting holes and outline where they are. Keep the layout within the U2 block as on Rev 2.0.
 - USB-C and the two buttons go where the XIAO's were, to suit the enclosure. Check the connector's height against the
   enclosure's window, as the XIAO's sat higher.
-- C5 on the left, LMX2572 on the right, oscillator and buffers between them. Unbroken ground under all clock traces.
+- C5 bottom right, LMX2572 top right, oscillator and buffers top left. Unbroken ground under all clock traces.
 - Oscillator, buffers and XTAL_P on one layer, without vias. USB as a 90 ohm pair.
 
 ## Software that must follow
