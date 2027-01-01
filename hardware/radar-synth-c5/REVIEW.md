@@ -46,3 +46,31 @@ From Espressif's `efuse_reg.h` for the C5:
 Espressif's module leaves MTMS open in Figure 8-2, and its hardware guide says the firmware supports only 48 MHz. That suggests the
 chips are programmed at the factory, but no source read here says so. Before ordering boards, read both eFuses on a bare
 ESP32-C5HF4, or get Espressif's answer, and find which MTMS level means 48 MHz in the Technical Reference Manual.
+
+## Placement, 2027-01-01 (not routed)
+
+Pictures: `placement-rev3.0-top.png` and `placement-rev3.0-bottom.png`. Parts with no 3D model show as bare pads.
+
+- KiCad DRC: no overlaps, clearance, hole or edge errors. The only errors are the 176 connections still to route.
+- U2, J3 to J6, the mounting holes and the outline are where they were on Rev 2.0. East of x = 163 mm, the copper matches Rev 2.0
+  except for the old SYNC trace, now removed.
+- J8's locating holes clear J6's pads by 0.405 mm. Its face is 0.3 mm inside the board edge.
+- U3's clearance is set to 0.16 mm: its pads are 0.2 mm apart, and the RF net class asks for 0.25 mm.
+
+**Enclosure** (from `radar-synth-enclosure.scad`; the data sheet gives J8's height as 3.16 mm):
+
+| Item | Enclosure now | Board now | Result |
+|---|---|---|---|
+| USB-C centre, along the edge | y 85.10 | y 85.275 | About 1.9 mm clear at each side of the shell |
+| USB-C centre, height | 4.15 | about 3.1 | 1 mm lower. The shell top is 3.2 mm below the top of the window |
+| Boot hole | 136.7, 79.08 | 138.95, 75.60 | Must move |
+| Reset hole | 136.7, 90.94 | 138.95, 94.90 | Must move |
+| LED hole | 138.5, 96.80 | 144.30, 97.00 | Must move |
+| J7 | none | 153.8 on the bottom edge | New opening |
+
+J8 covers 78.5 to 92.0 mm along the edge, so the buttons cannot sit where the XIAO's were.
+
+**Left out:** shield pads. The parts around U3 and the radio leave no room for a frame.
+
+**Still to do with the routing:** part labels on the silkscreen overlap, and the J7 and "NOT COMMON CLOCK" warnings are not on the board yet.
+The old 3V3_OSC copper area on layer 3 must be replaced.
