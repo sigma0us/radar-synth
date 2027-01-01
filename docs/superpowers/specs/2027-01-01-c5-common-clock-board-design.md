@@ -153,9 +153,9 @@ New places to look for spurs: multiples of 48 MHz from the output, and harmonics
 ## SYNC
 
 A flip-flop clocked from buffer B re-times SYNC, so its edge has a fixed position against OSCin. R12 and R13 still choose
-GPIO or J6 pin 6, now ahead of the flip-flop. TI needs 2.5 ns set-up and 2 ns hold at the OSCin pin: start from the
-falling clock edge, and check the worst-case delays of the chosen parts. Use a part whose inputs tolerate being driven
-while unpowered, such as the 74AUP family. Include a 0R bypass.
+GPIO or J6 pin 6, now ahead of the flip-flop. TI needs 2.5 ns set-up and 2 ns hold at the OSCin pin. The flip-flop uses the
+rising edge; a buffer, 220R and 33 pF after it delay SYNC past the hold time. (Changed 2027-01-01: the falling edge first
+proposed failed worst-case timing. See `PARTS.md`.) Every gate's inputs tolerate being driven while unpowered. Include a 0R bypass.
 
 At 5.8 GHz with the doubler on, TI's Figure 170 puts the chip in category 4, which cannot use SYNC reliably. It works at
 outputs that are multiples of 96 MHz, such as 5760 MHz. With the doubler off, 5.8 GHz is category 3, where this

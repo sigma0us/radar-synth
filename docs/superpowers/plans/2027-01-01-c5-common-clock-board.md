@@ -69,14 +69,14 @@ Each line has a test in the task named.
 | U11 | LP5907MFX-3.3 | Supplies 60 mA |
 | U12, U13 | TPS3808G33 | Open-drain output; CT to VDD gives about 300 ms; manual reset pin |
 | U14, U15 | LMK1C1103, LMK1C1102, TSSOP-8 | Inputs may be driven with no supply |
-| U16, U17 | 74AUP1G79, 74AUP1G04 | U17 plus U16 worst-case delay at 3.0 to 3.6 V is at most 6.8 ns; inputs tolerate no supply |
+| U16, U17 | SN74AUP1G79, SN74AUP1G34 | Worst-case hold at least 2.0 ns and set-up at least 2.5 ns at U2; inputs tolerate no supply |
 | U18 | USBLC6-2SC6 | |
 | U19 | 2.4/5 GHz diplexer | Covers 2400-2484 and 5180-5885 MHz; 8 pads; note insertion loss |
 | J7 | Samtec SMA part used for J4 | |
 | J8 | GCT USB4110 | Shell tabs are surface-mount |
 | Y1 | 48 MHz crystal, ±10 ppm | Not fitted |
 
-  The 6.8 ns limit: half a 48 MHz cycle is 9.37 ns at 45% duty cycle, less 2.5 ns set-up at OSCin. SYNC changes after the falling edge, which keeps the 2 ns hold.
+  Calculation and result: `PARTS.md`.
 
 - [ ] **Step 3:** If a part fails, choose another that meets the same row and say why in `PARTS.md`. **If no 48 MHz oscillator of the chosen
   family can be ordered, stop and tell Alan**, as the phase noise estimate depends on it.
@@ -138,7 +138,7 @@ def test_c5_footprint():                      # parses the .kicad_mod file
 
 **Files:** Create `clock.kicad_sch` from `reference_clock.kicad_sch`, then remove the old sheet; extend the tests
 
-**Interfaces:** Produces nets `clk48_mcu` (C5 XTAL_P side), `clk48_lmx` (buffer B output to C16) and `clk48_sync` (buffer B output to U17). Consumes `lmx_clk_en`.
+**Interfaces:** Produces nets `clk48_mcu` (C5 XTAL_P side), `clk48_lmx` (buffer B output to C16) and `clk48_sync` (buffer B output to U16). Consumes `lmx_clk_en`.
 
 | Ref | Link | Fitted |
 |---|---|---|
@@ -181,8 +181,8 @@ C5_PINS = {  # U3 pin: signal
   - No `lmx2572.*` net has a resistor to `3V3` or `3V3_CLK`. CE has R14, 10k, to GND. `lmx_clk_en` has 100k to GND.
   - Every U3 supply pin has the capacitors in Figure 8-2. J8's CC1 and CC2 have separate 5.1k resistors to GND.
   - Radio: pin 48 to U19's high port, pin 42 to its low port, and its common port to J7, each through its own three-part network. No radio net touches U2.
-  - SYNC: R12 (fitted, GPIO) and R13 (unfitted, J6 pin 6 through U1) meet at `sync_raw`, with 100k to GND. `sync_raw` is U16's D input; U17 inverts `clk48_sync`
-    into U16's clock; U16's output reaches U2 pin 5 through R33 (0R, fitted). R34 (0R, unfitted) bypasses U16. U16 and U17 are on `3V3_RF`.
+  - SYNC: R12 (fitted, GPIO) and R13 (unfitted, J6 pin 6 through U1) meet at `sync_raw`, with 100k to GND. `sync_raw` is U16's D input and `clk48_sync` its
+    clock; U16's output goes through U17 (74AUP1G34) and R33 (220R, fitted) to U2 pin 5, which has C51 (33p) to GND. R34 (0R, unfitted) bypasses U16. U16 and U17 are on `3V3_RF`.
 - [ ] **Step 2:** Run the tests. Expected: FAIL.
 - [ ] **Step 3:** Draw the sheets. Radio networks start as 0R in series with both shunts unfitted. Add a note beside J7: maximum 0 dBm, no DC, may transmit.
 - [ ] **Step 4:** Run the tests. Expected: PASS, and the Rev 2.0 reader test still passes.
